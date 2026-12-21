@@ -1,0 +1,30 @@
+"""Replot from saved spectra, cascade traces and original figure inputs."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from ..config import HAMILTONIANS, MANUSCRIPT_REFERENCE_WIDTH, MATERIALS, ROOT
+from .figures import plot_cascade, render_figures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT)
+    root = parser.parse_args().output
+    figures = root / "results/figures"
+    folder = root / "results" / HAMILTONIANS[0]
+    width = MANUSCRIPT_REFERENCE_WIDTH
+    render_figures(figures, None, None, folder / f"width_{width}")
+    metrics = json.loads((folder / "cascade.json").read_text())[str(width)]["salts"]
+    traces = {}
+    for s in MATERIALS:
+        path = folder / f"cascade_width_{width}" / f"Na{s}-populations.csv"
+        values = np.loadtxt(path, delimiter=",", skiprows=1)
+        traces[s] = values[:, 0], values[:, 1:], metrics[s]
+    plot_cascade(traces, None, "Two-phonon cascade").savefig(figures / "figS01_two_phonon_cascade.pdf")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,2724 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211cc3$)
+                          ($2025-11-21 10:33:24 +0100$)
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+
+
+  ***********************************
+  * Starting time: Thu Dec 10 12:48:39 2026
+  * Host name:     Mac
+  * Process ID:    35009
+  * Working dir.:  /Users/shuosun/Work/hydrate_salt/workflow/runs/embedding/followup/exploration/pbe0_three_pairs/I/vpt2
+  ***********************************
+
+NOTE: MaxCore=4000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+Your calculation utilizes the atom-pairwise dispersion correction
+with the Becke-Johnson damping scheme (D3BJ)
+
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+cite the ECPs for I  [Def2-ECP] as follows:
+Ce-Yb(ecp-28): M. Dolg, H. Stoll, H.Preuss, J. Chem. Phys., 1989, 90, 1730-1734.
+Y-Cd(ecp-28), Hf-Hg(ecp-46): D. Andrae,U. Haeussermann, M. Dolg, H. Stoll, H. Preuss, Theor. Chim. Acta, 1990, 77, 123-141.
+In-Sb(ecp-28), Tl-Bi(ecp-46): B. Metz, H. Stoll, M. Dolg, J. Chem. Phys., 2000, 113, 2563-2569.
+Te-Xe(ecp-28), Po-Rn(ecp-46): K. A. Peterson, D. Figgen, E. Goll, H. Stoll, M. Dolg, J. Chem. Phys., 2003, 119, 11113-11123.
+Rb(ecp-28), Cs(ecp-46): T. Leininger, A. Nicklass, W. Kuechle, H. Stoll, M. Dolg, A. Bergner, Chem. Phys. Lett., 1996, 255, 274-280.
+Sr(ecp-28), Ba(ecp-46): M. Kaupp, P. V. Schleyer, H. Stoll and H. Preuss, J. Chem. Phys., 1991, 94, 1360-1366.
+La(ecp-46): M. Dolg, H. Stoll, A. Savin, H. Preuss, Theor. Chim. Acta, 1989, 75, 173-194.
+Lu(ecp-28): X. Cao, M. Dolg, J. Chem. Phys., 2001, 115, 7348-7355.
+
+ECP parameters for I  [Def2-ECP] have been obtained from:
+TURBOMOLE (7.0.2)
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-TZVP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: Instead of the default, updated atomic masses from 2016 are used.
+
+
+WARNING: The chosen methods will break translational/rotational symmetry
+  ===> : Will NOT project out the translational and rotational degrees of freedom
+         of the Hessians, in case Hessians are calculated!
+
+WARNING: The chosen methods will break translational symmetry
+  ===> : Will NOT exploit translational invariance of the Hessians,
+         in case Hessians are calculated!
+
+WARNING: The chosen methods will break translational symmetry
+  ===> : Will NOT make the numerical gradients translationally invariant,
+         in case numerical gradients are calculated!
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = vpt2.in
+|  1> ! PBE0 D3BJ def2-TZVP ExtremeSCF VPT2
+|  2> %pal nprocs 4 end
+|  3> 
+|  4> 
+|  5> %maxcore 4000
+|  6> 
+|  7> %pointcharges "selected_orca.pc"
+|  8> 
+|  9> 
+| 10> %vpt2
+| 11>   SkipModes 25
+| 12> end
+| 13> 
+| 14> * xyz 0 1
+| 15> H 4.154128529968 -1.125792404565 0.899727478882
+| 16> H 2.854594710512 -2.031096250927 5.381889274338 M 2.00141
+| 17> H 4.600725402281 0.016122027554 1.823737117217 M 2.00141
+| 18> H 2.418087852309 -3.182137635582 4.474644873001 M 2.00141
+| 19> O 4.049566317854 -0.786106689899 1.803261313891
+| 20> O 2.981754312457 -2.389044825916 4.487351536264
+| 21> I 5.422682555103 -1.767706889808 -1.352069513503
+| 22> Na 2.017320021679 -0.603739676946 3.034563397148
+| 23> I 3.500760104887 -4.778157661029 1.348920414189
+| 24> Na 5.014000223330 -2.571411693892 3.256049871373
+| 25> I 6.479727414169 1.769164225078 1.469693026079
+| 26> Na 7.968525144121 -0.603011029787 3.093374979858
+| 27> *
+| 28> 
+| 29>                          ****END OF INPUT****
+================================================================================
+
+numfreqdx 0.005000 AnHess 1 RunTyp 0 
+                     *******************************
+                     *              VPT2           *
+                     *******************************
+
+    Basename = vpt2
+    Pickettname = 
+    MinimiseOrcaOutput = true
+    SymThresh = 1.00e-04
+    AnharmDisp = 0.050
+    PropDisp = 0.050
+    HessianCutoff = 1.00e-14
+    print_level = 1
+    AvgProp = 0
+    SkipModes = 25
+    CubicXTB = 0
+
+
+Rotating Geometry into its principle axis frame!
+ -----------------------------------------------
+| PLEASE NOTE :                                 |
+| In contrast to most parts of ORCA, which keep |
+| the orientation of a system from the input,   |
+| the VPT2 module will rotate the system into   |
+| the principlal axes frame. This influences    |
+| all directional properties like dipole        |
+| or transition dipole components. Please check |
+| the geometry output below for the new coords !|
+ -----------------------------------------------
+
+ > Obtaining the initial Hessian.
+calling ORCA analytical Hessian for initial Hessian 
+VPT2 initial Hessian finished in   665.732534 seconds 
+VPT2 initial property finished in     0.000000 seconds 
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.82    nan        nan (       nan        nan        nan)
+1  -137.34    nan        nan (       nan        nan        nan)
+2  -125.50    nan        nan (       nan        nan        nan)
+3  -84.78    nan        nan (       nan        nan        nan)
+4  -81.34    nan        nan (       nan        nan        nan)
+5  -71.60    nan        nan (       nan        nan        nan)
+6  -63.11    nan        nan (       nan        nan        nan)
+7  -22.35    nan        nan (       nan        nan        nan)
+8   -7.83    nan        nan (       nan        nan        nan)
+9   17.00  6.357   0.023089 (  0.063490   0.060316   0.124180)
+10   26.67 12.009   0.027804 ( -0.038618  -0.011449  -0.161807)
+11   37.62 11.955   0.019623 ( -0.064113  -0.066314  -0.105427)
+12   42.54  0.947   0.001375 ( -0.031010  -0.008851   0.018308)
+13   46.18  8.733   0.011679 (  0.037952   0.084653  -0.055427)
+14   55.20  9.726   0.010880 (  0.067972   0.063466  -0.047238)
+15   62.19 21.038   0.020890 ( -0.089495   0.066329  -0.092095)
+16   65.57 15.697   0.014783 (  0.014852  -0.029495  -0.117016)
+17   70.32 20.424   0.017934 ( -0.046254  -0.056458  -0.112282)
+18   92.29 21.442   0.014347 (  0.050653   0.092947   0.056053)
+19  129.85  9.431   0.004485 (  0.060190   0.000208   0.029358)
+20  144.19  2.510   0.001075 (  0.005326  -0.007409  -0.031490)
+21  161.84 33.840   0.012912 ( -0.040743  -0.027749  -0.102381)
+22  189.64  8.685   0.002828 ( -0.026553  -0.046039   0.001833)
+23  235.26  6.969   0.001829 (  0.018432   0.037901  -0.007269)
+24  358.74 20.977   0.003611 (  0.033568  -0.049736  -0.003229)
+25  392.05 77.560   0.012216 (  0.090180  -0.063906  -0.000108)
+26  438.65 20.839   0.002934 ( -0.035503   0.012941   0.038802)
+27  455.17  3.469   0.000471 ( -0.011923   0.006162  -0.017045)
+28  558.85 122.947   0.013585 ( -0.014415  -0.002086  -0.115642)
+29  599.90 94.363   0.009713 ( -0.022184   0.039309  -0.087612)
+30  1243.86 85.959   0.004267 ( -0.032480  -0.055890   0.009423)
+31  1442.72 102.272   0.004377 (  0.053563   0.038377  -0.005970)
+32  2650.87 408.757   0.009522 (  0.095835   0.004107  -0.017906)
+33  2668.94 41.082   0.000951 (  0.015768   0.026387  -0.002370)
+34  2757.04 112.001   0.002509 ( -0.034829   0.035915   0.002374)
+35  3685.09 462.477   0.007750 ( -0.021803   0.084354  -0.012598)
+ > Generate 60 displacements .
+generating displaced geometries for force field 
+generating displaced geometries for property derivatives 
+Storing displaced geometries for hessian and property derivatives
+List of participating nodes    ...  vpt2.hostnames
+
+	<< Calculating Hessian on displaced geometry   1 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   2 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   3 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   4 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   5 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   6 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   7 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   8 (of  10)   >>
+	<< Calculating Hessian on displaced geometry   9 (of  10)   >>
+	<< Calculating Hessian on displaced geometry  10 (of  10)   >>
+VPT2 displaced Hessians finished in  7103.743161 seconds 
+ 
+------- collect hessians vpt2 -------- 
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.81    nan        nan (       nan        nan        nan)
+1  -137.30    nan        nan (       nan        nan        nan)
+2  -125.50    nan        nan (       nan        nan        nan)
+3  -84.71    nan        nan (       nan        nan        nan)
+4  -81.44    nan        nan (       nan        nan        nan)
+5  -71.57    nan        nan (       nan        nan        nan)
+6  -63.44    nan        nan (       nan        nan        nan)
+7  -22.36    nan        nan (       nan        nan        nan)
+8   -7.94    nan        nan (       nan        nan        nan)
+9   16.88  6.345   0.023213 (  0.063418   0.060040   0.124844)
+10   26.64 11.938   0.027674 ( -0.038337  -0.011017  -0.161501)
+11   37.60 12.011   0.019724 ( -0.064538  -0.066239  -0.105692)
+12   42.54  0.954   0.001385 ( -0.031345  -0.009426   0.017715)
+13   46.18  8.735   0.011680 (  0.037894   0.084679  -0.055439)
+14   55.19  9.718   0.010873 (  0.067933   0.063445  -0.047249)
+15   62.19 21.093   0.020944 ( -0.089539   0.066318  -0.092351)
+16   65.54 15.636   0.014731 (  0.015148  -0.029854  -0.116664)
+17   70.29 20.245   0.017785 ( -0.046179  -0.056276  -0.111739)
+18   92.27 21.495   0.014386 (  0.051059   0.092740   0.056373)
+19  130.03  9.400   0.004464 (  0.059772   0.000483   0.029850)
+20  143.94  2.660   0.001141 (  0.005481  -0.007479  -0.032482)
+21  161.80 33.828   0.012910 ( -0.040737  -0.027699  -0.102388)
+22  189.64  8.688   0.002829 ( -0.026563  -0.046046   0.001752)
+23  235.02  6.927   0.001820 (  0.018222   0.037894  -0.007220)
+24  358.77 21.663   0.003729 (  0.034197  -0.050488  -0.003165)
+25  392.52 77.062   0.012123 (  0.090100  -0.063287  -0.000238)
+26  440.63 21.892   0.003068 ( -0.033289   0.009833   0.043165)
+27  455.20  3.704   0.000503 ( -0.011848   0.006354  -0.017938)
+28  558.81 122.071   0.013489 ( -0.014186  -0.002336  -0.115250)
+29  594.48 93.400   0.009702 ( -0.023640   0.039578  -0.087043)
+30  1243.85 85.993   0.004269 ( -0.032491  -0.055899   0.009423)
+31  1438.18 103.131   0.004428 (  0.053627   0.038947  -0.005949)
+32  2652.79 411.122   0.009570 (  0.096062   0.004451  -0.017952)
+33  2668.95 39.899   0.000923 (  0.014971   0.026345  -0.002221)
+34  2757.05 112.031   0.002509 ( -0.034840   0.035913   0.002376)
+35  3688.75 461.679   0.007729 ( -0.022191   0.084139  -0.012526)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.83    nan        nan (       nan        nan        nan)
+1  -137.37    nan        nan (       nan        nan        nan)
+2  -125.49    nan        nan (       nan        nan        nan)
+3  -84.85    nan        nan (       nan        nan        nan)
+4  -81.25    nan        nan (       nan        nan        nan)
+5  -71.63    nan        nan (       nan        nan        nan)
+6  -62.81    nan        nan (       nan        nan        nan)
+7  -22.34    nan        nan (       nan        nan        nan)
+8   -7.71    nan        nan (       nan        nan        nan)
+9   17.11  6.369   0.022981 (  0.063543   0.060597   0.123579)
+10   26.70 12.077   0.027926 ( -0.038866  -0.011876  -0.162093)
+11   37.64 11.901   0.019526 ( -0.063691  -0.066387  -0.105175)
+12   42.54  0.943   0.001368 ( -0.030693  -0.008272   0.018919)
+13   46.17  8.731   0.011676 (  0.038007   0.084626  -0.055409)
+14   55.21  9.733   0.010887 (  0.068008   0.063500  -0.047217)
+15   62.18 20.984   0.020838 ( -0.089454   0.066344  -0.091838)
+16   65.59 15.767   0.014843 (  0.014570  -0.029166  -0.117389)
+17   70.36 20.587   0.018068 ( -0.046351  -0.056604  -0.112765)
+18   92.31 21.392   0.014311 (  0.050259   0.093153   0.055742)
+19  129.69  9.463   0.004506 (  0.060558  -0.000039   0.028951)
+20  144.43  2.366   0.001011 (  0.005221  -0.007338  -0.030501)
+21  161.87 33.853   0.012914 ( -0.040749  -0.027804  -0.102374)
+22  189.65  8.682   0.002827 ( -0.026542  -0.046029   0.001912)
+23  235.50  7.011   0.001838 (  0.018635   0.037913  -0.007319)
+24  358.77 20.531   0.003534 (  0.033230  -0.049181  -0.003292)
+25  391.72 77.553   0.012226 (  0.089971  -0.064272   0.000110)
+26  435.76 20.528   0.002909 ( -0.037830   0.016043   0.034936)
+27  455.13  3.294   0.000447 ( -0.012151   0.006087  -0.016192)
+28  558.90 123.827   0.013681 ( -0.014615  -0.001850  -0.116036)
+29  606.13 94.782   0.009656 ( -0.020804   0.038946  -0.087787)
+30  1243.88 85.927   0.004266 ( -0.032468  -0.055882   0.009423)
+31  1447.17 101.462   0.004329 (  0.053513   0.037813  -0.005992)
+32  2648.84 406.558   0.009478 (  0.095626   0.003791  -0.017862)
+33  2668.94 42.130   0.000975 (  0.016447   0.026420  -0.002497)
+34  2757.03 111.970   0.002508 ( -0.034818   0.035916   0.002371)
+35  3680.87 463.353   0.007773 ( -0.021423   0.084580  -0.012672)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.81    nan        nan (       nan        nan        nan)
+1  -138.04    nan        nan (       nan        nan        nan)
+2  -125.50    nan        nan (       nan        nan        nan)
+3  -85.56    nan        nan (       nan        nan        nan)
+4  -81.48    nan        nan (       nan        nan        nan)
+5  -71.85    nan        nan (       nan        nan        nan)
+6  -63.76    nan        nan (       nan        nan        nan)
+7  -23.15    nan        nan (       nan        nan        nan)
+8   -9.32    nan        nan (       nan        nan        nan)
+9   16.96  6.249   0.022756 (  0.064469   0.058672   0.123115)
+10   26.67 11.989   0.027759 ( -0.038823  -0.011334  -0.161626)
+11   37.60 11.997   0.019705 ( -0.065574  -0.066395  -0.104865)
+12   42.46  0.866   0.001260 ( -0.029118  -0.009285   0.018053)
+13   46.18  8.710   0.011647 (  0.038053   0.084173  -0.055801)
+14   55.18  9.730   0.010889 (  0.068038   0.063429  -0.047298)
+15   62.14 20.564   0.020435 ( -0.089158   0.065370  -0.090624)
+16   65.44 15.839   0.014945 (  0.011176  -0.026665  -0.118781)
+17   70.22 20.223   0.017783 ( -0.043388  -0.058445  -0.111737)
+18   92.22 21.309   0.014269 (  0.048768   0.093607   0.055935)
+19  127.24 10.823   0.005252 (  0.066701  -0.002655   0.028216)
+20  143.71  2.970   0.001276 ( -0.004117   0.008326   0.034497)
+21  161.81 33.717   0.012867 ( -0.040633  -0.027847  -0.102181)
+22  189.64  8.683   0.002827 ( -0.026592  -0.046012   0.001755)
+23  235.13  6.976   0.001832 (  0.018925   0.037709  -0.007202)
+24  347.08  2.033   0.000362 ( -0.011148  -0.015129  -0.002904)
+25  378.79 91.158   0.014861 (  0.093063  -0.078625   0.004213)
+26  405.21 28.800   0.004389 ( -0.044713   0.020175   0.044527)
+27  456.45  3.097   0.000419 ( -0.012627   0.006160  -0.014888)
+28  560.18 122.354   0.013488 (  0.014320   0.002214   0.115229)
+29  598.02 93.382   0.009643 (  0.022771  -0.039444   0.086996)
+30  1244.15 85.971   0.004267 (  0.032477   0.055888  -0.009422)
+31  1442.19 102.525   0.004390 ( -0.053686  -0.038370   0.005953)
+32  2666.98 61.881   0.001433 (  0.026492   0.026680  -0.004374)
+33  2692.11 379.684   0.008709 ( -0.091712  -0.001256   0.017219)
+34  2755.18 112.752   0.002527 (  0.035059  -0.035946  -0.002415)
+35  3686.50 463.389   0.007762 (  0.021804  -0.084425   0.012608)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.83    nan        nan (       nan        nan        nan)
+1  -136.83    nan        nan (       nan        nan        nan)
+2  -125.49    nan        nan (       nan        nan        nan)
+3  -84.28    nan        nan (       nan        nan        nan)
+4  -81.23    nan        nan (       nan        nan        nan)
+5  -71.41    nan        nan (       nan        nan        nan)
+6  -62.63    nan        nan (       nan        nan        nan)
+7  -21.82    nan        nan (       nan        nan        nan)
+8   -6.38    nan        nan (       nan        nan        nan)
+9   17.04  6.448   0.023373 (  0.062516   0.061765   0.125099)
+10   26.67 12.024   0.027837 ( -0.038530  -0.011455  -0.161929)
+11   37.63 11.918   0.019560 ( -0.062925  -0.066163  -0.105937)
+12   42.60  1.013   0.001468 ( -0.032463  -0.008620   0.018422)
+13   46.18  8.759   0.011713 (  0.037931   0.085046  -0.055148)
+14   55.22  9.724   0.010873 (  0.067953   0.063481  -0.047175)
+15   62.22 21.337   0.021176 ( -0.089583   0.066925  -0.093123)
+16   65.64 15.485   0.014568 (  0.017699  -0.031237  -0.115236)
+17   70.38 20.702   0.018164 ( -0.048130  -0.055262  -0.113107)
+18   92.35 21.554   0.014413 (  0.051984   0.092497   0.056167)
+19  131.71  8.592   0.004028 (  0.055680   0.002265   0.030378)
+20  144.58  2.144   0.000916 (  0.006481  -0.006560  -0.028822)
+21  161.87 33.962   0.012956 ( -0.040836  -0.027672  -0.102580)
+22  189.65  8.686   0.002828 ( -0.026519  -0.046058   0.001886)
+23  235.39  6.957   0.001825 (  0.018025   0.038038  -0.007301)
+24  361.16 42.130   0.007203 ( -0.055206   0.064346   0.003918)
+25  411.58 56.387   0.008460 (  0.078032  -0.048668  -0.001548)
+26  453.60  4.550   0.000619 ( -0.020655   0.009741  -0.009897)
+27  468.86 17.350   0.002285 (  0.029882  -0.010480  -0.035809)
+28  557.52 123.471   0.013676 ( -0.014494  -0.001979  -0.116024)
+29  602.11 95.629   0.009807 ( -0.021356   0.039070  -0.088459)
+30  1243.57 85.948   0.004268 ( -0.032483  -0.055892   0.009424)
+31  1443.15 102.070   0.004367 (  0.053464   0.038382  -0.005990)
+32  2610.21 409.314   0.009683 (  0.096688   0.002766  -0.018083)
+33  2670.71 48.508   0.001122 (  0.020147   0.026561  -0.003192)
+34  2758.90 111.647   0.002499 ( -0.034727   0.035880   0.002356)
+35  3683.68 461.578   0.007738 ( -0.021812   0.084282  -0.012586)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.80    nan        nan (       nan        nan        nan)
+1  -136.88    nan        nan (       nan        nan        nan)
+2  -125.48    nan        nan (       nan        nan        nan)
+3  -84.03    nan        nan (       nan        nan        nan)
+4  -81.30    nan        nan (       nan        nan        nan)
+5  -71.33    nan        nan (       nan        nan        nan)
+6  -62.78    nan        nan (       nan        nan        nan)
+7  -22.27    nan        nan (       nan        nan        nan)
+8   -7.54    nan        nan (       nan        nan        nan)
+9   17.01  6.401   0.023231 (  0.063853   0.060143   0.124646)
+10   26.75 11.940   0.027567 ( -0.037326  -0.012719  -0.161282)
+11   37.65 12.078   0.019807 ( -0.063827  -0.067006  -0.106035)
+12   42.55  0.953   0.001382 ( -0.031035  -0.009510   0.018134)
+13   46.18  8.696   0.011629 (  0.037938   0.084315  -0.055503)
+14   55.22  9.778   0.010933 (  0.067977   0.063683  -0.047507)
+15   62.20 21.121   0.020970 ( -0.089609   0.066409  -0.092358)
+16   66.10 19.957   0.018645 (  0.011116  -0.038982  -0.130391)
+17   71.14 16.631   0.014436 ( -0.050135  -0.049478  -0.097339)
+18   92.31 21.397   0.014313 (  0.050348   0.093012   0.055920)
+19  130.04  9.335   0.004433 (  0.059478   0.000945   0.029907)
+20  144.61  3.058   0.001306 (  0.003591  -0.007845  -0.035090)
+21  162.21 32.691   0.012445 ( -0.040177  -0.027611  -0.100340)
+22  189.78  8.667   0.002820 ( -0.026738  -0.045827   0.002282)
+23  235.29  6.968   0.001829 (  0.018527   0.037814  -0.007464)
+24  375.29  2.374   0.000391 ( -0.007558  -0.018119  -0.002276)
+25  403.71 93.041   0.014231 (  0.092507  -0.075326   0.000034)
+26  440.96 22.522   0.003154 ( -0.037184   0.014906   0.039358)
+27  476.03  3.623   0.000470 ( -0.012269   0.005664  -0.016951)
+28  577.95 114.022   0.012183 ( -0.013210  -0.003806  -0.109515)
+29  600.05 102.701   0.010569 ( -0.022758   0.039227  -0.092262)
+30  1248.11 86.113   0.004260 ( -0.032394  -0.055879   0.009417)
+31  1442.74 102.227   0.004375 (  0.053549   0.038371  -0.005970)
+32  2641.34 95.308   0.002228 (  0.038999   0.025762  -0.006605)
+33  2648.45 354.217   0.008259 ( -0.089281   0.002020   0.016844)
+34  2729.84 113.088   0.002558 ( -0.034587   0.036830   0.002323)
+35  3685.10 462.304   0.007747 ( -0.021796   0.084339  -0.012596)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.86    nan        nan (       nan        nan        nan)
+1  -137.92    nan        nan (       nan        nan        nan)
+2  -125.51    nan        nan (       nan        nan        nan)
+3  -85.81    nan        nan (       nan        nan        nan)
+4  -81.41    nan        nan (       nan        nan        nan)
+5  -71.92    nan        nan (       nan        nan        nan)
+6  -63.53    nan        nan (       nan        nan        nan)
+7  -22.45    nan        nan (       nan        nan        nan)
+8   -8.18    nan        nan (       nan        nan        nan)
+9   16.98  6.301   0.022910 (  0.062972   0.060611   0.123574)
+10   26.57 12.106   0.028136 ( -0.040420  -0.009581  -0.162512)
+11   37.58 11.796   0.019382 ( -0.064495  -0.065357  -0.104648)
+12   42.52  0.943   0.001369 ( -0.031006  -0.007842   0.018596)
+13   46.18  8.783   0.011746 (  0.037945   0.085113  -0.055331)
+14   55.17  9.630   0.010778 (  0.067928   0.063008  -0.046840)
+15   62.18 20.948   0.020805 ( -0.089309   0.066259  -0.091864)
+16   64.57  9.977   0.009541 (  0.019492  -0.013933  -0.094692)
+17   69.48 25.699   0.022839 (  0.040741   0.063756   0.130823)
+18   92.26 21.492   0.014384 (  0.051016   0.092867   0.056191)
+19  129.65  9.556   0.004551 (  0.061054  -0.000721   0.028693)
+20  143.69  1.964   0.000844 (  0.007464  -0.006978  -0.027193)
+21  161.43 35.134   0.013440 ( -0.041417  -0.027842  -0.104638)
+22  189.49  8.715   0.002840 ( -0.026245  -0.046362   0.001330)
+23  235.24  6.980   0.001832 (  0.018249   0.038075  -0.007031)
+24  333.02 41.858   0.007762 ( -0.057274   0.066813   0.004170)
+25  386.63 58.821   0.009395 (  0.081506  -0.052453  -0.000022)
+26  432.09  6.296   0.000900 ( -0.027293   0.012317   0.001770)
+27  437.07 17.553   0.002480 (  0.025947  -0.007691  -0.041804)
+28  538.54 126.771   0.014536 ( -0.015034  -0.001362  -0.119616)
+29  599.81 91.117   0.009381 ( -0.021956   0.039302  -0.085755)
+30  1239.40 85.805   0.004275 ( -0.032570  -0.055905   0.009430)
+31  1442.70 102.318   0.004379 (  0.053577   0.038383  -0.005970)
+32  2653.63 402.314   0.009362 (  0.095059   0.003079  -0.017783)
+33  2696.29 47.790   0.001094 (  0.018328   0.027382  -0.002973)
+34  2784.58 110.967   0.002461 ( -0.035101   0.034969   0.002433)
+35  3685.07 462.652   0.007753 ( -0.021810   0.084370  -0.012601)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.83    nan        nan (       nan        nan        nan)
+1  -137.36    nan        nan (       nan        nan        nan)
+2  -125.49    nan        nan (       nan        nan        nan)
+3  -84.79    nan        nan (       nan        nan        nan)
+4  -81.38    nan        nan (       nan        nan        nan)
+5  -71.38    nan        nan (       nan        nan        nan)
+6  -63.00    nan        nan (       nan        nan        nan)
+7  -22.37    nan        nan (       nan        nan        nan)
+8   -7.95    nan        nan (       nan        nan        nan)
+9   16.99  6.341   0.023045 (  0.063479   0.060341   0.123992)
+10   26.68 11.974   0.027719 ( -0.038370  -0.011364  -0.161610)
+11   37.64 11.960   0.019622 ( -0.064012  -0.066360  -0.105456)
+12   42.54  0.945   0.001372 ( -0.031019  -0.008819   0.018227)
+13   46.19  8.754   0.011704 (  0.037996   0.084680  -0.055585)
+14   55.21  9.822   0.010984 (  0.068335   0.063727  -0.047472)
+15   62.19 20.998   0.020851 ( -0.089645   0.066201  -0.091825)
+16   65.67 16.248   0.015278 (  0.013591  -0.031635  -0.118710)
+17   70.51 20.030   0.017542 ( -0.046237  -0.054784  -0.111370)
+18   92.27 21.443   0.014351 (  0.050670   0.093121   0.055784)
+19  129.85  9.388   0.004465 (  0.060056   0.000263   0.029291)
+20  144.30  2.671   0.001143 (  0.005046  -0.007852  -0.032494)
+21  161.94 33.477   0.012765 ( -0.040628  -0.027432  -0.101794)
+22  189.76  8.719   0.002837 ( -0.026606  -0.046098   0.002112)
+23  235.27  6.974   0.001830 (  0.018515   0.037861  -0.007360)
+24  360.40 19.307   0.003308 (  0.030470  -0.048754  -0.001630)
+25  392.61 79.787   0.012549 (  0.090803  -0.065549   0.002683)
+26  438.80 21.783   0.003066 ( -0.035287   0.013098   0.040605)
+27  454.22  1.593   0.000217 ( -0.009199   0.006706   0.009324)
+28  562.35 123.575   0.013570 ( -0.015084  -0.002266  -0.115486)
+29  599.92 94.449   0.009722 ( -0.022210   0.039316  -0.087651)
+30  1244.15 85.400   0.004239 ( -0.033029  -0.055307   0.009426)
+31  1442.72 102.284   0.004378 (  0.053563   0.038383  -0.005970)
+32  2650.68 404.964   0.009434 (  0.095277   0.006003  -0.017900)
+33  2662.90 55.847   0.001295 (  0.000649   0.035971  -0.000823)
+34  2758.76 101.036   0.002262 ( -0.039384   0.026455   0.003257)
+35  3685.06 462.543   0.007751 ( -0.021808   0.084360  -0.012598)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.82    nan        nan (       nan        nan        nan)
+1  -137.37    nan        nan (       nan        nan        nan)
+2  -125.50    nan        nan (       nan        nan        nan)
+3  -84.85    nan        nan (       nan        nan        nan)
+4  -81.33    nan        nan (       nan        nan        nan)
+5  -71.89    nan        nan (       nan        nan        nan)
+6  -63.26    nan        nan (       nan        nan        nan)
+7  -22.35    nan        nan (       nan        nan        nan)
+8   -7.74    nan        nan (       nan        nan        nan)
+9   17.01  6.367   0.023117 (  0.063454   0.060304   0.124315)
+10   26.66 12.048   0.027903 ( -0.038960  -0.011471  -0.162030)
+11   37.60 11.931   0.019597 ( -0.064219  -0.066209  -0.105306)
+12   42.54  0.950   0.001378 ( -0.031015  -0.008858   0.018387)
+13   46.17  8.714   0.011655 (  0.037905   0.084649  -0.055249)
+14   55.18  9.606   0.010750 (  0.067565   0.063141  -0.046886)
+15   62.19 21.073   0.020925 ( -0.089297   0.066464  -0.092376)
+16   65.41 14.801   0.013972 (  0.016643  -0.026484  -0.113990)
+17   70.07 21.101   0.018597 (  0.046041   0.058458   0.114279)
+18   92.31 21.464   0.014358 (  0.050679   0.092796   0.056384)
+19  129.85  9.457   0.004497 (  0.060312   0.000108   0.029321)
+20  143.98  2.221   0.000953 (  0.005977  -0.006752  -0.029519)
+21  161.66 34.509   0.013181 ( -0.040957  -0.028192  -0.103485)
+22  189.50  8.641   0.002816 ( -0.026451  -0.045980   0.001470)
+23  235.25  6.958   0.001826 (  0.018333   0.037944  -0.007113)
+24  355.88 24.024   0.004168 (  0.038232  -0.051775  -0.005107)
+25  391.10 73.613   0.011623 (  0.088613  -0.061319  -0.003249)
+26  438.34 18.697   0.002634 ( -0.037278   0.013532   0.032575)
+27  446.57 16.049   0.002219 ( -0.012679   0.005979  -0.044975)
+28  562.32 112.064   0.012306 ( -0.013044  -0.002153  -0.110143)
+29  599.90 95.400   0.009820 ( -0.022235   0.039286  -0.088217)
+30  1243.51 86.538   0.004297 ( -0.031928  -0.056474   0.009419)
+31  1442.72 102.262   0.004377 (  0.053563   0.038372  -0.005970)
+32  2650.97 423.935   0.009875 (  0.097612   0.004485  -0.018077)
+33  2659.49 25.590   0.000594 (  0.018263   0.016044  -0.001790)
+34  2771.34 112.305   0.002502 (  0.028310  -0.041218  -0.001433)
+35  3685.11 462.412   0.007749 ( -0.021798   0.084349  -0.012598)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.83    nan        nan (       nan        nan        nan)
+1  -138.18    nan        nan (       nan        nan        nan)
+2  -125.53    nan        nan (       nan        nan        nan)
+3  -85.76    nan        nan (       nan        nan        nan)
+4  -81.47    nan        nan (       nan        nan        nan)
+5  -71.94    nan        nan (       nan        nan        nan)
+6  -63.57    nan        nan (       nan        nan        nan)
+7  -23.24    nan        nan (       nan        nan        nan)
+8   -9.56    nan        nan (       nan        nan        nan)
+9   15.90  6.857   0.026627 (  0.065015   0.063449   0.135552)
+10   26.49 11.310   0.026364 ( -0.037061  -0.008958  -0.157830)
+11   37.60 11.910   0.019561 ( -0.064305  -0.065813  -0.105329)
+12   42.49  0.844   0.001226 ( -0.029085  -0.010079   0.016695)
+13   46.12  8.752   0.011718 (  0.039605   0.084532  -0.054812)
+14   55.19  9.676   0.010827 (  0.068247   0.062646  -0.047378)
+15   62.12 20.499   0.020376 ( -0.088701   0.064408  -0.091429)
+16   65.51 15.101   0.014235 (  0.012714  -0.026009  -0.115746)
+17   70.09 20.452   0.018020 (  0.041168   0.060607   0.112480)
+18   92.26 20.964   0.014031 (  0.048182   0.093302   0.054812)
+19  126.34 12.253   0.005989 (  0.070247  -0.002331   0.032381)
+20  143.19  3.331   0.001436 (  0.004483  -0.007904  -0.036793)
+21  161.67 33.911   0.012952 ( -0.040762  -0.027398  -0.102664)
+22  189.62  8.646   0.002816 ( -0.026584  -0.045889   0.001751)
+23  235.09  6.975   0.001832 (  0.019024   0.037689  -0.007052)
+24  344.37  2.427   0.000435 ( -0.013713  -0.015697  -0.000819)
+25  377.38 97.365   0.015932 (  0.098263  -0.079117  -0.004079)
+26  434.36 17.334   0.002464 ( -0.037552   0.018435   0.026725)
+27  455.06  2.902   0.000394 ( -0.010720   0.005069  -0.015910)
+28  544.74 62.335   0.007066 (  0.017719  -0.040253   0.071637)
+29  559.24 159.487   0.017610 (  0.018249  -0.005672   0.131321)
+30  1243.86 86.007   0.004270 ( -0.032494  -0.055903   0.009423)
+31  1432.48 101.463   0.004374 (  0.053491   0.038425  -0.006009)
+32  2649.36 408.922   0.009531 (  0.095891   0.003911  -0.017910)
+33  2668.97 41.785   0.000967 (  0.016249   0.026395  -0.002456)
+34  2757.06 112.024   0.002509 ( -0.034831   0.035919   0.002373)
+35  3750.85 452.126   0.007443 ( -0.021455   0.082653  -0.012311)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.82    nan        nan (       nan        nan        nan)
+1  -136.77    nan        nan (       nan        nan        nan)
+2  -125.47    nan        nan (       nan        nan        nan)
+3  -84.18    nan        nan (       nan        nan        nan)
+4  -81.25    nan        nan (       nan        nan        nan)
+5  -71.36    nan        nan (       nan        nan        nan)
+6  -62.82    nan        nan (       nan        nan        nan)
+7  -21.81    nan        nan (       nan        nan        nan)
+8   -6.21    nan        nan (       nan        nan        nan)
+9   17.69  5.977   0.020869 (  0.062551   0.058209   0.116482)
+10   26.82 12.511   0.028811 ( -0.039652  -0.013246  -0.164508)
+11   37.64 11.986   0.019662 ( -0.064025  -0.066710  -0.105418)
+12   42.57  1.019   0.001478 ( -0.032225  -0.007861   0.019435)
+13   46.22  8.712   0.011640 (  0.036812   0.084660  -0.055836)
+14   55.21  9.784   0.010944 (  0.067817   0.064124  -0.047250)
+15   62.23 21.378   0.021214 ( -0.089929   0.067491  -0.092584)
+16   65.61 16.074   0.015130 (  0.016180  -0.031675  -0.117748)
+17   70.48 20.438   0.017908 ( -0.049524  -0.053725  -0.112110)
+18   92.29 21.772   0.014568 (  0.052111   0.092834   0.056869)
+19  132.26  7.741   0.003614 (  0.053458   0.001926   0.027436)
+20  144.83  2.031   0.000866 (  0.005966  -0.007049  -0.027943)
+21  161.96 33.784   0.012881 ( -0.040720  -0.028018  -0.102167)
+22  189.66  8.708   0.002835 ( -0.026517  -0.046136   0.001896)
+23  235.42  6.946   0.001822 (  0.018080   0.037951  -0.007409)
+24  363.10 42.077   0.007156 ( -0.055373   0.063854   0.003549)
+25  412.40 52.064   0.007796 (  0.073183  -0.049106   0.005362)
+26  440.08 25.872   0.003630 ( -0.038940   0.013425   0.043975)
+27  455.32  4.128   0.000560 ( -0.014624   0.007823  -0.016876)
+28  558.92 128.441   0.014191 ( -0.015019  -0.000970  -0.118169)
+29  650.04 85.945   0.008164 ( -0.021616   0.037938  -0.079107)
+30  1243.87 85.918   0.004265 ( -0.032467  -0.055878   0.009424)
+31  1452.50 103.028   0.004380 (  0.053600   0.038366  -0.005936)
+32  2652.39 408.672   0.009514 (  0.095785   0.004348  -0.017906)
+33  2668.92 40.264   0.000932 (  0.015196   0.026373  -0.002266)
+34  2757.02 111.975   0.002508 ( -0.034826   0.035909   0.002374)
+35  3620.06 473.094   0.008070 ( -0.022174   0.086094  -0.012889)
+----- collect hessians vpt2 done ! ---
+
+processing dipole derivatives 
+
+ Computing mean and mean square displacements of normal modes 
+
+ mode      frequency         <q>          <q^2>
+------------------------------------------------
+  0      -63.1149876           nan    -0.9538097
+  1      -22.3546671           nan    -2.6929360
+  2       -7.8334362           nan    -7.6849654
+  3       17.0007862           nan     3.5409943
+  4       26.6717901           nan     2.2570546
+  5       37.6210971           nan     1.6001577
+  6       42.5409267           nan     1.4151005
+  7       46.1779184           nan     1.3036466
+  8       55.2015852           nan     1.0905427
+  9       62.1868473           nan     0.9680453
+ 10       65.5683866           nan     0.9181206
+ 11       70.3245007           nan     0.8560272
+ 12       92.2893003           nan     0.6522932
+ 13      129.8500812           nan     0.4636092
+ 14      144.1912302           nan     0.4174989
+ 15      161.8386848           nan     0.3719734
+ 16      189.6440007           nan     0.3174352
+ 17      235.2645021           nan     0.2558809
+ 18      358.7374777           nan     0.1678099
+ 19      392.0489319           nan     0.1535515
+ 20      438.6458622           nan     0.1372398
+ 21      455.1654681           nan     0.1322589
+ 22      558.8532705           nan     0.1077200
+ 23      599.9018490           nan     0.1003492
+ 24     1243.8612401           nan     0.0483974
+ 25     1442.7176279           nan     0.0417266
+ 26     2650.8742674           nan     0.0227094
+ 27     2668.9407148           nan     0.0225556
+ 28     2757.0380727           nan     0.0218349
+ 29     3685.0866132           nan     0.0163360
+------------------------------------------------
+
+Write the harmonic data into the VPT2 file.
+Calling the VPT2 program via:
+    /Users/shuosun/Work/hydrate_salt/.local/orca/orca_vpt2 vpt2.vpt2 
+orca_vpt vpt2_filename: vpt2.vpt2
+
+
+  *******************************
+                         .@      
+                      .@@@       
+                   @@@@@@*       
+                @@@@@@@@         
+               @@@@@@@@          
+             @@@@@@@@@           
+            @@@@@@@@@@           
+           @@@@@@@@@@@           
+         @@@@@@@@@@@@@@          
+   @@@@@@@@@@@@@@@@@@@@@         
+   @@@@@@@@@@@@@@@@@    @@@@@@@  
+         ORCA VPT2/GVPT2 Analysis
+  *******************************
+
+VPT2 Settings:
+    Basename:                                vpt2
+    Pickettname:                                
+    Minimise the Orca amount of output:      true
+    Rotational symmetry detection threshold: 1.00e-04
+    Anharmonic displacement factor:          0.050
+    Property deriv. displ. factor:           0.050
+    Cutoff value when reading the Hessian:   1.00e-14
+    Print-level:                             1  
+    Averaged prop. (0=none,1=NMR,2=Atensor,3=Jcouplings, 4=Gtensor): 0  
+
+geometry reading: vpt2.vpt2
+geometry read: vpt2.vpt2
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -150.82    nan        nan (       nan        nan        nan)
+1  -137.34    nan        nan (       nan        nan        nan)
+2  -125.50    nan        nan (       nan        nan        nan)
+3  -84.78    nan        nan (       nan        nan        nan)
+4  -81.34    nan        nan (       nan        nan        nan)
+5  -71.60    nan        nan (       nan        nan        nan)
+6  -63.11    nan        nan (       nan        nan        nan)
+7  -22.35    nan        nan (       nan        nan        nan)
+8   -7.83    nan        nan (       nan        nan        nan)
+9   17.00  6.357   0.023089 (  0.063490   0.060316   0.124180)
+10   26.67 12.009   0.027804 ( -0.038618  -0.011449  -0.161807)
+11   37.62 11.955   0.019623 ( -0.064113  -0.066314  -0.105427)
+12   42.54  0.947   0.001375 ( -0.031010  -0.008851   0.018308)
+13   46.18  8.733   0.011679 (  0.037952   0.084653  -0.055427)
+14   55.20  9.726   0.010880 (  0.067972   0.063466  -0.047238)
+15   62.19 21.038   0.020890 ( -0.089495   0.066329  -0.092095)
+16   65.57 15.697   0.014783 (  0.014852  -0.029495  -0.117016)
+17   70.32 20.424   0.017934 ( -0.046254  -0.056458  -0.112282)
+18   92.29 21.442   0.014347 (  0.050653   0.092947   0.056053)
+19  129.85  9.431   0.004485 (  0.060190   0.000208   0.029358)
+20  144.19  2.510   0.001075 (  0.005326  -0.007409  -0.031490)
+21  161.84 33.840   0.012912 ( -0.040743  -0.027749  -0.102381)
+22  189.64  8.685   0.002828 ( -0.026553  -0.046039   0.001833)
+23  235.26  6.969   0.001829 (  0.018432   0.037901  -0.007269)
+24  358.74 20.977   0.003611 (  0.033568  -0.049736  -0.003229)
+25  392.05 77.560   0.012216 (  0.090180  -0.063906  -0.000108)
+26  438.65 20.839   0.002934 ( -0.035503   0.012941   0.038802)
+27  455.17  3.469   0.000471 ( -0.011923   0.006162  -0.017045)
+28  558.85 122.947   0.013585 ( -0.014415  -0.002086  -0.115642)
+29  599.90 94.363   0.009713 ( -0.022184   0.039309  -0.087612)
+30  1243.86 85.959   0.004267 ( -0.032480  -0.055890   0.009423)
+31  1442.72 102.272   0.004377 (  0.053563   0.038377  -0.005970)
+32  2650.87 408.757   0.009522 (  0.095835   0.004107  -0.017906)
+33  2668.94 41.082   0.000951 (  0.015768   0.026387  -0.002370)
+34  2757.04 112.001   0.002509 ( -0.034829   0.035915   0.002374)
+35  3685.09 462.477   0.007750 ( -0.021803   0.084354  -0.012598)
+
+ Analysis of possible Fermi resonances with VPT2 denominators 
+ below 10 wavenumbers (denominator values in wavenumbers): 
+
+ possible Type II resonance 10 mode 0 0 2     7.833436 
+ possible Type II resonance 10 mode 0 1 5     3.139223 
+ possible Type II resonance 10 mode 0 1 6     1.780606 
+ possible Type II resonance 10 mode 0 1 7     5.417598 
+ possible Type II resonance 10 mode 0 2 7     9.103633 
+ possible Type II resonance 10 mode 0 2 8     0.079966 
+ possible Type II resonance 10 mode 0 2 9     6.905296 
+ possible Type II resonance 10 mode 0 3 11     9.791273 
+ possible Type II resonance 10 mode 0 4 12     2.502523 
+ possible Type II resonance 10 mode 0 5 12     8.446784 
+ possible Type II resonance 10 mode 0 9 13     4.548246 
+ possible Type II resonance 10 mode 0 10 13     1.166707 
+ possible Type II resonance 10 mode 0 11 13     3.589407 
+ possible Type II resonance 10 mode 0 12 15     6.434397 
+ possible Type II resonance 10 mode 0 13 16     3.321068 
+ possible Type II resonance 10 mode 0 19 21     0.001549 
+ possible Type II resonance 10 mode 1 1 2     7.833436 
+ possible Type I resonance mode 1 2     6.687795 
+ possible Type II resonance 10 mode 1 2 3     2.479555 
+ possible Type II resonance 10 mode 1 3 5     1.734356 
+ possible Type II resonance 10 mode 1 3 6     3.185473 
+ possible Type II resonance 10 mode 1 3 7     6.822465 
+ possible Type II resonance 10 mode 1 4 6     6.485530 
+ possible Type II resonance 10 mode 1 4 7     2.848539 
+ possible Type II resonance 10 mode 1 4 8     6.175128 
+ possible Type II resonance 10 mode 1 5 8     4.774179 
+ possible Type II resonance 10 mode 1 5 9     2.211083 
+ possible Type II resonance 10 mode 1 5 10     5.592622 
+ possible Type II resonance 10 mode 1 6 8     9.694009 
+ possible Type II resonance 10 mode 1 6 9     2.708747 
+ possible Type II resonance 10 mode 1 6 10     0.672793 
+ possible Type II resonance 10 mode 1 6 11     5.428907 
+ possible Type II resonance 10 mode 1 7 9     6.345738 
+ possible Type II resonance 10 mode 1 7 10     2.964199 
+ possible Type II resonance 10 mode 1 7 11     1.791915 
+ possible Type II resonance 10 mode 1 8 11     7.231752 
+ possible Type II resonance 10 mode 1 9 12     7.747786 
+ possible Type II resonance 10 mode 1 10 12     4.366247 
+ possible Type II resonance 10 mode 1 11 12     0.389868 
+ possible Type II resonance 10 mode 1 13 14     8.013518 
+ possible Type II resonance 10 mode 1 13 15     9.633936 
+ possible Type II resonance 10 mode 1 14 15     4.707212 
+ possible Type II resonance 10 mode 1 15 16     5.450649 
+ possible Type II resonance 10 mode 1 20 21     5.835061 
+ possible Type II resonance 10 mode 1 26 27     4.288220 
+ possible Type II resonance 10 mode 2 0 0     7.833436 
+ possible Type II resonance 10 mode 2 1 1     7.833436 
+ possible Type II resonance 10 mode 2 1 2     6.687795 
+ possible Type I resonance mode 2 2     7.833436 
+ possible Type II resonance 10 mode 2 2 2     7.833436 
+ possible Type II resonance 10 mode 2 3 3     7.833436 
+ possible Type II resonance 10 mode 2 3 4     1.837568 
+ possible Type II resonance 10 mode 2 4 4     7.833436 
+ possible Type II resonance 10 mode 2 4 5     3.115871 
+ possible Type II resonance 10 mode 2 4 6     8.035700 
+ possible Type II resonance 10 mode 2 5 5     7.833436 
+ possible Type II resonance 10 mode 2 5 6     2.913607 
+ possible Type II resonance 10 mode 2 5 7     0.723385 
+ possible Type II resonance 10 mode 2 5 8     9.747052 
+ possible Type II resonance 10 mode 2 6 6     7.833436 
+ possible Type II resonance 10 mode 2 6 7     4.196445 
+ possible Type II resonance 10 mode 2 6 8     4.827222 
+ possible Type II resonance 10 mode 2 7 7     7.833436 
+ possible Type II resonance 10 mode 2 7 8     1.190231 
+ possible Type II resonance 10 mode 2 7 9     8.175493 
+ possible Type II resonance 10 mode 2 8 8     7.833436 
+ possible Type II resonance 10 mode 2 8 9     0.848174 
+ possible Type II resonance 10 mode 2 8 10     2.533365 
+ possible Type II resonance 10 mode 2 8 11     7.289479 
+ possible Type II resonance 10 mode 2 9 9     7.833436 
+ possible Type II resonance 10 mode 2 9 10     4.451897 
+ possible Type II resonance 10 mode 2 9 11     0.304217 
+ possible Type II resonance 10 mode 2 10 10     7.833436 
+ possible Type II resonance 10 mode 2 10 11     3.077322 
+ possible Type II resonance 10 mode 2 11 11     7.833436 
+ possible Type II resonance 10 mode 2 12 12     7.833436 
+ possible Type II resonance 10 mode 2 13 13     7.833436 
+ possible Type II resonance 10 mode 2 13 14     6.507713 
+ possible Type II resonance 10 mode 2 14 14     7.833436 
+ possible Type II resonance 10 mode 2 14 15     9.814018 
+ possible Type II resonance 10 mode 2 15 15     7.833436 
+ possible Type II resonance 10 mode 2 16 16     7.833436 
+ possible Type II resonance 10 mode 2 17 17     7.833436 
+ possible Type II resonance 10 mode 2 18 18     7.833436 
+ possible Type II resonance 10 mode 2 19 19     7.833436 
+ possible Type II resonance 10 mode 2 20 20     7.833436 
+ possible Type II resonance 10 mode 2 20 21     8.686170 
+ possible Type II resonance 10 mode 2 21 21     7.833436 
+ possible Type II resonance 10 mode 2 22 22     7.833436 
+ possible Type II resonance 10 mode 2 23 23     7.833436 
+ possible Type II resonance 10 mode 2 24 24     7.833436 
+ possible Type II resonance 10 mode 2 25 25     7.833436 
+ possible Type II resonance 10 mode 2 26 26     7.833436 
+ possible Type II resonance 10 mode 2 27 27     7.833436 
+ possible Type II resonance 10 mode 2 28 28     7.833436 
+ possible Type II resonance 10 mode 2 29 29     7.833436 
+ possible Type II resonance 10 mode 3 2 1     2.479555 
+ possible Type II resonance 10 mode 3 3 2     7.833436 
+ possible Type II resonance 10 mode 3 4 3     7.329782 
+ possible Type II resonance 10 mode 3 5 3     3.619525 
+ possible Type II resonance 10 mode 3 5 4     6.051479 
+ possible Type II resonance 10 mode 3 6 3     8.539354 
+ possible Type II resonance 10 mode 3 6 4     1.131650 
+ possible Type II resonance 10 mode 3 7 4     2.505342 
+ possible Type II resonance 10 mode 3 7 5     8.443965 
+ possible Type II resonance 10 mode 3 8 5     0.579702 
+ possible Type II resonance 10 mode 3 8 6     4.340128 
+ possible Type II resonance 10 mode 3 8 7     7.977119 
+ possible Type II resonance 10 mode 3 9 5     7.564964 
+ possible Type II resonance 10 mode 3 9 6     2.645134 
+ possible Type II resonance 10 mode 3 9 7     0.991857 
+ possible Type II resonance 10 mode 3 10 6     6.026674 
+ possible Type II resonance 10 mode 3 10 7     2.389682 
+ possible Type II resonance 10 mode 3 10 8     6.633985 
+ possible Type II resonance 10 mode 3 11 7     7.145796 
+ possible Type II resonance 10 mode 3 11 8     1.877871 
+ possible Type II resonance 10 mode 3 11 9     8.863133 
+ possible Type II resonance 10 mode 3 12 10     9.720128 
+ possible Type II resonance 10 mode 3 12 11     4.964013 
+ possible Type II resonance 10 mode 3 14 13     2.659637 
+ possible Type II resonance 10 mode 3 15 14     0.646668 
+ possible Type II resonance 10 mode 3 21 20     0.481180 
+ possible Type II resonance 10 mode 3 27 26     1.065661 
+ possible Type I resonance mode 4 3     7.329782 
+ possible Type II resonance 10 mode 4 3 2     1.837568 
+ possible Type II resonance 10 mode 4 4 2     7.833436 
+ possible Type II resonance 10 mode 4 5 3     6.051479 
+ possible Type II resonance 10 mode 4 6 3     1.131650 
+ possible Type II resonance 10 mode 4 7 3     2.505342 
+ possible Type II resonance 10 mode 4 7 4     7.165662 
+ possible Type II resonance 10 mode 4 8 4     1.858005 
+ possible Type II resonance 10 mode 4 8 5     9.091302 
+ possible Type II resonance 10 mode 4 9 4     8.843267 
+ possible Type II resonance 10 mode 4 9 5     2.106040 
+ possible Type II resonance 10 mode 4 9 6     7.025870 
+ possible Type II resonance 10 mode 4 10 5     1.275499 
+ possible Type II resonance 10 mode 4 10 6     3.644330 
+ possible Type II resonance 10 mode 4 10 7     7.281322 
+ possible Type II resonance 10 mode 4 11 5     6.031614 
+ possible Type II resonance 10 mode 4 11 6     1.111784 
+ possible Type II resonance 10 mode 4 11 7     2.525208 
+ possible Type II resonance 10 mode 4 12 9     3.430663 
+ possible Type II resonance 10 mode 4 12 10     0.049124 
+ possible Type II resonance 10 mode 4 12 11     4.706991 
+ possible Type II resonance 10 mode 4 15 13     5.316813 
+ possible Type II resonance 10 mode 4 15 14     9.024335 
+ possible Type II resonance 10 mode 4 16 15     1.133526 
+ possible Type II resonance 10 mode 4 19 18     6.639664 
+ possible Type II resonance 10 mode 4 27 26     8.605343 
+ possible Type II resonance 10 mode 5 1 0     3.139223 
+ possible Type I resonance mode 5 3     3.619525 
+ possible Type II resonance 10 mode 5 3 1     1.734356 
+ possible Type II resonance 10 mode 5 4 2     3.115871 
+ possible Type II resonance 10 mode 5 5 2     7.833436 
+ possible Type II resonance 10 mode 5 7 3     8.443965 
+ possible Type II resonance 10 mode 5 8 3     0.579702 
+ possible Type II resonance 10 mode 5 8 4     9.091302 
+ possible Type II resonance 10 mode 5 9 3     7.564964 
+ possible Type II resonance 10 mode 5 9 4     2.106040 
+ possible Type II resonance 10 mode 5 10 4     1.275499 
+ possible Type II resonance 10 mode 5 10 5     9.673808 
+ possible Type II resonance 10 mode 5 11 4     6.031614 
+ possible Type II resonance 10 mode 5 11 5     4.917693 
+ possible Type II resonance 10 mode 5 11 6     9.837523 
+ possible Type II resonance 10 mode 5 12 7     8.490285 
+ possible Type II resonance 10 mode 5 12 8     0.533382 
+ possible Type II resonance 10 mode 5 12 9     7.518644 
+ possible Type II resonance 10 mode 5 13 12     0.060316 
+ possible Type II resonance 10 mode 5 15 13     5.632493 
+ possible Type II resonance 10 mode 5 16 14     7.831673 
+ possible Type II resonance 10 mode 5 16 15     9.815781 
+ possible Type II resonance 10 mode 5 17 16     7.999404 
+ possible Type II resonance 10 mode 5 19 18     4.309643 
+ possible Type II resonance 10 mode 5 20 19     8.975833 
+ possible Type II resonance 10 mode 5 23 22     3.427482 
+ possible Type II resonance 10 mode 6 1 0     1.780606 
+ possible Type I resonance mode 6 3     8.539354 
+ possible Type II resonance 10 mode 6 3 1     3.185473 
+ possible Type II resonance 10 mode 6 4 1     6.485530 
+ possible Type II resonance 10 mode 6 4 2     8.035700 
+ possible Type II resonance 10 mode 6 5 2     2.913607 
+ possible Type II resonance 10 mode 6 6 2     7.833436 
+ possible Type II resonance 10 mode 6 8 3     4.340128 
+ possible Type II resonance 10 mode 6 9 3     2.645134 
+ possible Type II resonance 10 mode 6 9 4     7.025870 
+ possible Type II resonance 10 mode 6 10 3     6.026674 
+ possible Type II resonance 10 mode 6 10 4     3.644330 
+ possible Type II resonance 10 mode 6 11 4     1.111784 
+ possible Type II resonance 10 mode 6 11 5     9.837523 
+ possible Type II resonance 10 mode 6 12 6     7.207447 
+ possible Type II resonance 10 mode 6 12 7     3.570455 
+ possible Type II resonance 10 mode 6 12 8     5.453212 
+ possible Type II resonance 10 mode 6 13 12     4.980146 
+ possible Type II resonance 10 mode 6 14 12     9.361003 
+ possible Type II resonance 10 mode 6 16 14     2.911844 
+ possible Type II resonance 10 mode 6 17 16     3.079575 
+ possible Type II resonance 10 mode 6 19 18     9.229472 
+ possible Type II resonance 10 mode 6 20 19     4.056004 
+ possible Type II resonance 10 mode 6 23 22     1.492348 
+ possible Type II resonance 10 mode 7 1 0     5.417598 
+ possible Type II resonance 10 mode 7 2 0     9.103633 
+ possible Type II resonance 10 mode 7 3 1     6.822465 
+ possible Type I resonance mode 7 4     7.165662 
+ possible Type II resonance 10 mode 7 4 1     2.848539 
+ possible Type II resonance 10 mode 7 5 2     0.723385 
+ possible Type II resonance 10 mode 7 6 2     4.196445 
+ possible Type II resonance 10 mode 7 7 2     7.833436 
+ possible Type II resonance 10 mode 7 8 3     7.977119 
+ possible Type II resonance 10 mode 7 9 3     0.991857 
+ possible Type II resonance 10 mode 7 10 3     2.389682 
+ possible Type II resonance 10 mode 7 10 4     7.281322 
+ possible Type II resonance 10 mode 7 11 3     7.145796 
+ possible Type II resonance 10 mode 7 11 4     2.525208 
+ possible Type II resonance 10 mode 7 12 5     8.490285 
+ possible Type II resonance 10 mode 7 12 6     3.570455 
+ possible Type II resonance 10 mode 7 12 7     0.066536 
+ possible Type II resonance 10 mode 7 12 8     9.090203 
+ possible Type II resonance 10 mode 7 13 12     8.617137 
+ possible Type II resonance 10 mode 7 14 12     5.724012 
+ possible Type II resonance 10 mode 7 16 14     0.725148 
+ possible Type II resonance 10 mode 7 17 16     0.557417 
+ possible Type II resonance 10 mode 7 20 19     0.419012 
+ possible Type II resonance 10 mode 7 23 22     5.129340 
+ possible Type II resonance 10 mode 8 2 0     0.079966 
+ possible Type I resonance mode 8 4     1.858005 
+ possible Type II resonance 10 mode 8 4 1     6.175128 
+ possible Type II resonance 10 mode 8 5 1     4.774179 
+ possible Type II resonance 10 mode 8 5 2     9.747052 
+ possible Type II resonance 10 mode 8 6 1     9.694009 
+ possible Type II resonance 10 mode 8 6 2     4.827222 
+ possible Type II resonance 10 mode 8 7 2     1.190231 
+ possible Type II resonance 10 mode 8 8 2     7.833436 
+ possible Type II resonance 10 mode 8 10 3     6.633985 
+ possible Type II resonance 10 mode 8 11 3     1.877871 
+ possible Type II resonance 10 mode 8 12 5     0.533382 
+ possible Type II resonance 10 mode 8 12 6     5.453212 
+ possible Type II resonance 10 mode 8 12 7     9.090203 
+ possible Type II resonance 10 mode 8 13 10     9.080109 
+ possible Type II resonance 10 mode 8 13 11     4.323995 
+ possible Type II resonance 10 mode 8 14 12     3.299655 
+ possible Type II resonance 10 mode 8 16 13     4.592334 
+ possible Type II resonance 10 mode 8 16 14     9.748815 
+ possible Type II resonance 10 mode 8 17 16     9.581084 
+ possible Type II resonance 10 mode 8 20 19     8.604655 
+ possible Type II resonance 10 mode 8 21 19     7.914951 
+ possible Type II resonance 10 mode 9 2 0     6.905296 
+ possible Type I resonance mode 9 4     8.843267 
+ possible Type II resonance 10 mode 9 5 1     2.211083 
+ possible Type II resonance 10 mode 9 6 1     2.708747 
+ possible Type II resonance 10 mode 9 7 1     6.345738 
+ possible Type II resonance 10 mode 9 7 2     8.175493 
+ possible Type II resonance 10 mode 9 8 2     0.848174 
+ possible Type II resonance 10 mode 9 9 2     7.833436 
+ possible Type II resonance 10 mode 9 11 3     8.863133 
+ possible Type II resonance 10 mode 9 12 4     3.430663 
+ possible Type II resonance 10 mode 9 12 5     7.518644 
+ possible Type II resonance 10 mode 9 13 9     5.476387 
+ possible Type II resonance 10 mode 9 13 10     2.094847 
+ possible Type II resonance 10 mode 9 13 11     2.661267 
+ possible Type II resonance 10 mode 9 15 12     7.362537 
+ possible Type II resonance 10 mode 9 16 13     2.392928 
+ possible Type II resonance 10 mode 9 21 19     0.929689 
+ possible Type I resonance mode 10 5     9.673808 
+ possible Type II resonance 10 mode 10 5 1     5.592622 
+ possible Type II resonance 10 mode 10 6 1     0.672793 
+ possible Type II resonance 10 mode 10 7 1     2.964199 
+ possible Type II resonance 10 mode 10 8 2     2.533365 
+ possible Type II resonance 10 mode 10 9 2     4.451897 
+ possible Type II resonance 10 mode 10 10 2     7.833436 
+ possible Type II resonance 10 mode 10 12 3     9.720128 
+ possible Type II resonance 10 mode 10 12 4     0.049124 
+ possible Type II resonance 10 mode 10 13 8     9.080109 
+ possible Type II resonance 10 mode 10 13 9     2.094847 
+ possible Type II resonance 10 mode 10 13 10     1.286692 
+ possible Type II resonance 10 mode 10 13 11     6.042806 
+ possible Type II resonance 10 mode 10 14 11     8.298343 
+ possible Type II resonance 10 mode 10 15 12     3.980998 
+ possible Type II resonance 10 mode 10 16 13     5.774467 
+ possible Type II resonance 10 mode 10 17 15     7.857431 
+ possible Type II resonance 10 mode 10 21 19     2.451850 
+ possible Type II resonance 10 mode 11 3 0     9.791273 
+ possible Type I resonance mode 11 5     4.917693 
+ possible Type II resonance 10 mode 11 6 1     5.428907 
+ possible Type II resonance 10 mode 11 7 1     1.791915 
+ possible Type II resonance 10 mode 11 8 1     7.231752 
+ possible Type II resonance 10 mode 11 8 2     7.289479 
+ possible Type II resonance 10 mode 11 9 2     0.304217 
+ possible Type II resonance 10 mode 11 10 2     3.077322 
+ possible Type II resonance 10 mode 11 11 2     7.833436 
+ possible Type II resonance 10 mode 11 12 3     4.964013 
+ possible Type II resonance 10 mode 11 12 4     4.706991 
+ possible Type II resonance 10 mode 11 13 8     4.323995 
+ possible Type II resonance 10 mode 11 13 9     2.661267 
+ possible Type II resonance 10 mode 11 13 10     6.042806 
+ possible Type II resonance 10 mode 11 14 10     8.298343 
+ possible Type II resonance 10 mode 11 14 11     3.542229 
+ possible Type II resonance 10 mode 11 15 12     0.775116 
+ possible Type II resonance 10 mode 11 17 15     3.101317 
+ possible Type II resonance 10 mode 11 20 18     9.583884 
+ possible Type II resonance 10 mode 11 21 19     7.207965 
+ possible Type II resonance 10 mode 12 4 0     2.502523 
+ possible Type II resonance 10 mode 12 5 0     8.446784 
+ possible Type I resonance mode 12 6     7.207447 
+ possible Type I resonance mode 12 7     0.066536 
+ possible Type II resonance 10 mode 12 9 1     7.747786 
+ possible Type II resonance 10 mode 12 10 1     4.366247 
+ possible Type II resonance 10 mode 12 11 1     0.389868 
+ possible Type II resonance 10 mode 12 12 2     7.833436 
+ possible Type II resonance 10 mode 12 13 5     0.060316 
+ possible Type II resonance 10 mode 12 13 6     4.980146 
+ possible Type II resonance 10 mode 12 13 7     8.617137 
+ possible Type II resonance 10 mode 12 14 6     9.361003 
+ possible Type II resonance 10 mode 12 14 7     5.724012 
+ possible Type II resonance 10 mode 12 14 8     3.299655 
+ possible Type II resonance 10 mode 12 15 9     7.362537 
+ possible Type II resonance 10 mode 12 15 10     3.980998 
+ possible Type II resonance 10 mode 12 15 11     0.775116 
+ possible Type II resonance 10 mode 12 16 12     5.065400 
+ possible Type II resonance 10 mode 12 17 14     1.216028 
+ possible Type II resonance 10 mode 12 21 18     4.138690 
+ possible Type II resonance 10 mode 12 28 27     4.191942 
+ possible Type I resonance mode 13 9     5.476387 
+ possible Type II resonance 10 mode 13 9 0     4.548246 
+ possible Type I resonance mode 13 10     1.286692 
+ possible Type II resonance 10 mode 13 10 0     1.166707 
+ possible Type II resonance 10 mode 13 11 0     3.589407 
+ possible Type II resonance 10 mode 13 13 2     7.833436 
+ possible Type II resonance 10 mode 13 14 3     2.659637 
+ possible Type II resonance 10 mode 13 15 4     5.316813 
+ possible Type II resonance 10 mode 13 15 5     5.632493 
+ possible Type II resonance 10 mode 13 16 8     4.592334 
+ possible Type II resonance 10 mode 13 16 9     2.392928 
+ possible Type II resonance 10 mode 13 16 10     5.774467 
+ possible Type II resonance 10 mode 13 18 17     6.377106 
+ possible Type II resonance 10 mode 13 22 20     9.642673 
+ possible Type I resonance mode 14 11     3.542229 
+ possible Type II resonance 10 mode 14 13 1     8.013518 
+ possible Type II resonance 10 mode 14 13 2     6.507713 
+ possible Type II resonance 10 mode 14 14 2     7.833436 
+ possible Type II resonance 10 mode 14 15 3     0.646668 
+ possible Type II resonance 10 mode 14 15 4     9.024335 
+ possible Type II resonance 10 mode 14 16 5     7.831673 
+ possible Type II resonance 10 mode 14 16 6     2.911844 
+ possible Type II resonance 10 mode 14 16 7     0.725148 
+ possible Type II resonance 10 mode 14 16 8     9.748815 
+ possible Type II resonance 10 mode 14 17 12     1.216028 
+ possible Type II resonance 10 mode 14 23 21     0.545151 
+ possible Type II resonance 10 mode 15 12 0     6.434397 
+ possible Type II resonance 10 mode 15 13 1     9.633936 
+ possible Type II resonance 10 mode 15 14 1     4.707212 
+ possible Type II resonance 10 mode 15 14 2     9.814018 
+ possible Type II resonance 10 mode 15 15 2     7.833436 
+ possible Type II resonance 10 mode 15 16 4     1.133526 
+ possible Type II resonance 10 mode 15 16 5     9.815781 
+ possible Type II resonance 10 mode 15 17 10     7.857431 
+ possible Type II resonance 10 mode 15 17 11     3.101317 
+ possible Type II resonance 10 mode 15 18 16     7.254792 
+ possible Type II resonance 10 mode 15 19 17     5.054255 
+ possible Type II resonance 10 mode 15 22 19     4.965654 
+ possible Type II resonance 10 mode 15 23 20     0.582698 
+ possible Type I resonance mode 16 12     5.065400 
+ possible Type II resonance 10 mode 16 13 0     3.321068 
+ possible Type II resonance 10 mode 16 15 1     5.450649 
+ possible Type II resonance 10 mode 16 16 2     7.833436 
+ possible Type II resonance 10 mode 16 17 5     7.999404 
+ possible Type II resonance 10 mode 16 17 6     3.079575 
+ possible Type II resonance 10 mode 16 17 7     0.557417 
+ possible Type II resonance 10 mode 16 17 8     9.581084 
+ possible Type II resonance 10 mode 16 18 15     7.254792 
+ possible Type II resonance 10 mode 16 25 24     9.212387 
+ possible Type II resonance 10 mode 17 17 2     7.833436 
+ possible Type II resonance 10 mode 17 18 13     6.377106 
+ possible Type II resonance 10 mode 17 19 15     5.054255 
+ possible Type II resonance 10 mode 17 23 18     5.899869 
+ possible Type II resonance 10 mode 18 18 2     7.833436 
+ possible Type II resonance 10 mode 18 19 4     6.639664 
+ possible Type II resonance 10 mode 18 19 5     4.309643 
+ possible Type II resonance 10 mode 18 19 6     9.229472 
+ possible Type II resonance 10 mode 18 20 11     9.583884 
+ possible Type II resonance 10 mode 18 21 12     4.138690 
+ possible Type II resonance 10 mode 18 23 17     5.899869 
+ possible Type II resonance 10 mode 19 19 2     7.833436 
+ possible Type II resonance 10 mode 19 20 5     8.975833 
+ possible Type II resonance 10 mode 19 20 6     4.056004 
+ possible Type II resonance 10 mode 19 20 7     0.419012 
+ possible Type II resonance 10 mode 19 20 8     8.604655 
+ possible Type II resonance 10 mode 19 21 8     7.914951 
+ possible Type II resonance 10 mode 19 21 9     0.929689 
+ possible Type II resonance 10 mode 19 21 10     2.451850 
+ possible Type II resonance 10 mode 19 21 11     7.207965 
+ possible Type II resonance 10 mode 19 22 15     4.965654 
+ possible Type II resonance 10 mode 20 20 2     7.833436 
+ possible Type II resonance 10 mode 20 21 3     0.481180 
+ possible Type II resonance 10 mode 20 22 13     9.642673 
+ possible Type II resonance 10 mode 20 23 15     0.582698 
+ possible Type II resonance 10 mode 21 19 0     0.001549 
+ possible Type II resonance 10 mode 21 20 1     5.835061 
+ possible Type II resonance 10 mode 21 20 2     8.686170 
+ possible Type II resonance 10 mode 21 21 2     7.833436 
+ possible Type II resonance 10 mode 21 23 14     0.545151 
+ possible Type II resonance 10 mode 22 22 2     7.833436 
+ possible Type II resonance 10 mode 22 23 5     3.427482 
+ possible Type II resonance 10 mode 22 23 6     1.492348 
+ possible Type II resonance 10 mode 22 23 7     5.129340 
+ possible Type II resonance 10 mode 23 23 2     7.833436 
+ possible Type II resonance 10 mode 24 24 2     7.833436 
+ possible Type II resonance 10 mode 24 25 16     9.212387 
+ possible Type II resonance 10 mode 25 25 2     7.833436 
+ possible Type II resonance 10 mode 26 26 2     7.833436 
+ possible Type II resonance 10 mode 26 27 3     1.065661 
+ possible Type II resonance 10 mode 26 27 4     8.605343 
+ possible Type II resonance 10 mode 27 26 1     4.288220 
+ possible Type II resonance 10 mode 27 27 2     7.833436 
+ possible Type II resonance 10 mode 27 28 12     4.191942 
+ possible Type II resonance 10 mode 28 28 2     7.833436 
+ possible Type II resonance 10 mode 29 29 2     7.833436 
+ 
+                                                  ... done 
+
+evaluating centrifugal distortion constants...................  
+centrifugal distortion constants -- 
+  i  j  k  l    Tau [cm-1]  
+  0  0  0  0  -7.963276e-09 
+  0  0  0  1  -1.864183e-10 
+  0  0  0  2  4.083636e-10 
+  0  0  1  0  -1.832478e-09 
+  0  0  1  1  -2.084385e-09 
+  0  0  1  2  7.357975e-11 
+  0  0  2  0  5.220429e-09 
+  0  0  2  1  1.659362e-09 
+  0  0  2  2  -1.390578e-09 
+  0  1  0  0  -1.864183e-10 
+  0  1  0  1  -1.845057e-09 
+  0  1  0  2  -9.290009e-11 
+  0  1  1  0  8.794393e-10 
+  0  1  1  1  4.386383e-11 
+  0  1  1  2  4.631643e-11 
+  0  1  2  0  -2.847969e-10 
+  0  1  2  1  -3.080234e-10 
+  0  1  2  2  -8.640245e-12 
+  0  2  0  0  4.083636e-10 
+  0  2  0  1  -9.290009e-11 
+  0  2  0  2  -1.097845e-10 
+  0  2  1  0  4.358662e-10 
+  0  2  1  1  5.243850e-10 
+  0  2  1  2  -1.070521e-11 
+  0  2  2  0  -7.986530e-10 
+  0  2  2  1  -1.237225e-10 
+  0  2  2  2  2.400913e-10 
+  1  0  0  0  -1.832478e-09 
+  1  0  0  1  8.794393e-10 
+  1  0  0  2  4.358662e-10 
+  1  0  1  0  -6.016442e-09 
+  1  0  1  1  -2.162826e-09 
+  1  0  1  2  -7.659123e-11 
+  1  0  2  0  2.590508e-09 
+  1  0  2  1  6.810955e-10 
+  1  0  2  2  -1.112787e-09 
+  1  1  0  0  -2.084385e-09 
+  1  1  0  1  4.386383e-11 
+  1  1  0  2  5.243850e-10 
+  1  1  1  0  -2.162826e-09 
+  1  1  1  1  -3.274655e-09 
+  1  1  1  2  6.929648e-12 
+  1  1  2  0  5.022471e-09 
+  1  1  2  1  5.951067e-10 
+  1  1  2  2  -1.575440e-09 
+  1  2  0  0  7.357975e-11 
+  1  2  0  1  4.631643e-11 
+  1  2  0  2  -1.070521e-11 
+  1  2  1  0  -7.659123e-11 
+  1  2  1  1  6.929648e-12 
+  1  2  1  2  -1.230034e-11 
+  1  2  2  0  -2.512851e-11 
+  1  2  2  1  4.831978e-12 
+  1  2  2  2  -9.294903e-13 
+  2  0  0  0  5.220429e-09 
+  2  0  0  1  -2.847969e-10 
+  2  0  0  2  -7.986530e-10 
+  2  0  1  0  2.590508e-09 
+  2  0  1  1  5.022471e-09 
+  2  0  1  2  -2.512851e-11 
+  2  0  2  0  -1.282925e-08 
+  2  0  2  1  -1.262383e-09 
+  2  0  2  2  2.238651e-09 
+  2  1  0  0  1.659362e-09 
+  2  1  0  1  -3.080234e-10 
+  2  1  0  2  -1.237225e-10 
+  2  1  1  0  6.810955e-10 
+  2  1  1  1  5.951067e-10 
+  2  1  1  2  4.831978e-12 
+  2  1  2  0  -1.262383e-09 
+  2  1  2  1  -7.829745e-10 
+  2  1  2  2  3.416977e-10 
+  2  2  0  0  -1.390578e-09 
+  2  2  0  1  -8.640245e-12 
+  2  2  0  2  2.400913e-10 
+  2  2  1  0  -1.112787e-09 
+  2  2  1  1  -1.575440e-09 
+  2  2  1  2  -9.294903e-13 
+  2  2  2  0  2.238651e-09 
+  2  2  2  1  3.416977e-10 
+  2  2  2  2  -8.292538e-10 
+----------------------------------- 
+ quartic centrifugal distortion parameters for Watson's symmetrically 
+ and asymmetrically reduced Hamiltonian in cm-1 : 
+ --------------------------------------------------------
+ R5    -1.838533e-10  
+ R6    -1.412231e-11  
+ sigma 1.195921e+01  
+
+         s-reduced       
+ --------------------------------------------------------
+ DJ    4.693706e-10  
+ DK    5.525343e-10  
+ DJK   9.689140e-10  
+ D1    -1.528376e-10  
+ D2    -2.180899e-11  
+
+         a-reduced       
+ --------------------------------------------------------
+ DJ    4.847440e-10 
+ DK    6.294012e-10 
+ DJK   8.766738e-10 
+ DelJ  5.129886e-10 
+ DelK  7.706243e-10 
+ DelJK 7.072061e-10 
+ delJ  1.528376e-10 
+ delK  1.043273e-09 
+
+                                           ................... done.
+
+Generating anharmonicity constants accoding to Amos et al. 
+J. Chem. Phys. 8323 (1991) (doi:10.1063/1.461259) eq. 5 & 6 
+Definition of Fermi resonances as described by Franke et al.  
+J. Phys. Chem. A 1301 (2021)  (doi:10.1021/acs.jpca.0c09526) 
+eq. 37 and 38 (see also Papousek/Alijev, 1982, 160 pp.) 
+ 
+                                              ................ done. 
+
+evaluating zero point vibrational energies ...................  
+                                           ................... done. 
+
+
+ combination band and overtone Analysis according 
+ to Barone et al. PCCP 16, 1759 (2014) 
+ using the VPT2 anharmonicity constants (see above). 
+ unphysical contributions to the intensities due           
+ to resonances in the anharmonic terms are circumvented by 
+ eliminating contributions for which the denominator 
+ |wi + wj - wk| is larger than 2 cm-1 
+ 
+                                              ................ done.
+
+
+
+============================ Geometry ==========================
+
+
+Coordinates in Angstroem
+--------------------------------------------------------------
+Atom         x               y               z        Mass [u]
+--------------------------------------------------------------
+H      -0.012752385    -0.089198991     0.943368201   1.007825
+H      -1.476166351    -4.578590410     0.393893877   2.001410
+H       1.193863189    -1.029336622     0.811340694   2.001410
+H      -2.686376858    -3.650817700     0.508590257   2.001410
+O       0.227627291    -1.029805297     0.930313331  15.994915
+O      -1.722304685    -3.638575493     0.377089210  15.994915
+I       0.038464120     2.469970190     0.208587106 126.904472
+Na     -0.572696577    -2.729234826     2.396876863  22.989769
+I      -3.554855489    -0.163017864    -0.246796944 126.904472
+Na     -0.921980874    -1.939146479    -1.089474047  22.989769
+I       3.624408245    -0.482275955     0.088617961 126.904472
+Na      2.197329594    -1.345980836    -2.685825716  22.989769
+--------------------------------------------------------------
+
+
+===================== Rotational Analysis ======================
+
+
+Moment of inertia tensor [u * Angstrom^2]
+-----------------------------------------
+Axis      x            y            z
+-----------------------------------------
+ x 1764.5409403   -0.0000000    0.0000000
+ y   -0.0000000 3837.5673016    0.0000000
+ z    0.0000000    0.0000000 4884.8826732
+-----------------------------------------
+
+Vibrational-rotational constants [1/cm]
+---------------------------------------------------
+ a    i      T1         T2+3       T4        Total
+---------------------------------------------------
+ x    0    0.00000   -0.00001        nan        nan
+ x    1    0.00001   -0.00001        nan        nan
+ x    2    0.00001   -0.00002        nan        nan
+ x    3   -0.00000    0.00002        nan        nan
+ x    4   -0.00001    0.00000        nan        nan
+ x    5   -0.00000    0.00000        nan        nan
+ x    6   -0.00001   -0.00001        nan        nan
+ x    7   -0.00000   -0.00001        nan        nan
+ x    8   -0.00000   -0.00001        nan        nan
+ x    9   -0.00000   -0.00000        nan        nan
+ x   10   -0.00000   -0.00001        nan        nan
+ x   11   -0.00000   -0.00000        nan        nan
+ x   12   -0.00000   -0.00000        nan        nan
+ x   13   -0.00000    0.00000        nan        nan
+ x   14   -0.00000   -0.00000        nan        nan
+ x   15   -0.00000    0.00000        nan        nan
+ x   16   -0.00000   -0.00001        nan        nan
+ x   17   -0.00000   -0.00000        nan        nan
+ x   18   -0.00000    0.00000        nan        nan
+ x   19   -0.00000    0.00000        nan        nan
+ x   20   -0.00000   -0.00000        nan        nan
+ x   21   -0.00000   -0.00000        nan        nan
+ x   22   -0.00000    0.00000        nan        nan
+ x   23   -0.00000    0.00000        nan        nan
+ x   24   -0.00000   -0.00000        nan        nan
+ x   25   -0.00000   -0.00000        nan        nan
+ x   26   -0.00000   -0.00000        nan        nan
+ x   27   -0.00000   -0.00000        nan        nan
+ x   28   -0.00000   -0.00000        nan        nan
+ x   29   -0.00000   -0.00000        nan        nan
+ y    0    0.00000   -0.00000        nan        nan
+ y    1    0.00000    0.00000        nan        nan
+ y    2    0.00000   -0.00000        nan        nan
+ y    3   -0.00000    0.00001        nan        nan
+ y    4   -0.00000   -0.00000        nan        nan
+ y    5   -0.00000    0.00000        nan        nan
+ y    6   -0.00000   -0.00000        nan        nan
+ y    7   -0.00000   -0.00000        nan        nan
+ y    8   -0.00000   -0.00000        nan        nan
+ y    9   -0.00000   -0.00000        nan        nan
+ y   10   -0.00000   -0.00000        nan        nan
+ y   11   -0.00000   -0.00000        nan        nan
+ y   12   -0.00000   -0.00000        nan        nan
+ y   13   -0.00000    0.00000        nan        nan
+ y   14   -0.00000   -0.00000        nan        nan
+ y   15   -0.00000   -0.00000        nan        nan
+ y   16   -0.00000   -0.00000        nan        nan
+ y   17   -0.00000   -0.00000        nan        nan
+ y   18   -0.00000    0.00000        nan        nan
+ y   19   -0.00000    0.00000        nan        nan
+ y   20   -0.00000    0.00000        nan        nan
+ y   21   -0.00000   -0.00000        nan        nan
+ y   22   -0.00000   -0.00000        nan        nan
+ y   23   -0.00000   -0.00000        nan        nan
+ y   24   -0.00000   -0.00000        nan        nan
+ y   25   -0.00000   -0.00000        nan        nan
+ y   26   -0.00000   -0.00000        nan        nan
+ y   27   -0.00000   -0.00000        nan        nan
+ y   28   -0.00000   -0.00000        nan        nan
+ y   29   -0.00000   -0.00000        nan        nan
+ z    0    0.00000   -0.00000        nan        nan
+ z    1    0.00000   -0.00000        nan        nan
+ z    2    0.00000   -0.00000        nan        nan
+ z    3   -0.00000    0.00000        nan        nan
+ z    4   -0.00000    0.00000        nan        nan
+ z    5   -0.00000    0.00000        nan        nan
+ z    6   -0.00000   -0.00000        nan        nan
+ z    7   -0.00000    0.00000        nan        nan
+ z    8   -0.00000   -0.00000        nan        nan
+ z    9   -0.00000   -0.00000        nan        nan
+ z   10   -0.00000   -0.00000        nan        nan
+ z   11   -0.00000   -0.00000        nan        nan
+ z   12   -0.00000   -0.00000        nan        nan
+ z   13   -0.00000    0.00000        nan        nan
+ z   14   -0.00000   -0.00000        nan        nan
+ z   15   -0.00000   -0.00000        nan        nan
+ z   16   -0.00000   -0.00000        nan        nan
+ z   17   -0.00000   -0.00000        nan        nan
+ z   18   -0.00000    0.00000        nan        nan
+ z   19   -0.00000    0.00000        nan        nan
+ z   20   -0.00000   -0.00000        nan        nan
+ z   21   -0.00000    0.00000        nan        nan
+ z   22   -0.00000   -0.00000        nan        nan
+ z   23   -0.00000    0.00000        nan        nan
+ z   24   -0.00000    0.00000        nan        nan
+ z   25   -0.00000    0.00000        nan        nan
+ z   26   -0.00000   -0.00000        nan        nan
+ z   27   -0.00000   -0.00000        nan        nan
+ z   28   -0.00000   -0.00000        nan        nan
+ z   29   -0.00000   -0.00000        nan        nan
+---------------------------------------------------
+
+Rotational constants B_e and B_0 [1/cm]
+----------------------------------------------
+Const          x            y            z
+----------------------------------------------
+B_e          0.00955      0.00439      0.00345
+B_0              nan          nan          nan
+B_e-B_0          nan          nan          nan
+----------------------------------------------
+
+
+===================== Vibrational Analysis =====================
+
+
+Anharmonic constants [1/cm]
+---------------------------
+  r      s        chi[r][s] 
+---------------------------
+  0      0       3155.74014 
+  1      0       8546.95586 
+  1      1       1117.72395 
+  2      0       7094.81735 
+  2      1       3018.72277 
+  2      2        391.61819 
+  3      0       4611.41467 
+  3      1        535.37793 
+  3      2       -916.75346 
+  3      3       -850.04604 
+  4      0       3644.31755 
+  4      1       -431.71521 
+  4      2      -1883.83981 
+  4      3      -4367.25789 
+  4      4      -1333.58986 
+  5      0       2549.38745 
+  5      1      -1526.64501 
+  5      2      -2978.77006 
+  5      3      -5462.18568 
+  5      4      -6429.28761 
+  5      5      -1881.05489 
+  6      0       2057.40514 
+  6      1      -2018.63108 
+  6      2      -3470.75483 
+  6      3      -5954.16975 
+  6      4      -6921.26408 
+  6      5      -8016.19874 
+  6      6      -2127.04641 
+  7      0       1693.70672 
+  7      1      -2382.32742 
+  7      2      -3834.48458 
+  7      3      -6317.87101 
+  7      4      -7284.97030 
+  7      5      -8379.90142 
+  7      6      -8871.88442 
+  7      7      -2308.89594 
+  8      0        791.33970 
+  8      1      -3284.69778 
+  8      2      -4736.82413 
+  8      3      -7220.21621 
+  8      4      -8187.33627 
+  8      5      -9282.26733 
+  8      6      -9774.25089 
+  8      7     -10137.94888 
+  8      8      -2760.07928 
+  9      0         92.81320 
+  9      1      -3983.21984 
+  9      2      -5435.37332 
+  9      3      -7918.75915 
+  9      4      -8885.86297 
+  9      5      -9980.79381 
+  9      6     -10472.77527 
+  9      7     -10836.47283 
+  9      8     -11738.84295 
+  9      9      -3109.34241 
+ 10      0       -245.34735 
+ 10      1      -4321.37856 
+ 10      2      -5773.50271 
+ 10      3      -8256.91850 
+ 10      4      -9224.01955 
+ 10      5     -10318.94887 
+ 10      6     -10810.92960 
+ 10      7     -11174.62950 
+ 10      8     -12076.99733 
+ 10      9     -12775.52363 
+ 10     10      -3278.42589 
+ 11      0       -720.95935 
+ 11      1      -4796.98980 
+ 11      2      -6249.11687 
+ 11      3      -8732.53190 
+ 11      4      -9699.63027 
+ 11      5     -10794.56061 
+ 11      6     -11286.54175 
+ 11      7     -11650.24126 
+ 11      8     -12552.60941 
+ 11      9     -13251.13520 
+ 11     10     -13589.31710 
+ 11     11      -3516.23503 
+ 12      0      -2917.43581 
+ 12      1      -6993.46461 
+ 12      2      -8445.58920 
+ 12      3     -10929.00851 
+ 12      4     -11896.10886 
+ 12      5     -12991.03968 
+ 12      6     -13483.02262 
+ 12      7     -13846.72134 
+ 12      8     -14749.08858 
+ 12      9     -15447.61458 
+ 12     10     -15785.76900 
+ 12     11     -16261.38098 
+ 12     12      -4614.46509 
+ 13      0      -6673.54238 
+ 13      1     -10749.58852 
+ 13      2     -12201.77613 
+ 13      3     -14685.12052 
+ 13      4     -15652.19258 
+ 13      5     -16747.12033 
+ 13      6     -17239.11011 
+ 13      7     -17602.80272 
+ 13      8     -18505.16849 
+ 13      9     -19203.70095 
+ 13     10     -19541.86119 
+ 13     11     -20017.49089 
+ 13     12     -22213.94677 
+ 13     13      -6492.63866 
+ 14      0      -8107.63750 
+ 14      1     -12183.66876 
+ 14      2     -13635.80919 
+ 14      3     -16119.22563 
+ 14      4     -17086.30640 
+ 14      5     -18181.23380 
+ 14      6     -18673.21733 
+ 14      7     -19036.91581 
+ 14      8     -19939.28211 
+ 14      9     -20637.80844 
+ 14     10     -20975.97031 
+ 14     11     -21451.58637 
+ 14     12     -23648.04930 
+ 14     13     -27404.18020 
+ 14     14      -7209.57354 
+ 15      0      -9872.37376 
+ 15      1     -13948.40408 
+ 15      2     -15400.53045 
+ 15      3     -17883.95146 
+ 15      4     -18851.04870 
+ 15      5     -19945.97856 
+ 15      6     -20437.96139 
+ 15      7     -20801.66050 
+ 15      8     -21704.02741 
+ 15      9     -22402.55326 
+ 15     10     -22740.70994 
+ 15     11     -23216.32391 
+ 15     12     -25412.79826 
+ 15     13     -29168.88162 
+ 15     14     -30603.00590 
+ 15     15      -8091.93658 
+ 16      0     -12652.90513 
+ 16      1     -16728.93387 
+ 16      2     -18181.05757 
+ 16      3     -20664.47909 
+ 16      4     -21631.57922 
+ 16      5     -22726.50995 
+ 16      6     -23218.49278 
+ 16      7     -23582.19190 
+ 16      8     -24484.55867 
+ 16      9     -25183.08479 
+ 16     10     -25521.23653 
+ 16     11     -25996.84769 
+ 16     12     -28193.32947 
+ 16     13     -31949.40962 
+ 16     14     -33383.52444 
+ 16     15     -35148.26149 
+ 16     16      -9482.20052 
+ 17      0     -17214.95795 
+ 17      1     -21290.98645 
+ 17      2     -22743.11446 
+ 17      3     -25226.53145 
+ 17      4     -26193.62973 
+ 17      5     -27288.56004 
+ 17      6     -27780.54240 
+ 17      7     -28144.24203 
+ 17      8     -29046.60842 
+ 17      9     -29745.13500 
+ 17     10     -30083.28967 
+ 17     11     -30558.90170 
+ 17     12     -32755.37989 
+ 17     13     -36511.46193 
+ 17     14     -37945.57205 
+ 17     15     -39710.31438 
+ 17     16     -42490.85048 
+ 17     17     -11763.22699 
+ 18      0     -29562.47238 
+ 18      1     -33638.43444 
+ 18      2     -35090.80184 
+ 18      3     -37573.91714 
+ 18      4     -38541.03009 
+ 18      5     -39635.88692 
+ 18      6     -40127.88007 
+ 18      7     -40491.54744 
+ 18      8     -41393.92393 
+ 18      9     -42092.45758 
+ 18     10     -42431.36764 
+ 18     11     -42907.00494 
+ 18     12     -45102.70994 
+ 18     13     -48860.23669 
+ 18     14     -50293.23355 
+ 18     15     -52057.78900 
+ 18     16     -54838.21168 
+ 18     17     -59400.24171 
+ 18     18     -17944.04395 
+ 19      0     -32893.68811 
+ 19      1     -36969.78639 
+ 19      2     -38422.41062 
+ 19      3     -40905.20010 
+ 19      4     -41872.14853 
+ 19      5     -42967.03115 
+ 19      6     -43459.05286 
+ 19      7     -43822.69959 
+ 19      8     -44725.06859 
+ 19      9     -45423.63108 
+ 19     10     -45762.02284 
+ 19     11     -46237.73497 
+ 19     12     -48433.87973 
+ 19     13     -52193.52295 
+ 19     14     -53624.56510 
+ 19     15     -55388.87119 
+ 19     16     -58169.32292 
+ 19     17     -62731.43652 
+ 19     18     -75097.35297 
+ 19     19     -19610.73086 
+ 20      0     -37553.38038 
+ 20      1     -41629.47771 
+ 20      2     -43082.06180 
+ 20      3     -45564.84797 
+ 20      4     -46531.78771 
+ 20      5     -47626.74960 
+ 20      6     -48118.75086 
+ 20      7     -48482.38679 
+ 20      8     -49384.76619 
+ 20      9     -50083.30253 
+ 20     10     -50421.64410 
+ 20     11     -50897.14114 
+ 20     12     -53093.56412 
+ 20     13     -56850.98337 
+ 20     14     -58284.30164 
+ 20     15     -60048.50704 
+ 20     16     -62828.99928 
+ 20     17     -67391.09588 
+ 20     18     -79742.53157 
+ 20     19     -83079.98274 
+ 20     20     -21945.54820 
+ 21      0     -39205.17883 
+ 21      1     -43281.10178 
+ 21      2     -44733.28606 
+ 21      3     -47216.63843 
+ 21      4     -48183.76340 
+ 21      5     -49278.68781 
+ 21      6     -49770.64416 
+ 21      7     -50134.34089 
+ 21      8     -51036.73147 
+ 21      9     -51735.23786 
+ 21     10     -52073.72185 
+ 21     11     -52549.58322 
+ 21     12     -54745.49126 
+ 21     13     -58501.61672 
+ 21     14     -59936.12418 
+ 21     15     -61700.78434 
+ 21     16     -64481.09141 
+ 21     17     -69043.01027 
+ 21     18     -81398.29646 
+ 21     19     -84724.16095 
+ 21     20     -89381.85613 
+ 21     21     -22764.52533 
+ 22      0     -49573.93804 
+ 22      1     -53649.87742 
+ 22      2     -55102.05843 
+ 22      3     -57585.42186 
+ 22      4     -58552.54007 
+ 22      5     -59647.46248 
+ 22      6     -60139.42306 
+ 22      7     -60503.12106 
+ 22      8     -61405.50652 
+ 22      9     -62104.01792 
+ 22     10     -62442.43082 
+ 22     11     -62918.21603 
+ 22     12     -65114.27041 
+ 22     13     -68870.37167 
+ 22     14     -70304.83857 
+ 22     15     -72069.50848 
+ 22     16     -74849.83846 
+ 22     17     -79411.78860 
+ 22     18     -91766.30384 
+ 22     19     -95092.69186 
+ 22     20     -99750.11529 
+ 22     21     -101424.42661 
+ 22     22     -27947.87822 
+ 23      0     -53678.99139 
+ 23      1     -57755.17227 
+ 23      2     -59207.96838 
+ 23      3     -61691.83668 
+ 23      4     -62657.61967 
+ 23      5     -63752.32146 
+ 23      6     -64244.30996 
+ 23      7     -64608.06449 
+ 23      8     -65510.35521 
+ 23      9     -66208.91418 
+ 23     10     -66547.09237 
+ 23     11     -67022.85389 
+ 23     12     -69219.13968 
+ 23     13     -72977.59291 
+ 23     14     -74410.72614 
+ 23     15     -76174.30296 
+ 23     16     -78954.61430 
+ 23     17     -83516.80855 
+ 23     18     -95868.94957 
+ 23     19     -99208.38931 
+ 23     20     -103868.06865 
+ 23     21     -105506.92915 
+ 23     22     -115875.81596 
+ 23     23     -30022.56365 
+ 24      0     -118074.65017 
+ 24      1     -122150.66082 
+ 24      2     -123602.79594 
+ 24      3     -126086.20421 
+ 24      4     -127053.32692 
+ 24      5     -128148.23935 
+ 24      6     -128640.22013 
+ 24      7     -129003.91649 
+ 24      8     -129906.28537 
+ 24      9     -130604.80933 
+ 24     10     -130943.17609 
+ 24     11     -131418.78138 
+ 24     12     -133615.05646 
+ 24     13     -137371.14325 
+ 24     14     -138805.28224 
+ 24     15     -140570.02338 
+ 24     16     -143350.53620 
+ 24     17     -147912.57582 
+ 24     18     -160267.26222 
+ 24     19     -163593.11286 
+ 24     20     -168250.76622 
+ 24     21     -169904.36461 
+ 24     22     -180272.87362 
+ 24     23     -184376.31267 
+ 24     24     -62193.82853 
+ 25      0     -144272.26068 
+ 25      1     -144270.25546 
+ 25      2     -144268.50426 
+ 25      3     -144271.71595 
+ 25      4     -144271.71024 
+ 25      5     -144271.80747 
+ 25      6     -144271.70182 
+ 25      7     -144271.74603 
+ 25      8     -144271.85964 
+ 25      9     -144271.75780 
+ 25     10     -144271.74403 
+ 25     11     -144271.72529 
+ 25     12     -144271.97226 
+ 25     13     -144270.45281 
+ 25     14     -144271.42848 
+ 25     15     -144271.66895 
+ 25     16     -144271.76775 
+ 25     17     -144272.67372 
+ 25     18     -144269.55058 
+ 25     19     -144266.35804 
+ 25     20     -144275.74446 
+ 25     21     -144271.76158 
+ 25     22     -144271.75388 
+ 25     23     -144264.47124 
+ 25     24     -144271.75290 
+ 25     25        -11.92502 
+ 26      0     -265088.34424 
+ 26      1     -265088.52141 
+ 26      2     -265089.92277 
+ 26      3     -265087.53092 
+ 26      4     -265087.39387 
+ 26      5     -265087.69855 
+ 26      6     -265087.44970 
+ 26      7     -265087.46029 
+ 26      8     -265087.40156 
+ 26      9     -265087.45405 
+ 26     10     -265087.78088 
+ 26     11     -265087.56239 
+ 26     12     -265087.35678 
+ 26     13     -265089.63657 
+ 26     14     -265087.86400 
+ 26     15     -265087.31518 
+ 26     16     -265087.40045 
+ 26     17     -265087.29893 
+ 26     18     -265097.36480 
+ 26     19     -265113.85043 
+ 26     20     -265139.00022 
+ 26     21     -265088.19712 
+ 26     22     -265087.60170 
+ 26     23     -265090.68407 
+ 26     24     -265087.48183 
+ 26     25        -16.27490 
+ 26     26        -57.47867 
+ 27      0     -266894.31778 
+ 27      1     -266894.16361 
+ 27      2     -266894.39339 
+ 27      3     -266894.09267 
+ 27      4     -266894.15767 
+ 27      5     -266894.12596 
+ 27      6     -266894.09286 
+ 27      7     -266894.10907 
+ 27      8     -266894.10422 
+ 27      9     -266894.10154 
+ 27     10     -266895.34433 
+ 27     11     -266895.90173 
+ 27     12     -266894.11385 
+ 27     13     -266894.12768 
+ 27     14     -266894.38061 
+ 27     15     -266894.16728 
+ 27     16     -266894.24302 
+ 27     17     -266894.09069 
+ 27     18     -266919.27860 
+ 27     19     -266901.77908 
+ 27     20     -266894.66440 
+ 27     21     -266917.95208 
+ 27     22     -266918.10330 
+ 27     23     -266894.20353 
+ 27     24     -266904.97033 
+ 27     25         -0.12473 
+ 27     26         -2.01198 
+ 27     27        -22.84849 
+ 28      0     -275704.03408 
+ 28      1     -275703.88372 
+ 28      2     -275704.07033 
+ 28      3     -275703.82479 
+ 28      4     -275703.88803 
+ 28      5     -275703.86047 
+ 28      6     -275703.81926 
+ 28      7     -275703.83003 
+ 28      8     -275703.83877 
+ 28      9     -275703.80212 
+ 28     10     -275704.13895 
+ 28     11     -275703.93209 
+ 28     12     -275703.91623 
+ 28     13     -275703.85874 
+ 28     14     -275704.24991 
+ 28     15     -275704.03015 
+ 28     16     -275704.07461 
+ 28     17     -275703.82202 
+ 28     18     -275727.77889 
+ 28     19     -275711.06213 
+ 28     20     -275704.15216 
+ 28     21     -275726.80023 
+ 28     22     -275731.42274 
+ 28     23     -275703.89551 
+ 28     24     -275719.20835 
+ 28     25         -0.02565 
+ 28     26         -0.97090 
+ 28     27        -85.54186 
+ 28     28        -26.37807 
+ 29      0     -368509.52284 
+ 29      1     -368510.09065 
+ 29      2     -368511.90400 
+ 29      3     -368509.97650 
+ 29      4     -368508.74380 
+ 29      5     -368508.54430 
+ 29      6     -368508.76301 
+ 29      7     -368508.75625 
+ 29      8     -368508.79410 
+ 29      9     -368508.71373 
+ 29     10     -368508.74736 
+ 29     11     -368508.97583 
+ 29     12     -368509.03162 
+ 29     13     -368512.25577 
+ 29     14     -368509.57151 
+ 29     15     -368508.75095 
+ 29     16     -368508.64005 
+ 29     17     -368508.53267 
+ 29     18     -368519.95420 
+ 29     19     -368538.15518 
+ 29     20     -368514.98052 
+ 29     21     -368508.90723 
+ 29     22     -368509.00056 
+ 29     23     -368612.30027 
+ 29     24     -368508.66717 
+ 29     25        -27.81637 
+ 29     26         -3.07686 
+ 29     27         -0.27759 
+ 29     28         -0.28621 
+ 29     29       -104.21392 
+---------------------------
+
+Fundamental transitions [1/cm] 
+-----------------------------------------
+Mode     w(harm)      v(fund)      Diff
+-----------------------------------------
+  0      -63.115   -847918.525  -847855.410
+  1      -22.355   -898827.417  -898805.062
+  2       -7.833   -916966.564  -916958.731
+  3       17.001   -947982.789  -947999.790
+  4       26.672   -960060.429  -960087.101
+  5       37.621   -973736.003  -973773.625
+  6       42.541   -979880.777  -979923.318
+  7       46.178   -984423.383  -984469.561
+  8       55.202   -995693.967  -995749.169
+  9       62.187   -1004418.519  -1004480.706
+ 10       65.568   -1008644.064  -1008709.632
+ 11       70.325   -1014584.935  -1014655.259
+ 12       92.289   -1042016.766  -1042109.055
+ 13      129.850   -1088937.004  -1089066.854
+ 14      144.191   -1106844.736  -1106988.927
+ 15      161.839   -1128884.286  -1129046.125
+ 16      189.644   -1163612.753  -1163802.397
+ 17      235.265   -1220592.916  -1220828.181
+ 18      358.737   -1374886.236  -1375244.973
+ 19      392.049   -1416493.897  -1416885.946
+ 20      438.646   -1474690.256  -1475128.902
+ 21      455.165   -1495304.228  -1495759.394
+ 22      558.853   -1624809.273  -1625368.126
+ 23      599.902   -1676149.578  -1676749.479
+ 24     1243.861   -2480351.024  -2481594.885
+ 25     1442.718   -1801992.326  -1803435.044
+ 26     2650.874   -3311118.037  -3313768.911
+ 27     2668.941   -3333645.224  -3336314.165
+ 28     2757.038   -3443686.728  -3446443.766
+ 29     3685.087   -4602979.210  -4606664.296
+-----------------------------------------
+
+Zero-point ro-vibrational energy [1/cm]
+---------------------------------------
+Harmonic contribution:         9267.470
+Anharmonic correction:     -11517965.288
+Ro-vibrational correction:   -66639.632
+---------------------------------------
+Total:                     -11575337.449
+
+
+Overtones and combination bands 
+--------------------------------------------------------------------------------
+  modes   freq      eps        Int     T**2     (  Tx          Ty          Tz )
+         [cm-1] [L/(mol*cm)] [km/mol] [a.u.]     
+--------------------------------------------------------------------------------
+  0   0 -1689525.57     nan     nan      nan   (      nan       nan       nan)
+  0   1 -1738198.99     nan     nan      nan   (      nan       nan       nan)
+  0   2 -1757790.27     nan     nan      nan   (      nan       nan       nan)
+  0   3 -1791289.90     nan     nan      nan   (      nan       nan       nan)
+  0   4 -1804334.64     nan     nan      nan   (      nan       nan       nan)
+  0   5 -1819105.14     nan     nan      nan   (      nan       nan       nan)
+  0   6 -1825741.90     nan     nan      nan   (      nan       nan       nan)
+  0   7 -1830648.20     nan     nan      nan   (      nan       nan       nan)
+  0   8 -1842821.15     nan     nan      nan   (      nan       nan       nan)
+  0   9 -1852244.23     nan     nan      nan   (      nan       nan       nan)
+  0  10 -1856807.94     nan     nan      nan   (      nan       nan       nan)
+  0  11 -1863224.42     nan     nan      nan   (      nan       nan       nan)
+  0  12 -1892852.73     nan     nan      nan   (      nan       nan       nan)
+  0  13 -1943529.07     nan     nan      nan   (      nan       nan       nan)
+  0  14 -1962870.90     nan     nan      nan   (      nan       nan       nan)
+  0  15 -1986675.19     nan     nan      nan   (      nan       nan       nan)
+  0  16 -2024184.18     nan     nan      nan   (      nan       nan       nan)
+  0  17 -2085726.40     nan     nan      nan   (      nan       nan       nan)
+  0  18 -2252367.23     nan     nan      nan   (      nan       nan       nan)
+  0  19 -2297306.11     nan     nan      nan   (      nan       nan       nan)
+  0  20 -2360162.16     nan     nan      nan   (      nan       nan       nan)
+  0  21 -2382427.93     nan     nan      nan   (      nan       nan       nan)
+  0  22 -2522301.74     nan     nan      nan   (      nan       nan       nan)
+  0  23 -2577747.09     nan     nan      nan   (      nan       nan       nan)
+  0  24 -3446344.20     nan     nan      nan   (      nan       nan       nan)
+  0  25 -2794183.11     nan     nan      nan   (      nan       nan       nan)
+  0  26 -4424124.91     nan     nan      nan   (      nan       nan       nan)
+  0  27 -4448458.07     nan     nan      nan   (      nan       nan       nan)
+  0  28 -4567309.29     nan     nan      nan   (      nan       nan       nan)
+  0  29 -5819407.26     nan     nan      nan   (      nan       nan       nan)
+  1   1 -1795419.39     nan     nan      nan   (      nan       nan       nan)
+  1   2 -1812775.26     nan     nan      nan   (      nan       nan       nan)
+  1   3 -1846274.83     nan     nan      nan   (      nan       nan       nan)
+  1   4 -1859319.56     nan     nan      nan   (      nan       nan       nan)
+  1   5 -1874090.07     nan     nan      nan   (      nan       nan       nan)
+  1   6 -1880726.82     nan     nan      nan   (      nan       nan       nan)
+  1   7 -1885633.13     nan     nan      nan   (      nan       nan       nan)
+  1   8 -1897806.08     nan     nan      nan   (      nan       nan       nan)
+  1   9 -1907229.16     nan     nan      nan   (      nan       nan       nan)
+  1  10 -1911792.86     nan     nan      nan   (      nan       nan       nan)
+  1  11 -1918209.34     nan     nan      nan   (      nan       nan       nan)
+  1  12 -1947837.65     nan     nan      nan   (      nan       nan       nan)
+  1  13 -1998514.01     nan     nan      nan   (      nan       nan       nan)
+  1  14 -2017855.82     nan     nan      nan   (      nan       nan       nan)
+  1  15 -2041660.11     nan     nan      nan   (      nan       nan       nan)
+  1  16 -2079169.10     nan     nan      nan   (      nan       nan       nan)
+  1  17 -2140711.32     nan     nan      nan   (      nan       nan       nan)
+  1  18 -2307352.09     nan     nan      nan   (      nan       nan       nan)
+  1  19 -2352291.10     nan     nan      nan   (      nan       nan       nan)
+  1  20 -2415147.15     nan     nan      nan   (      nan       nan       nan)
+  1  21 -2437412.75     nan     nan      nan   (      nan       nan       nan)
+  1  22 -2577286.57     nan     nan      nan   (      nan       nan       nan)
+  1  23 -2632732.17     nan     nan      nan   (      nan       nan       nan)
+  1  24 -3501329.10     nan     nan      nan   (      nan       nan       nan)
+  1  25 -2845090.00     nan     nan      nan   (      nan       nan       nan)
+  1  26 -4475033.97     nan     nan      nan   (      nan       nan       nan)
+  1  27 -4499366.80     nan     nan      nan   (      nan       nan       nan)
+  1  28 -4618218.03     nan     nan      nan   (      nan       nan       nan)
+  1  29 -5870316.72     nan     nan      nan   (      nan       nan       nan)
+  2   2 -1833149.89     nan     nan      nan   (      nan       nan       nan)
+  2   3 -1865866.11     nan     nan      nan   (      nan       nan       nan)
+  2   4 -1878910.83     nan     nan      nan   (      nan       nan       nan)
+  2   5 -1893681.34     nan     nan      nan   (      nan       nan       nan)
+  2   6 -1900318.10     nan     nan      nan   (      nan       nan       nan)
+  2   7 -1905224.43     nan     nan      nan   (      nan       nan       nan)
+  2   8 -1917397.36     nan     nan      nan   (      nan       nan       nan)
+  2   9 -1926820.46     nan     nan      nan   (      nan       nan       nan)
+  2  10 -1931384.13     nan     nan      nan   (      nan       nan       nan)
+  2  11 -1937800.62     nan     nan      nan   (      nan       nan       nan)
+  2  12 -1967428.92     nan     nan      nan   (      nan       nan       nan)
+  2  13 -2018105.34     nan     nan      nan   (      nan       nan       nan)
+  2  14 -2037447.11     nan     nan      nan   (      nan       nan       nan)
+  2  15 -2061251.38     nan     nan      nan   (      nan       nan       nan)
+  2  16 -2098760.38     nan     nan      nan   (      nan       nan       nan)
+  2  17 -2160302.59     nan     nan      nan   (      nan       nan       nan)
+  2  18 -2326943.60     nan     nan      nan   (      nan       nan       nan)
+  2  19 -2371882.87     nan     nan      nan   (      nan       nan       nan)
+  2  20 -2434738.88     nan     nan      nan   (      nan       nan       nan)
+  2  21 -2457004.08     nan     nan      nan   (      nan       nan       nan)
+  2  22 -2596877.90     nan     nan      nan   (      nan       nan       nan)
+  2  23 -2652324.11     nan     nan      nan   (      nan       nan       nan)
+  2  24 -3520920.38     nan     nan      nan   (      nan       nan       nan)
+  2  25 -2863227.39     nan     nan      nan   (      nan       nan       nan)
+  2  26 -4493174.52     nan     nan      nan   (      nan       nan       nan)
+  2  27 -4517506.18     nan     nan      nan   (      nan       nan       nan)
+  2  28 -4636357.36     nan     nan      nan   (      nan       nan       nan)
+  2  29 -5888457.68     nan     nan      nan   (      nan       nan       nan)
+  3   3 -1897665.67     nan     nan      nan   (      nan       nan       nan)
+  3   4 -1912410.48     nan     nan      nan   (      nan       nan       nan)
+  3   5 -1927180.98     nan     nan      nan   (      nan       nan       nan)
+  3   6 -1933817.74     nan     nan      nan   (      nan       nan       nan)
+  3   7 -1938724.04     nan     nan      nan   (      nan       nan       nan)
+  3   8 -1950896.97     nan     nan      nan   (      nan       nan       nan)
+  3   9 -1960320.07     nan     nan      nan   (      nan       nan       nan)
+  3  10 -1964883.77     nan     nan      nan   (      nan       nan       nan)
+  3  11 -1971300.26     nan     nan      nan   (      nan       nan       nan)
+  3  12 -2000928.56     nan     nan      nan   (      nan       nan       nan)
+  3  13 -2051604.91     nan     nan      nan   (      nan       nan       nan)
+  3  14 -2070946.75     nan     nan      nan   (      nan       nan       nan)
+  3  15 -2094751.03     nan     nan      nan   (      nan       nan       nan)
+  3  16 -2132260.02     nan     nan      nan   (      nan       nan       nan)
+  3  17 -2193802.24     nan     nan      nan   (      nan       nan       nan)
+  3  18 -2360442.94     nan     nan      nan   (      nan       nan       nan)
+  3  19 -2405381.89     nan     nan      nan   (      nan       nan       nan)
+  3  20 -2468237.89     nan     nan      nan   (      nan       nan       nan)
+  3  21 -2490503.66     nan     nan      nan   (      nan       nan       nan)
+  3  22 -2630377.48     nan     nan      nan   (      nan       nan       nan)
+  3  23 -2685824.20     nan     nan      nan   (      nan       nan       nan)
+  3  24 -3554420.02     nan     nan      nan   (      nan       nan       nan)
+  3  25 -2894246.83     nan     nan      nan   (      nan       nan       nan)
+  3  26 -4524188.36     nan     nan      nan   (      nan       nan       nan)
+  3  27 -4548522.11     nan     nan      nan   (      nan       nan       nan)
+  3  28 -4667373.34     nan     nan      nan   (      nan       nan       nan)
+  3  29 -5919471.97     nan     nan      nan   (      nan       nan       nan)
+  4   4 -1922788.04     nan     nan      nan   (      nan       nan       nan)
+  4   5 -1940225.72     nan     nan      nan   (      nan       nan       nan)
+  4   6 -1946862.47     nan     nan      nan   (      nan       nan       nan)
+  4   7 -1951768.78     nan     nan      nan   (      nan       nan       nan)
+  4   8 -1963941.73     nan     nan      nan   (      nan       nan       nan)
+  4   9 -1973364.81     nan     nan      nan   (      nan       nan       nan)
+  4  10 -1977928.51     nan     nan      nan   (      nan       nan       nan)
+  4  11 -1984344.99     nan     nan      nan   (      nan       nan       nan)
+  4  12 -2013973.30     nan     nan      nan   (      nan       nan       nan)
+  4  13 -2064649.63     nan     nan      nan   (      nan       nan       nan)
+  4  14 -2083991.47     nan     nan      nan   (      nan       nan       nan)
+  4  15 -2107795.76     nan     nan      nan   (      nan       nan       nan)
+  4  16 -2145304.76     nan     nan      nan   (      nan       nan       nan)
+  4  17 -2206846.97     nan     nan      nan   (      nan       nan       nan)
+  4  18 -2373487.69     nan     nan      nan   (      nan       nan       nan)
+  4  19 -2418426.47     nan     nan      nan   (      nan       nan       nan)
+  4  20 -2481282.47     nan     nan      nan   (      nan       nan       nan)
+  4  21 -2503548.42     nan     nan      nan   (      nan       nan       nan)
+  4  22 -2643422.24     nan     nan      nan   (      nan       nan       nan)
+  4  23 -2698867.63     nan     nan      nan   (      nan       nan       nan)
+  4  24 -3567464.78     nan     nan      nan   (      nan       nan       nan)
+  4  25 -2906324.46     nan     nan      nan   (      nan       nan       nan)
+  4  26 -4536265.86     nan     nan      nan   (      nan       nan       nan)
+  4  27 -4560599.81     nan     nan      nan   (      nan       nan       nan)
+  4  28 -4679451.04     nan     nan      nan   (      nan       nan       nan)
+  4  29 -5931548.38     nan     nan      nan   (      nan       nan       nan)
+  5   5 -1951234.12     nan     nan      nan   (      nan       nan       nan)
+  5   6 -1961632.98     nan     nan      nan   (      nan       nan       nan)
+  5   7 -1966539.29     nan     nan      nan   (      nan       nan       nan)
+  5   8 -1978712.24     nan     nan      nan   (      nan       nan       nan)
+  5   9 -1988135.32     nan     nan      nan   (      nan       nan       nan)
+  5  10 -1992699.02     nan     nan      nan   (      nan       nan       nan)
+  5  11 -1999115.50     nan     nan      nan   (      nan       nan       nan)
+  5  12 -2028743.81     nan     nan      nan   (      nan       nan       nan)
+  5  13 -2079420.13     nan     nan      nan   (      nan       nan       nan)
+  5  14 -2098761.97     nan     nan      nan   (      nan       nan       nan)
+  5  15 -2122566.27     nan     nan      nan   (      nan       nan       nan)
+  5  16 -2160075.27     nan     nan      nan   (      nan       nan       nan)
+  5  17 -2221617.48     nan     nan      nan   (      nan       nan       nan)
+  5  18 -2388258.13     nan     nan      nan   (      nan       nan       nan)
+  5  19 -2433196.93     nan     nan      nan   (      nan       nan       nan)
+  5  20 -2496053.01     nan     nan      nan   (      nan       nan       nan)
+  5  21 -2518318.92     nan     nan      nan   (      nan       nan       nan)
+  5  22 -2658192.74     nan     nan      nan   (      nan       nan       nan)
+  5  23 -2713637.90     nan     nan      nan   (      nan       nan       nan)
+  5  24 -3582235.27     nan     nan      nan   (      nan       nan       nan)
+  5  25 -2920000.14     nan     nan      nan   (      nan       nan       nan)
+  5  26 -4549941.74     nan     nan      nan   (      nan       nan       nan)
+  5  27 -4574275.35     nan     nan      nan   (      nan       nan       nan)
+  5  28 -4693126.59     nan     nan      nan   (      nan       nan       nan)
+  5  29 -5945223.76     nan     nan      nan   (      nan       nan       nan)
+  6   6 -1964015.65     nan     nan      nan   (      nan       nan       nan)
+  6   7 -1973176.04     nan     nan      nan   (      nan       nan       nan)
+  6   8 -1985348.99     nan     nan      nan   (      nan       nan       nan)
+  6   9 -1994772.07     nan     nan      nan   (      nan       nan       nan)
+  6  10 -1999335.77     nan     nan      nan   (      nan       nan       nan)
+  6  11 -2005752.25     nan     nan      nan   (      nan       nan       nan)
+  6  12 -2035380.57     nan     nan      nan   (      nan       nan       nan)
+  6  13 -2086056.89     nan     nan      nan   (      nan       nan       nan)
+  6  14 -2105398.73     nan     nan      nan   (      nan       nan       nan)
+  6  15 -2129203.02     nan     nan      nan   (      nan       nan       nan)
+  6  16 -2166712.02     nan     nan      nan   (      nan       nan       nan)
+  6  17 -2228254.24     nan     nan      nan   (      nan       nan       nan)
+  6  18 -2394894.89     nan     nan      nan   (      nan       nan       nan)
+  6  19 -2439833.73     nan     nan      nan   (      nan       nan       nan)
+  6  20 -2502689.78     nan     nan      nan   (      nan       nan       nan)
+  6  21 -2524955.65     nan     nan      nan   (      nan       nan       nan)
+  6  22 -2664829.47     nan     nan      nan   (      nan       nan       nan)
+  6  23 -2720274.66     nan     nan      nan   (      nan       nan       nan)
+  6  24 -3588872.02     nan     nan      nan   (      nan       nan       nan)
+  6  25 -2926144.80     nan     nan      nan   (      nan       nan       nan)
+  6  26 -4556086.26     nan     nan      nan   (      nan       nan       nan)
+  6  27 -4580420.09     nan     nan      nan   (      nan       nan       nan)
+  6  28 -4699271.32     nan     nan      nan   (      nan       nan       nan)
+  6  29 -5951368.75     nan     nan      nan   (      nan       nan       nan)
+  7   7 -1973464.56     nan     nan      nan   (      nan       nan       nan)
+  7   8 -1990255.30     nan     nan      nan   (      nan       nan       nan)
+  7   9 -1999678.37     nan     nan      nan   (      nan       nan       nan)
+  7  10 -2004242.08     nan     nan      nan   (      nan       nan       nan)
+  7  11 -2010658.56     nan     nan      nan   (      nan       nan       nan)
+  7  12 -2040286.87     nan     nan      nan   (      nan       nan       nan)
+  7  13 -2090963.19     nan     nan      nan   (      nan       nan       nan)
+  7  14 -2110305.03     nan     nan      nan   (      nan       nan       nan)
+  7  15 -2134109.33     nan     nan      nan   (      nan       nan       nan)
+  7  16 -2171618.33     nan     nan      nan   (      nan       nan       nan)
+  7  17 -2233160.54     nan     nan      nan   (      nan       nan       nan)
+  7  18 -2399801.17     nan     nan      nan   (      nan       nan       nan)
+  7  19 -2444739.98     nan     nan      nan   (      nan       nan       nan)
+  7  20 -2507596.03     nan     nan      nan   (      nan       nan       nan)
+  7  21 -2529861.95     nan     nan      nan   (      nan       nan       nan)
+  7  22 -2669735.78     nan     nan      nan   (      nan       nan       nan)
+  7  23 -2725181.02     nan     nan      nan   (      nan       nan       nan)
+  7  24 -3593778.32     nan     nan      nan   (      nan       nan       nan)
+  7  25 -2930687.45     nan     nan      nan   (      nan       nan       nan)
+  7  26 -4560628.88     nan     nan      nan   (      nan       nan       nan)
+  7  27 -4584962.72     nan     nan      nan   (      nan       nan       nan)
+  7  28 -4703813.94     nan     nan      nan   (      nan       nan       nan)
+  7  29 -5955911.35     nan     nan      nan   (      nan       nan       nan)
+  8   8 -1996908.09     nan     nan      nan   (      nan       nan       nan)
+  8   9 -2011851.33     nan     nan      nan   (      nan       nan       nan)
+  8  10 -2016415.03     nan     nan      nan   (      nan       nan       nan)
+  8  11 -2022831.51     nan     nan      nan   (      nan       nan       nan)
+  8  12 -2052459.82     nan     nan      nan   (      nan       nan       nan)
+  8  13 -2103136.14     nan     nan      nan   (      nan       nan       nan)
+  8  14 -2122477.99     nan     nan      nan   (      nan       nan       nan)
+  8  15 -2146282.28     nan     nan      nan   (      nan       nan       nan)
+  8  16 -2183791.28     nan     nan      nan   (      nan       nan       nan)
+  8  17 -2245333.49     nan     nan      nan   (      nan       nan       nan)
+  8  18 -2411974.13     nan     nan      nan   (      nan       nan       nan)
+  8  19 -2456912.93     nan     nan      nan   (      nan       nan       nan)
+  8  20 -2519768.99     nan     nan      nan   (      nan       nan       nan)
+  8  21 -2542034.93     nan     nan      nan   (      nan       nan       nan)
+  8  22 -2681908.75     nan     nan      nan   (      nan       nan       nan)
+  8  23 -2737353.90     nan     nan      nan   (      nan       nan       nan)
+  8  24 -3605951.28     nan     nan      nan   (      nan       nan       nan)
+  8  25 -2941958.15     nan     nan      nan   (      nan       nan       nan)
+  8  26 -4571899.41     nan     nan      nan   (      nan       nan       nan)
+  8  27 -4596233.30     nan     nan      nan   (      nan       nan       nan)
+  8  28 -4715084.53     nan     nan      nan   (      nan       nan       nan)
+  8  29 -5967181.97     nan     nan      nan   (      nan       nan       nan)
+  9   9 -2015055.72     nan     nan      nan   (      nan       nan       nan)
+  9  10 -2025838.11     nan     nan      nan   (      nan       nan       nan)
+  9  11 -2032254.59     nan     nan      nan   (      nan       nan       nan)
+  9  12 -2061882.90     nan     nan      nan   (      nan       nan       nan)
+  9  13 -2112559.22     nan     nan      nan   (      nan       nan       nan)
+  9  14 -2131901.06     nan     nan      nan   (      nan       nan       nan)
+  9  15 -2155705.36     nan     nan      nan   (      nan       nan       nan)
+  9  16 -2193214.36     nan     nan      nan   (      nan       nan       nan)
+  9  17 -2254756.57     nan     nan      nan   (      nan       nan       nan)
+  9  18 -2421397.21     nan     nan      nan   (      nan       nan       nan)
+  9  19 -2466336.05     nan     nan      nan   (      nan       nan       nan)
+  9  20 -2529192.08     nan     nan      nan   (      nan       nan       nan)
+  9  21 -2551457.99     nan     nan      nan   (      nan       nan       nan)
+  9  22 -2691331.81     nan     nan      nan   (      nan       nan       nan)
+  9  23 -2746777.01     nan     nan      nan   (      nan       nan       nan)
+  9  24 -3615374.35     nan     nan      nan   (      nan       nan       nan)
+  9  25 -2950682.60     nan     nan      nan   (      nan       nan       nan)
+  9  26 -4580624.01     nan     nan      nan   (      nan       nan       nan)
+  9  27 -4604957.84     nan     nan      nan   (      nan       nan       nan)
+  9  28 -4723809.05     nan     nan      nan   (      nan       nan       nan)
+  9  29 -5975906.44     nan     nan      nan   (      nan       nan       nan)
+ 10  10 -2023844.98     nan     nan      nan   (      nan       nan       nan)
+ 10  11 -2036818.32     nan     nan      nan   (      nan       nan       nan)
+ 10  12 -2066446.60     nan     nan      nan   (      nan       nan       nan)
+ 10  13 -2117122.93     nan     nan      nan   (      nan       nan       nan)
+ 10  14 -2136464.77     nan     nan      nan   (      nan       nan       nan)
+ 10  15 -2160269.06     nan     nan      nan   (      nan       nan       nan)
+ 10  16 -2197778.05     nan     nan      nan   (      nan       nan       nan)
+ 10  17 -2259320.27     nan     nan      nan   (      nan       nan       nan)
+ 10  18 -2425961.67     nan     nan      nan   (      nan       nan       nan)
+ 10  19 -2470899.98     nan     nan      nan   (      nan       nan       nan)
+ 10  20 -2533755.96     nan     nan      nan   (      nan       nan       nan)
+ 10  21 -2556022.01     nan     nan      nan   (      nan       nan       nan)
+ 10  22 -2695895.77     nan     nan      nan   (      nan       nan       nan)
+ 10  23 -2751340.73     nan     nan      nan   (      nan       nan       nan)
+ 10  24 -3619938.26     nan     nan      nan   (      nan       nan       nan)
+ 10  25 -2954908.13     nan     nan      nan   (      nan       nan       nan)
+ 10  26 -4584849.88     nan     nan      nan   (      nan       nan       nan)
+ 10  27 -4609184.63     nan     nan      nan   (      nan       nan       nan)
+ 10  28 -4728034.93     nan     nan      nan   (      nan       nan       nan)
+ 10  29 -5980132.02     nan     nan      nan   (      nan       nan       nan)
+ 11  11 -2036202.34     nan     nan      nan   (      nan       nan       nan)
+ 11  12 -2072863.08     nan     nan      nan   (      nan       nan       nan)
+ 11  13 -2123539.43     nan     nan      nan   (      nan       nan       nan)
+ 11  14 -2142881.26     nan     nan      nan   (      nan       nan       nan)
+ 11  15 -2166685.54     nan     nan      nan   (      nan       nan       nan)
+ 11  16 -2204194.54     nan     nan      nan   (      nan       nan       nan)
+ 11  17 -2265736.75     nan     nan      nan   (      nan       nan       nan)
+ 11  18 -2432378.18     nan     nan      nan   (      nan       nan       nan)
+ 11  19 -2477316.57     nan     nan      nan   (      nan       nan       nan)
+ 11  20 -2540172.33     nan     nan      nan   (      nan       nan       nan)
+ 11  21 -2562438.75     nan     nan      nan   (      nan       nan       nan)
+ 11  22 -2702312.42     nan     nan      nan   (      nan       nan       nan)
+ 11  23 -2757757.37     nan     nan      nan   (      nan       nan       nan)
+ 11  24 -3626354.74     nan     nan      nan   (      nan       nan       nan)
+ 11  25 -2960848.99     nan     nan      nan   (      nan       nan       nan)
+ 11  26 -4590790.53     nan     nan      nan   (      nan       nan       nan)
+ 11  27 -4615126.06     nan     nan      nan   (      nan       nan       nan)
+ 11  28 -4733975.59     nan     nan      nan   (      nan       nan       nan)
+ 11  29 -5986073.12     nan     nan      nan   (      nan       nan       nan)
+ 12  12 -2093262.46     nan     nan      nan   (      nan       nan       nan)
+ 12  13 -2153167.72     nan     nan      nan   (      nan       nan       nan)
+ 12  14 -2172509.55     nan     nan      nan   (      nan       nan       nan)
+ 12  15 -2196313.85     nan     nan      nan   (      nan       nan       nan)
+ 12  16 -2233822.85     nan     nan      nan   (      nan       nan       nan)
+ 12  17 -2295365.06     nan     nan      nan   (      nan       nan       nan)
+ 12  18 -2462005.71     nan     nan      nan   (      nan       nan       nan)
+ 12  19 -2506944.54     nan     nan      nan   (      nan       nan       nan)
+ 12  20 -2569800.59     nan     nan      nan   (      nan       nan       nan)
+ 12  21 -2592066.49     nan     nan      nan   (      nan       nan       nan)
+ 12  22 -2731940.31     nan     nan      nan   (      nan       nan       nan)
+ 12  23 -2787385.48     nan     nan      nan   (      nan       nan       nan)
+ 12  24 -3655982.85     nan     nan      nan   (      nan       nan       nan)
+ 12  25 -2988281.06     nan     nan      nan   (      nan       nan       nan)
+ 12  26 -4618222.16     nan     nan      nan   (      nan       nan       nan)
+ 12  27 -4642556.10     nan     nan      nan   (      nan       nan       nan)
+ 12  28 -4761407.41     nan     nan      nan   (      nan       nan       nan)
+ 12  29 -6013505.01     nan     nan      nan   (      nan       nan       nan)
+ 13  13 -2190859.29     nan     nan      nan   (      nan       nan       nan)
+ 13  14 -2223185.92     nan     nan      nan   (      nan       nan       nan)
+ 13  15 -2246990.17     nan     nan      nan   (      nan       nan       nan)
+ 13  16 -2284499.17     nan     nan      nan   (      nan       nan       nan)
+ 13  17 -2346041.38     nan     nan      nan   (      nan       nan       nan)
+ 13  18 -2512683.48     nan     nan      nan   (      nan       nan       nan)
+ 13  19 -2557624.42     nan     nan      nan   (      nan       nan       nan)
+ 13  20 -2620478.24     nan     nan      nan   (      nan       nan       nan)
+ 13  21 -2642742.85     nan     nan      nan   (      nan       nan       nan)
+ 13  22 -2782616.65     nan     nan      nan   (      nan       nan       nan)
+ 13  23 -2838064.17     nan     nan      nan   (      nan       nan       nan)
+ 13  24 -3706659.17     nan     nan      nan   (      nan       nan       nan)
+ 13  25 -3035199.78     nan     nan      nan   (      nan       nan       nan)
+ 13  26 -4665144.68     nan     nan      nan   (      nan       nan       nan)
+ 13  27 -4689476.36     nan     nan      nan   (      nan       nan       nan)
+ 13  28 -4808327.59     nan     nan      nan   (      nan       nan       nan)
+ 13  29 -6060428.47     nan     nan      nan   (      nan       nan       nan)
+ 14  14 -2228108.62     nan     nan      nan   (      nan       nan       nan)
+ 14  15 -2266332.03     nan     nan      nan   (      nan       nan       nan)
+ 14  16 -2303841.01     nan     nan      nan   (      nan       nan       nan)
+ 14  17 -2365383.22     nan     nan      nan   (      nan       nan       nan)
+ 14  18 -2532024.20     nan     nan      nan   (      nan       nan       nan)
+ 14  19 -2576963.20     nan     nan      nan   (      nan       nan       nan)
+ 14  20 -2639819.29     nan     nan      nan   (      nan       nan       nan)
+ 14  21 -2662085.09     nan     nan      nan   (      nan       nan       nan)
+ 14  22 -2801958.85     nan     nan      nan   (      nan       nan       nan)
+ 14  23 -2857405.04     nan     nan      nan   (      nan       nan       nan)
+ 14  24 -3726001.04     nan     nan      nan   (      nan       nan       nan)
+ 14  25 -3053108.49     nan     nan      nan   (      nan       nan       nan)
+ 14  26 -4683050.64     nan     nan      nan   (      nan       nan       nan)
+ 14  27 -4707384.34     nan     nan      nan   (      nan       nan       nan)
+ 14  28 -4826235.71     nan     nan      nan   (      nan       nan       nan)
+ 14  29 -6078333.52     nan     nan      nan   (      nan       nan       nan)
+ 15  15 -2273952.45     nan     nan      nan   (      nan       nan       nan)
+ 15  16 -2327645.30     nan     nan      nan   (      nan       nan       nan)
+ 15  17 -2389187.52     nan     nan      nan   (      nan       nan       nan)
+ 15  18 -2555828.31     nan     nan      nan   (      nan       nan       nan)
+ 15  19 -2600767.05     nan     nan      nan   (      nan       nan       nan)
+ 15  20 -2663623.05     nan     nan      nan   (      nan       nan       nan)
+ 15  21 -2685889.30     nan     nan      nan   (      nan       nan       nan)
+ 15  22 -2825763.07     nan     nan      nan   (      nan       nan       nan)
+ 15  23 -2881208.17     nan     nan      nan   (      nan       nan       nan)
+ 15  24 -3749805.33     nan     nan      nan   (      nan       nan       nan)
+ 15  25 -3075148.28     nan     nan      nan   (      nan       nan       nan)
+ 15  26 -4705089.64     nan     nan      nan   (      nan       nan       nan)
+ 15  27 -4729423.68     nan     nan      nan   (      nan       nan       nan)
+ 15  28 -4848275.04     nan     nan      nan   (      nan       nan       nan)
+ 15  29 -6100372.25     nan     nan      nan   (      nan       nan       nan)
+ 16  16 -2346189.91     nan     nan      nan   (      nan       nan       nan)
+ 16  17 -2426696.52     nan     nan      nan   (      nan       nan       nan)
+ 16  18 -2593337.20     nan     nan      nan   (      nan       nan       nan)
+ 16  19 -2638275.97     nan     nan      nan   (      nan       nan       nan)
+ 16  20 -2701132.01     nan     nan      nan   (      nan       nan       nan)
+ 16  21 -2723398.07     nan     nan      nan   (      nan       nan       nan)
+ 16  22 -2863271.86     nan     nan      nan   (      nan       nan       nan)
+ 16  23 -2918716.95     nan     nan      nan   (      nan       nan       nan)
+ 16  24 -3787314.31     nan     nan      nan   (      nan       nan       nan)
+ 16  25 -3109876.85     nan     nan      nan   (      nan       nan       nan)
+ 16  26 -4739818.19     nan     nan      nan   (      nan       nan       nan)
+ 16  27 -4764152.22     nan     nan      nan   (      nan       nan       nan)
+ 16  28 -4883003.56     nan     nan      nan   (      nan       nan       nan)
+ 16  29 -6135100.60     nan     nan      nan   (      nan       nan       nan)
+ 17  17 -2464712.29     nan     nan      nan   (      nan       nan       nan)
+ 17  18 -2654879.39     nan     nan      nan   (      nan       nan       nan)
+ 17  19 -2699818.25     nan     nan      nan   (      nan       nan       nan)
+ 17  20 -2762674.27     nan     nan      nan   (      nan       nan       nan)
+ 17  21 -2784940.15     nan     nan      nan   (      nan       nan       nan)
+ 17  22 -2924813.98     nan     nan      nan   (      nan       nan       nan)
+ 17  23 -2980259.30     nan     nan      nan   (      nan       nan       nan)
+ 17  24 -3848856.52     nan     nan      nan   (      nan       nan       nan)
+ 17  25 -3166857.92     nan     nan      nan   (      nan       nan       nan)
+ 17  26 -4796798.25     nan     nan      nan   (      nan       nan       nan)
+ 17  27 -4821132.23     nan     nan      nan   (      nan       nan       nan)
+ 17  28 -4939983.47     nan     nan      nan   (      nan       nan       nan)
+ 17  29 -6192080.66     nan     nan      nan   (      nan       nan       nan)
+ 18  18 -2785660.56     nan     nan      nan   (      nan       nan       nan)
+ 18  19 -2866477.49     nan     nan      nan   (      nan       nan       nan)
+ 18  20 -2929319.02     nan     nan      nan   (      nan       nan       nan)
+ 18  21 -2951588.76     nan     nan      nan   (      nan       nan       nan)
+ 18  22 -3091461.81     nan     nan      nan   (      nan       nan       nan)
+ 18  23 -3146904.76     nan     nan      nan   (      nan       nan       nan)
+ 18  24 -4015504.52     nan     nan      nan   (      nan       nan       nan)
+ 18  25 -3321148.11     nan     nan      nan   (      nan       nan       nan)
+ 18  26 -4951101.64     nan     nan      nan   (      nan       nan       nan)
+ 18  27 -4975450.74     nan     nan      nan   (      nan       nan       nan)
+ 18  28 -5094300.74     nan     nan      nan   (      nan       nan       nan)
+ 18  29 -6346385.40     nan     nan      nan   (      nan       nan       nan)
+ 19  19 -2872209.26     nan     nan      nan   (      nan       nan       nan)
+ 19  20 -2974264.14     nan     nan      nan   (      nan       nan       nan)
+ 19  21 -2996522.29     nan     nan      nan   (      nan       nan       nan)
+ 19  22 -3136395.86     nan     nan      nan   (      nan       nan       nan)
+ 19  23 -3191851.86     nan     nan      nan   (      nan       nan       nan)
+ 19  24 -4060438.03     nan     nan      nan   (      nan       nan       nan)
+ 19  25 -3362752.58     nan     nan      nan   (      nan       nan       nan)
+ 19  26 -4992725.78     nan     nan      nan   (      nan       nan       nan)
+ 19  27 -5017040.90     nan     nan      nan   (      nan       nan       nan)
+ 19  28 -5135891.69     nan     nan      nan   (      nan       nan       nan)
+ 19  29 -6388011.26     nan     nan      nan   (      nan       nan       nan)
+ 20  20 -2993271.61     nan     nan      nan   (      nan       nan       nan)
+ 20  21 -3059376.34     nan     nan      nan   (      nan       nan       nan)
+ 20  22 -3199249.64     nan     nan      nan   (      nan       nan       nan)
+ 20  23 -3254707.90     nan     nan      nan   (      nan       nan       nan)
+ 20  24 -4123292.05     nan     nan      nan   (      nan       nan       nan)
+ 20  25 -3420958.33     nan     nan      nan   (      nan       nan       nan)
+ 20  26 -5050947.29     nan     nan      nan   (      nan       nan       nan)
+ 20  27 -5075230.14     nan     nan      nan   (      nan       nan       nan)
+ 20  28 -5194081.14     nan     nan      nan   (      nan       nan       nan)
+ 20  29 -6446184.45     nan     nan      nan   (      nan       nan       nan)
+ 21  21 -3036137.51     nan     nan      nan   (      nan       nan       nan)
+ 21  22 -3221537.93     nan     nan      nan   (      nan       nan       nan)
+ 21  23 -3276960.74     nan     nan      nan   (      nan       nan       nan)
+ 21  24 -4145559.62     nan     nan      nan   (      nan       nan       nan)
+ 21  25 -3441568.32     nan     nan      nan   (      nan       nan       nan)
+ 21  26 -5071510.46     nan     nan      nan   (      nan       nan       nan)
+ 21  27 -5095867.40     nan     nan      nan   (      nan       nan       nan)
+ 21  28 -5214717.76     nan     nan      nan   (      nan       nan       nan)
+ 21  29 -6466792.35     nan     nan      nan   (      nan       nan       nan)
+ 22  22 -3305514.30     nan     nan      nan   (      nan       nan       nan)
+ 22  23 -3416834.67     nan     nan      nan   (      nan       nan       nan)
+ 22  24 -4285433.17     nan     nan      nan   (      nan       nan       nan)
+ 22  25 -3571073.35     nan     nan      nan   (      nan       nan       nan)
+ 22  26 -5201014.91     nan     nan      nan   (      nan       nan       nan)
+ 22  27 -5225372.60     nan     nan      nan   (      nan       nan       nan)
+ 22  28 -5344227.42     nan     nan      nan   (      nan       nan       nan)
+ 22  29 -6596297.48     nan     nan      nan   (      nan       nan       nan)
+ 23  23 -3412344.28     nan     nan      nan   (      nan       nan       nan)
+ 23  24 -4340876.91     nan     nan      nan   (      nan       nan       nan)
+ 23  25 -3622406.37     nan     nan      nan   (      nan       nan       nan)
+ 23  26 -5252358.30     nan     nan      nan   (      nan       nan       nan)
+ 23  27 -5276689.01     nan     nan      nan   (      nan       nan       nan)
+ 23  28 -5395540.20     nan     nan      nan   (      nan       nan       nan)
+ 23  29 -6647741.09     nan     nan      nan   (      nan       nan       nan)
+ 24  24 -5085089.71     nan     nan      nan   (      nan       nan       nan)
+ 24  25 -4426615.10     nan     nan      nan   (      nan       nan       nan)
+ 24  26 -6056556.54     nan     nan      nan   (      nan       nan       nan)
+ 24  27 -6080901.22     nan     nan      nan   (      nan       nan       nan)
+ 24  28 -6199756.96     nan     nan      nan   (      nan       nan       nan)
+ 24  29 -7451838.90     nan     nan      nan   (      nan       nan       nan)
+ 25  25 -3604008.50     nan     nan      nan   (      nan       nan       nan)
+ 25  26 -5113126.64     nan     nan      nan   (      nan       nan       nan)
+ 25  27 -5135637.67     nan     nan      nan   (      nan       nan       nan)
+ 25  28 -5245679.08     nan     nan      nan   (      nan       nan       nan)
+ 25  29 -6404999.35     nan     nan      nan   (      nan       nan       nan)
+ 26  26 -6622351.03     nan     nan      nan   (      nan       nan       nan)
+ 26  27 -6644765.27     nan     nan      nan   (      nan       nan       nan)
+ 26  28 -6754805.74     nan     nan      nan   (      nan       nan       nan)
+ 26  29 -7914100.32     nan     nan      nan   (      nan       nan       nan)
+ 27  27 -6667336.14     nan     nan      nan   (      nan       nan       nan)
+ 27  28 -6777417.49     nan     nan      nan   (      nan       nan       nan)
+ 27  29 -7936624.71     nan     nan      nan   (      nan       nan       nan)
+ 28  28 -6887426.21     nan     nan      nan   (      nan       nan       nan)
+ 28  29 -8046666.22     nan     nan      nan   (      nan       nan       nan)
+ 29  29 -9206166.85     nan     nan      nan   (      nan       nan       nan)
+
+
+============================== End =============================
+
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file vpt2.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Neese, F.
+     An improvement of the resolution of the identity approximation for the formation of the Coulomb matrix
+     J. Comp. Chem. 2003 24(14), 1740-1747
+     doi.org/10.1002/jcc.10318
+  2. Neese, F.; Wennmohs, F.; Hansen, A.; Becker, U.
+     Efficient, approximate and parallel Hartree-Fock and hybrid DFT calculations. A 'chain-of-spheres' algorithm for the Hartree-Fock exchange
+     Chem. Phys. 2009 356(1-3), 98-109
+     doi.org/10.1016/j.chemphys.2008.10.036
+  3. Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H.
+     A consistent and accurate ab initio parametrization of density functional dispersion correction (DFT-D) for the 94 elements H-Pu
+     J. Chem. Phys. 2010 132 , 154104
+     doi.org/10.1063/1.3382344
+  4. Grimme, S.; Ehrlich, S.; Goerigk, L.
+     Effect of the damping function in dispersion corrected density functional theory
+     J. Comput. Chem. 2011 32(7), 1456-1465
+     doi.org/10.1002/jcc.21759
+  5. Helmich-Paris, B.; de Souza, B.; Neese, F.; Izsák, R.
+     An improved chain of spheres for exchange algorithm
+     J. Chem. Phys. 2021 155(10), 104109
+     doi.org/10.1063/5.0058766
+  6. Neese, F.
+     The SHARK Integral Generation and Digestion System
+     J. Comp. Chem. 2022 44(3), 381
+     doi.org/10.1002/jcc.26942
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Mills, I.M.
+     Molecular Spectroscopy: Modern Research
+     In:Rao, K.N.; Matthews, C.W. (Eds)
+     Academic, New York 1972 115-140
+  2. Izsak, R.; Neese, F.
+     An overlap fitted chain of spheres exchange method
+     J. Chem. Phys. 2011 135 , 144105
+     doi.org/10.1063/1.3646921
+  3. Izsak, R.; Hansen, A.; Neese, F.
+     The resolution of identity and chain of spheres approximations for the LPNO-CCSD singles Fock term
+     Molec. Phys. 2012 110 , 2413-2417
+     doi.org/10.1080/00268976.2012.687466
+  4. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  5. Izsak, R.; Neese, F.; Klopper, W.
+     Robust fitting techniques in the chain of spheres approximation to the Fock exchange: The role of the complementary space
+     J. Chem. Phys. 2013 139 , 
+     doi.org/10.1063/1.4819264
+  6. Barone, V.; Biczysko, M.; Bloino, J.
+     Fully anharmonic IR and Raman spectra of medium-size molecular 
+      systems: accuracy and interpretation
+     Phys. Chem. Chem. Phys. 2014 16 , 1759-1787
+     doi.org/10.1039/C3CP53413H
+  7. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  8. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  9. Franke, P.R.; Stanton, J.F.; Douberly, G.E.
+     How to VPT2: Accurate and Intuitive Simulations of CH Stretching 
+     Infrared Spectra Using VPT2+K with Large Effective Hamiltonian 
+     Resonance Treatments
+     J. Phys. Chem. A 2021 125(6), 1301-1324
+     doi.org/10.1021/acs.jpca.0c09526
+ 10. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Waston, J.K.
+     Determination of Centrifugal Distortion Coefficients of Asymmetric-Top Molecules
+     J. Chem. Phys. 1967 46 , 1035
+     doi.org/10.1063/1.1840957
+  2. Amos, R.D.; Handy, N.C.; Green, W.H.; Jayatilaka, D.; Willetts, A.; Palmieri, P.
+     Anharmonic vibrational properties of CH2F2 : 
+     A comparison of theory and experiment
+     J. Chem. Phys. 1991 95 , 8323-8336
+     doi.org/10.1063/1.461259
+  3. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...       77.191 sec (=   1.287 min)
+Startup calculation              ...        2.818 sec (=   0.047 min)   3.7 %
+SCF iterations                   ...       73.676 sec (=   1.228 min)  95.4 %
+Property calculations            ...        0.697 sec (=   0.012 min)   0.9 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 2 hours 10 minutes 49 seconds 286 msec

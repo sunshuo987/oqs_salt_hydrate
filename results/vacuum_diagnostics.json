@@ -1,0 +1,14 @@
+{
+  "pbe0": {
+    "original_mass_cm": 3753.7640874186477,
+    "regression_cm": 3753.753220010364,
+    "out_of_span_fraction": 0.003127241504213091,
+    "largest_mode_mixing_coefficient": 0.00045752670237613727
+  },
+  "diffuse": {
+    "original_mass_cm": 3706.367089866813,
+    "regression_cm": 3706.3573036638963,
+    "out_of_span_fraction": 0.003104197860761324,
+    "largest_mode_mixing_coefficient": 0.0004430783101930103
+  }
+}

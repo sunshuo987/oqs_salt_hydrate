@@ -1,0 +1,10 @@
+{
+  "first_retained_mode": 25,
+  "skipped_low_modes": 25,
+  "selected_cartesian_indices": [
+    31,
+    32,
+    35
+  ],
+  "expected_displaced_hessians": 10
+}

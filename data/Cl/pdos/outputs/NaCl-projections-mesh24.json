@@ -1,0 +1,27 @@
+{
+  "mesh": [
+    24,
+    24,
+    24
+  ],
+  "D_mass_u": 2.014102,
+  "grid_step_cm-1": 1.0,
+  "phonopy_metadata": "data/Cl/pdos/outputs/phonopy.yaml",
+  "force_sets": "data/Cl/pdos/qe/FORCE_SETS",
+  "expected_projection_areas": [
+    48,
+    24,
+    12,
+    12
+  ],
+  "integrated_projection_areas": [
+    48.00000000000003,
+    23.999999999999975,
+    11.99999999999999,
+    12.000000000000014
+  ],
+  "minimum_frequency_cm-1": -4.717930698554512,
+  "maximum_frequency_cm-1": 2636.6583508889416,
+  "negative_mode_count_below_minus_1_cm-1": 28,
+  "mesh_mode_count": 1327104
+}

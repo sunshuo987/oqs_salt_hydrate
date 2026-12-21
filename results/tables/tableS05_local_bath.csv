@@ -1,0 +1,5 @@
+control,PBE0_234_ps,PBE0_23_ps,B3LYP_234_ps,B3LYP_23_ps
+baseline,7.2,8.0,7.1,9.3
+Cl bath,6.2,6.1,6.3,6.8
+Cl local,6.0,9.0,5.9,8.0
+observed OH,6.4,9.6,6.4,9.7

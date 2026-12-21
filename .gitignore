@@ -1,0 +1,16 @@
+/.venv/
+/.local/
+/data/pseudo/
+/workflow/runs/
+.DS_Store
+__pycache__/
+*.py[cod]
+/qutip_coeffs_*/
+# Local research history and private paper sources
+/arxiv/
+/archive/
+/manuscript/
+# Regenerated plots and dense traces
+/results/figures/
+/results/**/Na*-populations.csv
+/results/**/spectral_gaps/

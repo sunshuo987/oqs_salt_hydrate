@@ -1,0 +1,1301 @@
+{
+  "model": "b3lyp_d3bj_three_pairs",
+  "targets_ps": {
+    "Cl": 5.1,
+    "Br": 5.7
+  },
+  "spectroscopy": {
+    "Cl": {
+      "candidate": "b3lyp_d3bj_three_pairs",
+      "salt": "Cl",
+      "modes": [
+        0,
+        2,
+        4
+      ],
+      "harmonic_cm": 3592.730083643419,
+      "fundamental_cm": 3398.8195480599015,
+      "anharmonic_shift_cm": -193.91053558351769,
+      "oh_weight": 0.8533247026948771,
+      "fundamentals_cm": [
+        1392.1727730753528,
+        2543.4848913019714,
+        3398.8195480599015
+      ],
+      "harmonic_selected_cm": [
+        1452.171145257403,
+        2639.719525877982,
+        3592.730083643419
+      ],
+      "primary_mode_character": [
+        0.9958336847071293,
+        0.996207716766341,
+        0.9987248091162131
+      ],
+      "secondary_mode_character": [
+        0.0015747070338780003,
+        0.0023130946052210806,
+        0.0006755913365250069
+      ],
+      "original_mass_fundamentals_cm": [
+        1393.3661626663948,
+        2550.3913983635043,
+        3398.8794412462753
+      ],
+      "regression_against_orca": {
+        "harmonic_cm": 0.008298203179492702,
+        "cubic_cm": 0.0040410002197859285,
+        "quartic_cm": 0.0015646357028344937,
+        "fundamentals_cm": 0.008023955042517628
+      },
+      "out_of_span_fraction": 0.0031655831722369465,
+      "largest_mode_mixing_coefficient": 0.0002455315511080275,
+      "deuterium_mass_u": 2.014102,
+      "frame_error_cm": 0.37964667760297743,
+      "basis_8_to_12_error_cm": -0.13058179689596727,
+      "three_to_five_mode_shift_cm": [
+        0.2906167919491054,
+        0.239454540576844,
+        0.3736300613900312
+      ],
+      "oh_bond_angstrom": 0.9738385055356475,
+      "h_halide_distance_angstrom": 2.1853304253305046,
+      "hod_angle_deg": 106.79904405724533
+    },
+    "Br": {
+      "candidate": "b3lyp_d3bj_three_pairs",
+      "salt": "Br",
+      "modes": [
+        0,
+        2,
+        4
+      ],
+      "harmonic_cm": 3593.914770246183,
+      "fundamental_cm": 3400.454409902709,
+      "anharmonic_shift_cm": -193.4603603434739,
+      "oh_weight": 0.8546900238243816,
+      "fundamentals_cm": [
+        1385.8266757949368,
+        2562.0136914573077,
+        3400.454409902709
+      ],
+      "harmonic_selected_cm": [
+        1444.190107015202,
+        2655.3393696807743,
+        3593.914770246183
+      ],
+      "primary_mode_character": [
+        0.9967642300224617,
+        0.9961915720375211,
+        0.998618030369429
+      ],
+      "secondary_mode_character": [
+        0.0011323524276175936,
+        0.0022472323821191953,
+        0.0007914505539590637
+      ],
+      "original_mass_fundamentals_cm": [
+        1387.023981723631,
+        2568.9898443057377,
+        3400.516688872183
+      ],
+      "regression_against_orca": {
+        "harmonic_cm": 0.00830464499313166,
+        "cubic_cm": 0.004029247466860397,
+        "quartic_cm": 0.0015660126283592035,
+        "fundamentals_cm": 0.008017766876037058
+      },
+      "out_of_span_fraction": 0.0031156857678643467,
+      "largest_mode_mixing_coefficient": 0.00035055042735441985,
+      "deuterium_mass_u": 2.014102,
+      "frame_error_cm": -0.1827519229345853,
+      "basis_8_to_12_error_cm": -0.125451439450444,
+      "three_to_five_mode_shift_cm": [
+        1.042643316550766,
+        0.7446476943264315,
+        0.08139989309756857
+      ],
+      "oh_bond_angstrom": 0.9737433623465773,
+      "h_halide_distance_angstrom": 2.3242609272712533,
+      "hod_angle_deg": 106.19411092129323
+    },
+    "I": {
+      "candidate": "b3lyp_d3bj_three_pairs",
+      "salt": "I",
+      "modes": [
+        0,
+        1,
+        4
+      ],
+      "harmonic_cm": 3656.6064804889115,
+      "fundamental_cm": 3470.232521657944,
+      "anharmonic_shift_cm": -186.3739588309677,
+      "oh_weight": 0.8609541612054966,
+      "fundamentals_cm": [
+        1377.9878332945837,
+        2529.6956087592307,
+        3470.232521657944
+      ],
+      "harmonic_selected_cm": [
+        1437.1524293018194,
+        2622.052898906385,
+        3656.6064804889115
+      ],
+      "primary_mode_character": [
+        0.9992351006289862,
+        0.9774226589913667,
+        0.9982319360029579
+      ],
+      "secondary_mode_character": [
+        0.0004266651701308501,
+        0.019132757440996528,
+        0.0013878817609051936
+      ],
+      "original_mass_fundamentals_cm": [
+        1379.2639756626245,
+        2535.9834403276514,
+        3470.299437891276
+      ],
+      "regression_against_orca": {
+        "harmonic_cm": 0.00845982447026472,
+        "cubic_cm": 0.003915514841082768,
+        "quartic_cm": 0.001574801736524023,
+        "fundamentals_cm": 0.008146437350205815
+      },
+      "out_of_span_fraction": 0.003125864146032592,
+      "largest_mode_mixing_coefficient": 0.0040069837991290715,
+      "deuterium_mass_u": 2.014102,
+      "frame_error_cm": -0.0753556142767593,
+      "basis_8_to_12_error_cm": -0.10425575109911733,
+      "three_to_five_mode_shift_cm": [
+        -0.32176327993738596,
+        -7.316927004165791,
+        0.1626444981907298
+      ],
+      "oh_bond_angstrom": 0.9710059518423619,
+      "h_halide_distance_angstrom": 2.6627404781898854,
+      "hod_angle_deg": 104.39231081933355
+    }
+  },
+  "dos_normalization": "full positive band",
+  "rmse_cm": 28.387663358095786,
+  "experimental_oh_cm_1": {
+    "Cl": 3426,
+    "Br": 3430,
+    "I": 3452
+  },
+  "oh_frequency_errors_cm_1": {
+    "Cl": -27.180451940098465,
+    "Br": -29.545590097291097,
+    "I": 18.232521657943835
+  },
+  "rmse_all_salts_cm": 25.45678500172753,
+  "fits": [
+    {
+      "width": 10,
+      "case": "full",
+      "parameters": [
+        288.8309471875589,
+        288.8309471875589,
+        288.8309471875589
+      ],
+      "channels": [
+        {
+          "coordinate": "bend",
+          "order": 2
+        },
+        {
+          "coordinate": "OD",
+          "order": 2
+        },
+        {
+          "coordinate": "OH",
+          "order": 2
+        },
+        {
+          "coordinate": "bend",
+          "order": 3
+        },
+        {
+          "coordinate": "OD",
+          "order": 3
+        },
+        {
+          "coordinate": "OH",
+          "order": 3
+        },
+        {
+          "coordinate": "bend",
+          "order": 4
+        },
+        {
+          "coordinate": "OD",
+          "order": 4
+        },
+        {
+          "coordinate": "OH",
+          "order": 4
+        }
+      ],
+      "materials": {
+        "Cl": {
+          "ground_t1_ps": 5.2737167453130125,
+          "ground_fit_amplitude": -1.0024873684652005,
+          "ground_fit_offset": 1.0001599646711603,
+          "ground_t1_fixed_endpoints_ps": 5.282728653942901,
+          "ground_fixed_fit_max_error": 0.0016155963647355165,
+          "oh_t1_ps": 5.188018086174394,
+          "oh_fit_amplitude": 0.9999999355173996,
+          "oh_fit_offset": 9.611107293440807e-09,
+          "oh_t1_fixed_endpoints_ps": 5.188017950689775,
+          "oh_fixed_fit_max_error": 4.9631994292198556e-08,
+          "ground_fraction_at_60_ps": 0.99994536045276,
+          "peak_intermediate_fraction": 0.007704513133608862,
+          "max_population_difference_from_complement": 0.007704513133636626,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1392.1727730753528,
+            "OD": 2543.4848913019714,
+            "bend_overtone": 2753.667859734306,
+            "OH": 3398.8195480599015
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3398.819548059911,
+              "crystal_dos_ps-1": 0.18753767650887468,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2006.6467749845694,
+              "crystal_dos_ps-1": 0.002944046167038783,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 855.3346567579347,
+              "crystal_dos_ps-1": 0.0020530011256055265,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 645.1516883256086,
+              "crystal_dos_ps-1": 0.000217138966660927,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9729487114447455,
+          "direct_ground_rates_ps_1": {
+            "two": 4.578067941126373e-18,
+            "three": 0.04425492067296087,
+            "four": 0.14328275583591787
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.29645882809101926,
+              0.3563683089657904,
+              0.00961413278008386,
+              0.18753767650887876
+            ],
+            [
+              1.3257097477639725e-05,
+              0.0,
+              0.00013806258763549576,
+              0.632192836849391,
+              0.0029440461670388477
+            ],
+            [
+              4.030691762638648e-09,
+              3.491985714313719e-08,
+              0.0,
+              0.00027911414809804756,
+              0.0020530011256051223
+            ],
+            [
+              2.3973058539863912e-11,
+              3.525160041439383e-05,
+              6.153393233322185e-05,
+              0.0,
+              0.00021713896666096438
+            ],
+            [
+              4.511047086397363e-12,
+              1.5836141851425714e-09,
+              4.3661384715589e-06,
+              2.0946586810369043e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6420881784362539,
+          "equilibrium_ground_fraction": 0.9999552699987545,
+          "pdos_path": "data/Cl/pdos/outputs/NaCl-projections-mesh24.dat",
+          "vpt2_directory": "data/Cl/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.6760335001164437,
+          "mesh20_oh_t1_ps": 5.190113641717244
+        },
+        "Br": {
+          "ground_t1_ps": 5.703134674623589,
+          "ground_fit_amplitude": -1.002940067817526,
+          "ground_fit_offset": 1.000191957535287,
+          "ground_t1_fixed_endpoints_ps": 5.714689415529509,
+          "ground_fixed_fit_max_error": 0.0019319009433976797,
+          "oh_t1_ps": 5.618729188502729,
+          "oh_fit_amplitude": 0.9999999436358284,
+          "oh_fit_offset": 9.621953298183409e-09,
+          "oh_t1_fixed_endpoints_ps": 5.618729087601588,
+          "oh_fixed_fit_max_error": 3.462059727787903e-08,
+          "ground_fraction_at_60_ps": 0.9999293295712796,
+          "peak_intermediate_fraction": 0.007468354138077122,
+          "max_population_difference_from_complement": 0.007468354138099431,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1385.8266757949366,
+            "OD": 2562.0136914573077,
+            "bend_overtone": 2743.728934331681,
+            "OH": 3400.454409902709
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3400.4544099027275,
+              "crystal_dos_ps-1": 0.1729221274919103,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2014.6277341077928,
+              "crystal_dos_ps-1": 0.00268175935859714,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 838.4407184453827,
+              "crystal_dos_ps-1": 0.0022497240228755017,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 656.7254755710676,
+              "crystal_dos_ps-1": 0.0001226123305491592,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9716024105858837,
+          "direct_ground_rates_ps_1": {
+            "two": 3.53186056485917e-18,
+            "three": 0.03243752355408202,
+            "four": 0.14048460393783888
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.2920742721146454,
+              0.3913183880654308,
+              0.009535214243986226,
+              0.1729221274919209
+            ],
+            [
+              1.367112491219502e-05,
+              0.0,
+              0.000163496396439272,
+              0.6620280346875347,
+              0.002681759358597208
+            ],
+            [
+              3.8736635350301575e-09,
+              3.4577124690177036e-08,
+              0.0,
+              0.0003024705520828597,
+              0.0022497240228744873
+            ],
+            [
+              2.553851362373328e-11,
+              3.788179887620357e-05,
+              8.183830411000924e-05,
+              0.0,
+              0.00012261233054893013
+            ],
+            [
+              4.110850268850257e-12,
+              1.3620402601911444e-09,
+              5.402797557066583e-06,
+              1.0883036211814905e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.671866807787225,
+          "equilibrium_ground_fraction": 0.9999531825755964,
+          "pdos_path": "data/Br/pdos/outputs/NaBr-projections-mesh24.dat",
+          "vpt2_directory": "data/Br/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.978864268234463,
+          "mesh20_oh_t1_ps": 5.620100185536474
+        },
+        "I": {
+          "ground_t1_ps": 7.136609584267434,
+          "ground_fit_amplitude": -1.0044534031335541,
+          "ground_fit_offset": 1.0003568269170169,
+          "ground_t1_fixed_endpoints_ps": 7.157086224010435,
+          "ground_fixed_fit_max_error": 0.002993973994751986,
+          "oh_t1_ps": 7.0365697144326225,
+          "oh_fit_amplitude": 0.999999961520624,
+          "oh_fit_offset": 3.1765535958872316e-09,
+          "oh_t1_fixed_endpoints_ps": 7.036569532605294,
+          "oh_fixed_fit_max_error": 2.587055458747045e-08,
+          "ground_fraction_at_60_ps": 0.999747165087953,
+          "peak_intermediate_fraction": 0.008189664197705745,
+          "max_population_difference_from_complement": 0.008189664197724711,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1377.9878332945837,
+            "OD": 2529.6956087592307,
+            "bend_overtone": 2728.2879500416334,
+            "OH": 3470.2325216579434
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3470.2325216579243,
+              "crystal_dos_ps-1": 0.13689671907204778,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2092.2446883633793,
+              "crystal_dos_ps-1": 0.002200019213520626,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 940.5369128987147,
+              "crystal_dos_ps-1": 0.0029479250351296406,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 741.9445716162943,
+              "crystal_dos_ps-1": 7.006623564577266e-05,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9632831128723505,
+          "direct_ground_rates_ps_1": {
+            "two": 0.0,
+            "three": 0.021704749523942104,
+            "four": 0.11519196954810361
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.3111735989889937,
+              0.372498108106851,
+              0.0080382809153274,
+              0.1368967190720457
+            ],
+            [
+              1.5410059245858148e-05,
+              0.0,
+              0.00040456877013517683,
+              0.6362148339871802,
+              0.0022000192135207147
+            ],
+            [
+              4.652495357907312e-09,
+              1.0203582184665949e-07,
+              0.0,
+              0.00028693211309203085,
+              0.002947925035130137
+            ],
+            [
+              2.4058583833570895e-11,
+              3.845112984863719e-05,
+              6.875814631479189e-05,
+              0.0,
+              7.006623564579307e-05
+            ],
+            [
+              1.9700119136525933e-12,
+              6.392941361630404e-10,
+              3.3964902403709443e-06,
+              3.368819310813259e-07,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6445403838975308,
+          "equilibrium_ground_fraction": 0.9999504645699786,
+          "pdos_path": "data/I/pdos/outputs/NaI-projections-mesh24.dat",
+          "vpt2_directory": "data/I/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 4.992361405446194,
+          "mesh20_oh_t1_ps": 7.035493081153991
+        }
+      }
+    },
+    {
+      "width": 20,
+      "case": "full",
+      "parameters": [
+        288.08670633849243,
+        288.08670633849243,
+        288.08670633849243
+      ],
+      "channels": [
+        {
+          "coordinate": "bend",
+          "order": 2
+        },
+        {
+          "coordinate": "OD",
+          "order": 2
+        },
+        {
+          "coordinate": "OH",
+          "order": 2
+        },
+        {
+          "coordinate": "bend",
+          "order": 3
+        },
+        {
+          "coordinate": "OD",
+          "order": 3
+        },
+        {
+          "coordinate": "OH",
+          "order": 3
+        },
+        {
+          "coordinate": "bend",
+          "order": 4
+        },
+        {
+          "coordinate": "OD",
+          "order": 4
+        },
+        {
+          "coordinate": "OH",
+          "order": 4
+        }
+      ],
+      "materials": {
+        "Cl": {
+          "ground_t1_ps": 5.313157116133994,
+          "ground_fit_amplitude": -1.0025227953360838,
+          "ground_fit_offset": 1.000164632768626,
+          "ground_t1_fixed_endpoints_ps": 5.322324923867113,
+          "ground_fixed_fit_max_error": 0.0016386336928903011,
+          "oh_t1_ps": 5.226612987767651,
+          "oh_fit_amplitude": 0.9999999347622721,
+          "oh_fit_offset": 9.31233569227292e-09,
+          "oh_t1_fixed_endpoints_ps": 5.2266128410809225,
+          "oh_fixed_fit_max_error": 5.02839241356412e-08,
+          "ground_fraction_at_60_ps": 0.9999444816748918,
+          "peak_intermediate_fraction": 0.007741391626741084,
+          "max_population_difference_from_complement": 0.007741391626769123,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1392.1727730753528,
+            "OD": 2543.4848913019714,
+            "bend_overtone": 2753.667859734306,
+            "OH": 3398.8195480599015
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3398.819548059911,
+              "crystal_dos_ps-1": 0.18611735248819736,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2006.6467749845694,
+              "crystal_dos_ps-1": 0.002943054789601945,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 855.3346567579347,
+              "crystal_dos_ps-1": 0.0020502680311695973,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 645.1516883256086,
+              "crystal_dos_ps-1": 0.00021784970204402003,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9727632221984922,
+          "direct_ground_rates_ps_1": {
+            "two": 4.6469213268109445e-18,
+            "three": 0.043098122230496166,
+            "four": 0.1430192302577052
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.2975378697663219,
+              0.3514198678448061,
+              0.009712734496973222,
+              0.18611735248820135
+            ],
+            [
+              1.3305350251099151e-05,
+              0.0,
+              0.00013880529963431043,
+              0.6231516831273866,
+              0.0029430547896020353
+            ],
+            [
+              3.974722585912083e-09,
+              3.510770960441058e-08,
+              0.0,
+              0.0002788137923612466,
+              0.002050268031169204
+            ],
+            [
+              2.4218924161359848e-11,
+              3.474745813419722e-05,
+              6.146771544772842e-05,
+              0.0,
+              0.00021784970204405767
+            ],
+            [
+              4.476882492623516e-12,
+              1.5830809192619804e-09,
+              4.36032597169505e-06,
+              2.1015148803778587e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6331453329316014,
+          "equilibrium_ground_fraction": 0.9999552699987545,
+          "pdos_path": "data/Cl/pdos/outputs/NaCl-projections-mesh24.dat",
+          "vpt2_directory": "data/Cl/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.703787679751563,
+          "mesh20_oh_t1_ps": 5.228687273752605
+        },
+        "Br": {
+          "ground_t1_ps": 5.663221375375199,
+          "ground_fit_amplitude": -1.0029101293421794,
+          "ground_fit_offset": 1.0001866868898173,
+          "ground_t1_fixed_endpoints_ps": 5.674645473517639,
+          "ground_fixed_fit_max_error": 0.0019127354638879268,
+          "oh_t1_ps": 5.58143635078017,
+          "oh_fit_amplitude": 0.9999999412282196,
+          "oh_fit_offset": 9.570916172104366e-09,
+          "oh_t1_fixed_endpoints_ps": 5.581436235975304,
+          "oh_fixed_fit_max_error": 3.5728446534655234e-08,
+          "ground_fraction_at_60_ps": 0.9999310036278866,
+          "peak_intermediate_fraction": 0.007323879948557346,
+          "max_population_difference_from_complement": 0.007323879948579082,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1385.8266757949366,
+            "OD": 2562.0136914573077,
+            "bend_overtone": 2743.728934331681,
+            "OH": 3400.454409902709
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3400.4544099027275,
+              "crystal_dos_ps-1": 0.17416674539961105,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2014.6277341077928,
+              "crystal_dos_ps-1": 0.002660752474410046,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 838.4407184453827,
+              "crystal_dos_ps-1": 0.0022163635639389123,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 656.7254755710676,
+              "crystal_dos_ps-1": 0.00012152877125199383,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.972100388340836,
+          "direct_ground_rates_ps_1": {
+            "two": 2.083524875062778e-18,
+            "three": 0.03380095744773559,
+            "four": 0.14036578795188415
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.299875916414012,
+              0.3881376998484701,
+              0.009548058963760056,
+              0.17416674539961974
+            ],
+            [
+              1.4036296595975813e-05,
+              0.0,
+              0.00016653112091277904,
+              0.652054396154058,
+              0.002660752474410108
+            ],
+            [
+              3.8421778795176426e-09,
+              3.5218925052790903e-08,
+              0.0,
+              0.0003036781755149563,
+              0.0022163635639379266
+            ],
+            [
+              2.5572916107258376e-11,
+              3.731109892213375e-05,
+              8.216504617797501e-05,
+              0.0,
+              0.00012152877125176812
+            ],
+            [
+              4.140438372667212e-12,
+              1.3513710620349872e-09,
+              5.322681149803982e-06,
+              1.0786859791255335e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6619072119793121,
+          "equilibrium_ground_fraction": 0.9999531825755964,
+          "pdos_path": "data/Br/pdos/outputs/NaBr-projections-mesh24.dat",
+          "vpt2_directory": "data/Br/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.950824621881972,
+          "mesh20_oh_t1_ps": 5.58284209949346
+        },
+        "I": {
+          "ground_t1_ps": 7.174253923535971,
+          "ground_fit_amplitude": -1.0044550235282117,
+          "ground_fit_offset": 1.0003594581307784,
+          "ground_t1_fixed_endpoints_ps": 7.19477618965019,
+          "ground_fixed_fit_max_error": 0.00299596960947468,
+          "oh_t1_ps": 7.073716888950534,
+          "oh_fit_amplitude": 0.9999999624019577,
+          "oh_fit_offset": 3.076409034900794e-09,
+          "oh_t1_fixed_endpoints_ps": 7.073716709562638,
+          "oh_fixed_fit_max_error": 2.5315375906664883e-08,
+          "ground_fraction_at_60_ps": 0.9997378432836492,
+          "peak_intermediate_fraction": 0.00818260059657909,
+          "max_population_difference_from_complement": 0.008182600596597644,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1377.9878332945837,
+            "OD": 2529.6956087592307,
+            "bend_overtone": 2728.2879500416334,
+            "OH": 3470.2325216579434
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3470.2325216579243,
+              "crystal_dos_ps-1": 0.13616846760391488,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2092.2446883633793,
+              "crystal_dos_ps-1": 0.0021912540210477353,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 940.5369128987147,
+              "crystal_dos_ps-1": 0.0029385071210606445,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 741.9445716162943,
+              "crystal_dos_ps-1": 7.019395540115571e-05,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9632169971331377,
+          "direct_ground_rates_ps_1": {
+            "two": 0.0,
+            "three": 0.02125502967577813,
+            "four": 0.11491343792813205
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.30486659922163745,
+              0.3774597452660402,
+              0.007990176546067387,
+              0.1361684676039102
+            ],
+            [
+              1.5097721565558954e-05,
+              0.0,
+              0.0004116419073549978,
+              0.6461409234999005,
+              0.0021912540210478255
+            ],
+            [
+              4.714466125941728e-09,
+              1.0381972960854008e-07,
+              0.0,
+              0.00029041504171423924,
+              0.002938507121061141
+            ],
+            [
+              2.391460740219285e-11,
+              3.9051036258160634e-05,
+              6.959276783285449e-05,
+              0.0,
+              7.019395540117649e-05
+            ],
+            [
+              1.9595320126141547e-12,
+              6.367470965209226e-10,
+              3.3856392679619445e-06,
+              3.374960139906507e-07,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6544218525836961,
+          "equilibrium_ground_fraction": 0.9999504645699786,
+          "pdos_path": "data/I/pdos/outputs/NaI-projections-mesh24.dat",
+          "vpt2_directory": "data/I/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 5.0185985810843015,
+          "mesh20_oh_t1_ps": 7.072650619628418
+        }
+      }
+    },
+    {
+      "width": 30,
+      "case": "full",
+      "parameters": [
+        287.2063977890276,
+        287.2063977890276,
+        287.2063977890276
+      ],
+      "channels": [
+        {
+          "coordinate": "bend",
+          "order": 2
+        },
+        {
+          "coordinate": "OD",
+          "order": 2
+        },
+        {
+          "coordinate": "OH",
+          "order": 2
+        },
+        {
+          "coordinate": "bend",
+          "order": 3
+        },
+        {
+          "coordinate": "OD",
+          "order": 3
+        },
+        {
+          "coordinate": "OH",
+          "order": 3
+        },
+        {
+          "coordinate": "bend",
+          "order": 4
+        },
+        {
+          "coordinate": "OD",
+          "order": 4
+        },
+        {
+          "coordinate": "OH",
+          "order": 4
+        }
+      ],
+      "materials": {
+        "Cl": {
+          "ground_t1_ps": 5.339449975537497,
+          "ground_fit_amplitude": -1.0025121705237034,
+          "ground_fit_offset": 1.0001664897554452,
+          "ground_t1_fixed_endpoints_ps": 5.348567081809727,
+          "ground_fixed_fit_max_error": 0.0016309219602879677,
+          "oh_t1_ps": 5.251802567933773,
+          "oh_fit_amplitude": 0.9999999340778156,
+          "oh_fit_offset": 9.575294767093823e-09,
+          "oh_t1_fixed_endpoints_ps": 5.251802422467386,
+          "oh_fixed_fit_max_error": 5.088974708300498e-08,
+          "ground_fraction_at_60_ps": 0.9999438634256774,
+          "peak_intermediate_fraction": 0.007777639963490977,
+          "max_population_difference_from_complement": 0.007777639963519767,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1392.1727730753528,
+            "OD": 2543.4848913019714,
+            "bend_overtone": 2753.667859734306,
+            "OH": 3398.8195480599015
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3398.819548059911,
+              "crystal_dos_ps-1": 0.1852164875082376,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2006.6467749845694,
+              "crystal_dos_ps-1": 0.0029419524885887253,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 855.3346567579347,
+              "crystal_dos_ps-1": 0.002035394846152613,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 645.1516883256086,
+              "crystal_dos_ps-1": 0.0002170080393565468,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9727202752980438,
+          "direct_ground_rates_ps_1": {
+            "two": 4.7339587143537524e-18,
+            "three": 0.042442702633719354,
+            "four": 0.14277378487452247
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.29544828107760046,
+              0.34647544443461453,
+              0.009736093263083405,
+              0.18521648750824182
+            ],
+            [
+              1.3211907660392934e-05,
+              0.0,
+              0.00013985177803171883,
+              0.6175374217758336,
+              0.002941952488588832
+            ],
+            [
+              3.9187988513681946e-09,
+              3.537239301189066e-08,
+              0.0,
+              0.00027833783526063244,
+              0.0020353948461522275
+            ],
+            [
+              2.4277169775414448e-11,
+              3.443440223376463e-05,
+              6.136278521677352e-05,
+              0.0,
+              0.0002170080393565844
+            ],
+            [
+              4.4552130104227416e-12,
+              1.5824879871468697e-09,
+              4.3286950171440165e-06,
+              2.093395674129754e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6275539462698518,
+          "equilibrium_ground_fraction": 0.9999552699987545,
+          "pdos_path": "data/Cl/pdos/outputs/NaCl-projections-mesh24.dat",
+          "vpt2_directory": "data/Cl/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.722003525967957,
+          "mesh20_oh_t1_ps": 5.253866255765148
+        },
+        "Br": {
+          "ground_t1_ps": 5.637395647635557,
+          "ground_fit_amplitude": -1.0028780137700195,
+          "ground_fit_offset": 1.0001831738603213,
+          "ground_t1_fixed_endpoints_ps": 5.648666359183035,
+          "ground_fixed_fit_max_error": 0.0018913240467974823,
+          "oh_t1_ps": 5.556522648510785,
+          "oh_fit_amplitude": 0.9999999363555595,
+          "oh_fit_offset": 1.0078694860353576e-08,
+          "oh_t1_fixed_endpoints_ps": 5.556522518428845,
+          "oh_fixed_fit_max_error": 3.778921953134784e-08,
+          "ground_fraction_at_60_ps": 0.9999320530450767,
+          "peak_intermediate_fraction": 0.00726848910695604,
+          "max_population_difference_from_complement": 0.007268489106977749,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1385.8266757949366,
+            "OD": 2562.0136914573077,
+            "bend_overtone": 2743.728934331681,
+            "OH": 3400.454409902709
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3400.4544099027275,
+              "crystal_dos_ps-1": 0.17499355019492283,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2014.6277341077928,
+              "crystal_dos_ps-1": 0.0026548717821824044,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 838.4407184453827,
+              "crystal_dos_ps-1": 0.0021994926625068735,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 656.7254755710676,
+              "crystal_dos_ps-1": 0.00012079846794863197,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9723554009653717,
+          "direct_ground_rates_ps_1": {
+            "two": 1.5366310487555452e-18,
+            "three": 0.034845790090868,
+            "four": 0.14014776010406332
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.301288062543914,
+              0.38796330116579925,
+              0.009589395395860336,
+              0.17499355019493132
+            ],
+            [
+              1.4102394941428799e-05,
+              0.0,
+              0.00016927301362184774,
+              0.641133666835328,
+              0.0026548717821824603
+            ],
+            [
+              3.840451505704854e-09,
+              3.579879572978024e-08,
+              0.0,
+              0.0003042872832931281,
+              0.002199492662505902
+            ],
+            [
+              2.5683628987675862e-11,
+              3.668620563973846e-05,
+              8.232985014729542e-05,
+              0.0,
+              0.00012079846794840799
+            ],
+            [
+              4.16009387173139e-12,
+              1.3483843139711938e-09,
+              5.282165040220909e-06,
+              1.0722038274035217e-06,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6510284217183089,
+          "equilibrium_ground_fraction": 0.9999531825755964,
+          "pdos_path": "data/Br/pdos/outputs/NaBr-projections-mesh24.dat",
+          "vpt2_directory": "data/Br/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 3.932561796242273,
+          "mesh20_oh_t1_ps": 5.557956615021861
+        },
+        "I": {
+          "ground_t1_ps": 7.206980983356699,
+          "ground_fit_amplitude": -1.004474983875863,
+          "ground_fit_offset": 1.0003635266685365,
+          "ground_t1_fixed_endpoints_ps": 7.227624173975025,
+          "ground_fixed_fit_max_error": 0.0030100491765522874,
+          "oh_t1_ps": 7.105838038715266,
+          "oh_fit_amplitude": 0.9999999622939583,
+          "oh_fit_offset": 3.096437160308977e-09,
+          "oh_t1_fixed_endpoints_ps": 7.10583785830743,
+          "oh_fixed_fit_max_error": 2.539279608804179e-08,
+          "ground_fraction_at_60_ps": 0.9997295319166969,
+          "peak_intermediate_fraction": 0.008200316336817172,
+          "max_population_difference_from_complement": 0.008200316336836155,
+          "levels_cm_1": {
+            "ground": 0.0,
+            "bend": 1377.9878332945837,
+            "OD": 2529.6956087592307,
+            "bend_overtone": 2728.2879500416334,
+            "OH": 3470.2325216579434
+          },
+          "initial_oh_exit_rates": {
+            "ground": {
+              "gap_cm-1": 3470.2325216579243,
+              "crystal_dos_ps-1": 0.13553245617376494,
+              "background_ps-1": 0.0
+            },
+            "bend": {
+              "gap_cm-1": 2092.2446883633793,
+              "crystal_dos_ps-1": 0.0021881124845545856,
+              "background_ps-1": 0.0
+            },
+            "OD": {
+              "gap_cm-1": 940.5369128987147,
+              "crystal_dos_ps-1": 0.002938895759945419,
+              "background_ps-1": 0.0
+            },
+            "bend_overtone": {
+              "gap_cm-1": 741.9445716162943,
+              "crystal_dos_ps-1": 6.991819836259256e-05,
+              "background_ps-1": 0.0
+            }
+          },
+          "direct_ground_branch_fraction": 0.9630714897895861,
+          "direct_ground_rates_ps_1": {
+            "two": 1.2760889485137087e-19,
+            "three": 0.020967725748142912,
+            "four": 0.11456473042561607
+          },
+          "transition_rates_ps_1": [
+            [
+              0.0,
+              0.30359809506520397,
+              0.3773881878531865,
+              0.007997051023251931,
+              0.135532456173759
+            ],
+            [
+              1.503490221241406e-05,
+              0.0,
+              0.000416698278937308,
+              0.6468232917729678,
+              0.0021881124845546766
+            ],
+            [
+              4.713572375010165e-09,
+              1.0509499124030353e-07,
+              0.0,
+              0.00028976547379905396,
+              0.002938895759945915
+            ],
+            [
+              2.393518272014932e-11,
+              3.909227677892603e-05,
+              6.943711050585682e-05,
+              0.0,
+              6.991819836261322e-05
+            ],
+            [
+              1.9503794916252645e-12,
+              6.35834210921438e-10,
+              3.38608704331696e-06,
+              3.361701604921113e-07,
+              0.0
+            ]
+          ],
+          "maximum_exit_rate_ps_1": 0.6551104444401793,
+          "equilibrium_ground_fraction": 0.9999504645699786,
+          "pdos_path": "data/I/pdos/outputs/NaI-projections-mesh24.dat",
+          "vpt2_directory": "data/I/three-ion-pair/b3lyp_d3bj_three_pairs/vpt2",
+          "qutip_validation": "passed",
+          "ground_half_recovery_ps": 5.0416202325268005,
+          "mesh20_oh_t1_ps": 7.104775432589556
+        }
+      }
+    }
+  ],
+  "phonon_band_breakdown": {
+    "Cl": {
+      "3": {
+        "band_fractions": {
+          "lattice/libration + lattice/libration + OD stretch": 0.889609183406014,
+          "lattice/libration + DOD bend + OD stretch": 0.11032074572836716,
+          "DOD bend + DOD bend + DOD bend": 7.007086561915251e-05,
+          "lattice/libration + lattice/libration + DOD bend": 4.807290921390116e-17,
+          "DOD bend + DOD bend + OD stretch": 4.474505038103984e-18,
+          "lattice/libration + lattice/libration + lattice/libration": 0.0,
+          "lattice/libration + DOD bend + DOD bend": 0.0,
+          "lattice/libration + OD stretch + OD stretch": 0.0,
+          "DOD bend + OD stretch + OD stretch": 0.0,
+          "OD stretch + OD stretch + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.8896792542716326
+      },
+      "4": {
+        "band_fractions": {
+          "lattice/libration + lattice/libration + lattice/libration + OD stretch": 0.921366531855731,
+          "lattice/libration + lattice/libration + DOD bend + OD stretch": 0.07079927905778964,
+          "lattice/libration + DOD bend + DOD bend + DOD bend": 0.006049815981621356,
+          "lattice/libration + lattice/libration + DOD bend + DOD bend": 0.0017835614131370772,
+          "lattice/libration + DOD bend + OD stretch + OD stretch": 8.116870726707888e-07,
+          "DOD bend + OD stretch + OD stretch + OD stretch": 4.643625778431416e-12,
+          "lattice/libration + OD stretch + OD stretch + OD stretch": 4.652279200440256e-15,
+          "lattice/libration + lattice/libration + lattice/libration + DOD bend": 5.899713278216084e-17,
+          "lattice/libration + DOD bend + DOD bend + OD stretch": 5.594334162268972e-18,
+          "DOD bend + DOD bend + OD stretch + OD stretch": 9.04128087435691e-19,
+          "OD stretch + OD stretch + OD stretch + OD stretch": 8.09381922216078e-20,
+          "lattice/libration + lattice/libration + lattice/libration + lattice/libration": 0.0,
+          "lattice/libration + lattice/libration + OD stretch + OD stretch": 0.0,
+          "DOD bend + DOD bend + DOD bend + DOD bend": 0.0,
+          "DOD bend + DOD bend + DOD bend + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.820560653633716
+      }
+    },
+    "Br": {
+      "3": {
+        "band_fractions": {
+          "lattice/libration + lattice/libration + OD stretch": 0.8404319933752405,
+          "lattice/libration + DOD bend + OD stretch": 0.15949755162828907,
+          "DOD bend + DOD bend + DOD bend": 7.045499647094733e-05,
+          "lattice/libration + lattice/libration + DOD bend": 5.213581653626334e-17,
+          "lattice/libration + lattice/libration + lattice/libration": 2.5666834072071363e-17,
+          "OD stretch + OD stretch + OD stretch": 6.483625057560376e-18,
+          "DOD bend + DOD bend + OD stretch": 3.504911142102781e-18,
+          "lattice/libration + DOD bend + DOD bend": 2.325079357515262e-19,
+          "lattice/libration + OD stretch + OD stretch": 0.0,
+          "DOD bend + OD stretch + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.8405024483717116
+      },
+      "4": {
+        "band_fractions": {
+          "lattice/libration + lattice/libration + lattice/libration + OD stretch": 0.9098475082101672,
+          "lattice/libration + lattice/libration + DOD bend + OD stretch": 0.08371834049284933,
+          "lattice/libration + DOD bend + DOD bend + DOD bend": 0.006412466001020481,
+          "lattice/libration + lattice/libration + DOD bend + DOD bend": 2.067891220333172e-05,
+          "lattice/libration + DOD bend + OD stretch + OD stretch": 1.0063821883472373e-06,
+          "DOD bend + OD stretch + OD stretch + OD stretch": 1.5717062482753472e-12,
+          "lattice/libration + lattice/libration + lattice/libration + DOD bend": 8.057164578402749e-17,
+          "lattice/libration + lattice/libration + lattice/libration + lattice/libration": 7.109147549727029e-17,
+          "lattice/libration + lattice/libration + OD stretch + OD stretch": 2.753262277597034e-17,
+          "lattice/libration + OD stretch + OD stretch + OD stretch": 4.4587378956562725e-18,
+          "OD stretch + OD stretch + OD stretch + OD stretch": 4.2661285003346257e-19,
+          "DOD bend + DOD bend + DOD bend + OD stretch": 1.5813181352580064e-20,
+          "lattice/libration + DOD bend + DOD bend + OD stretch": 0.0,
+          "DOD bend + DOD bend + DOD bend + DOD bend": 0.0,
+          "DOD bend + DOD bend + OD stretch + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.8406589648096662
+      }
+    },
+    "I": {
+      "3": {
+        "band_fractions": {
+          "lattice/libration + DOD bend + OD stretch": 0.6687677832431458,
+          "lattice/libration + lattice/libration + OD stretch": 0.2010412931244435,
+          "DOD bend + DOD bend + DOD bend": 0.13019092363240992,
+          "lattice/libration + lattice/libration + DOD bend": 5.178319961166352e-16,
+          "lattice/libration + OD stretch + OD stretch": 1.0103194725009211e-16,
+          "DOD bend + DOD bend + OD stretch": 8.826779879734572e-18,
+          "lattice/libration + DOD bend + DOD bend": 4.501711379117526e-18,
+          "lattice/libration + lattice/libration + lattice/libration": 0.0,
+          "DOD bend + OD stretch + OD stretch": 0.0,
+          "OD stretch + OD stretch + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.3312322167568541
+      },
+      "4": {
+        "band_fractions": {
+          "lattice/libration + lattice/libration + lattice/libration + OD stretch": 0.8273573824814133,
+          "lattice/libration + lattice/libration + DOD bend + OD stretch": 0.1656256477277255,
+          "lattice/libration + DOD bend + DOD bend + DOD bend": 0.007014679102152256,
+          "lattice/libration + DOD bend + OD stretch + OD stretch": 2.290678506080482e-06,
+          "DOD bend + OD stretch + OD stretch + OD stretch": 1.020242435419276e-11,
+          "lattice/libration + lattice/libration + OD stretch + OD stretch": 8.117505966024247e-17,
+          "lattice/libration + lattice/libration + lattice/libration + DOD bend": 6.488960664276613e-17,
+          "lattice/libration + DOD bend + DOD bend + OD stretch": 7.625860684861084e-18,
+          "DOD bend + DOD bend + DOD bend + OD stretch": 1.688822647152691e-19,
+          "lattice/libration + lattice/libration + lattice/libration + lattice/libration": 0.0,
+          "lattice/libration + lattice/libration + DOD bend + DOD bend": 0.0,
+          "lattice/libration + OD stretch + OD stretch + OD stretch": 0.0,
+          "DOD bend + DOD bend + DOD bend + DOD bend": 0.0,
+          "DOD bend + DOD bend + OD stretch + OD stretch": 0.0,
+          "OD stretch + OD stretch + OD stretch + OD stretch": 0.0
+        },
+        "emission_only_fraction": 0.8254942055977937
+      }
+    }
+  }
+}

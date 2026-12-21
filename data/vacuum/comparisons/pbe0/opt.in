@@ -1,0 +1,16 @@
+! PBE0 D3BJ def2-TZVP ExtremeSCF defgrid2 Opt
+%pal nprocs 4 end
+
+
+%maxcore 4000
+
+*xyz 0 1
+O        0.000000000      0.000000000      0.120000000
+H        0.00000000       0.750000000      -0.460000000 M 2.00141
+H        0.000000000     -0.750000000      -0.460000000
+*
+%geom
+  Constraints
+    { C 0 C }    # freeze Cartesian position of atom index 0
+  end
+end
