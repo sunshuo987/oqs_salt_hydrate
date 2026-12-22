@@ -17,25 +17,28 @@ from ..config import (
 )
 from ..dynamics import STATES
 from .clusters import plot_clusters
+from .all_sites import draw as plot_all_sites
 from .oscillator_sites import draw as plot_sites
 from .experimental_comparison import plot as plot_esa
 from .palette import HALIDES
 
 
-def plot_cascade(traces, destination, title):
+def plot_cascade(traces, destination):
     """Show all retained state populations on one axis per salt."""
     labels = ("Ground", "Bend-like", "O–D-like", "Bend overtone-like", "O–H-like")
     colors = ("#0072B2", "#008060", "#AA4499", "#6677AA", "#C04B00")
-    figure = Figure(figsize=(3.7 * len(traces), 4.2), layout="constrained")
+    figure = Figure(figsize=(3.7 * len(traces), 3.85), layout="constrained")
     FigureCanvasAgg(figure)
     axes = figure.subplots(1, len(traces), sharey=True, squeeze=False)[0]
     for axis, (salt, (time, population, metrics)) in zip(axes, traces.items(), strict=True):
         for values, label, color in zip(population.T, labels, colors, strict=True):
             axis.plot(time, 100 * values, label=label, color=color, linewidth=1.6)
-        axis.set(title=f"Na{salt} · O–H T₁ = {metrics['oh_t1_ps']:.1f} ps", xlabel="Time (ps)",
-                 xlim=(time[0], time[-1]))
-        axis.title.set_color(HALIDES[salt])
-        axis.title.set_weight("bold")
+        axis.set(xlabel="Time (ps)", xlim=(time[0], time[-1]))
+        panel = {"Cl": "a", "Br": "b", "I": "c"}[salt]
+        axis.text(.09, .95, f"({panel})  Na{salt}", transform=axis.transAxes,
+                  va="top", fontsize=13, weight="bold", color="black")
+        axis.text(.09, .84, f"$T_1$ = {metrics['oh_t1_ps']:.1f} ps", transform=axis.transAxes,
+                  va="top", fontsize=12, color="black")
         axis.grid(axis="y", alpha=0.2)
         if destination is not None:
             np.savetxt(destination / f"Na{salt}-populations.csv", np.column_stack((time, population)),
@@ -45,7 +48,6 @@ def plot_cascade(traces, destination, title):
     axes[0].set_ylabel("Population (%)")
     handles, legend_labels = axes[0].get_legend_handles_labels()
     figure.legend(handles, legend_labels, loc="outside lower center", ncols=5, frameon=False)
-    figure.suptitle(f"Anharmonic state populations · {title}")
     return figure
 
 
@@ -124,6 +126,7 @@ def render_figures(figdir, cases, parameters, full_dir):
     figdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATA / "artwork/water_overview.jpeg", figdir / "fig01_water_overview.jpeg")
     plot_sites(figdir / "fig02_oscillator_sites.pdf")
+    plot_all_sites(figdir / "figS03_hydrogen_sites.pdf")
     plot_clusters(figdir / "fig03_embedded_clusters.pdf")
     shutil.copyfile(DATA / "artwork/infrared_absorption.pdf", figdir / "fig04_infrared_absorption.pdf")
     fig = plot_esa()

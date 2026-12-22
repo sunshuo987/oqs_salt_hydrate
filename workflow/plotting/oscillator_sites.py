@@ -41,7 +41,7 @@ def site(salt):
     ids, local = sites[0]
     np.testing.assert_array_equal(ids, sites[1][0])
     # Shift the displayed cell boundary in NaI to keep the contact intact.
-    shift = np.array([0., .5, .5]) if salt == "I" else np.zeros(3)
+    shift = np.array([.5, 0., .5]) if salt == "I" else np.zeros(3)
     coords = ((xyz @ inverse + shift) % 1) @ cell
     np.testing.assert_allclose(coords[ids] - coords[ids[0]], local - local[0], atol=.12)
     return cell, elements, coords, ids, local

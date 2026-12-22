@@ -11,7 +11,7 @@ from ..config import DATA, HAMILTONIANS, MATERIALS, native_cluster_directory
 # One-based indices from unitcell.in. The second water crosses a cell boundary.
 # Each row specifies the tagged H, tagged O, neighbouring O and its translation.
 SITES = {"Cl": (9, 29, 30, (-1, 0, -1)), "Br": (6, 31, 29, (-1, 0, -1)),
-         "I": (3, 13, 14, (0, -1, 0))}
+         "I": (7, 15, 16, (1, 1, 0))}
 
 
 def crystal(salt):

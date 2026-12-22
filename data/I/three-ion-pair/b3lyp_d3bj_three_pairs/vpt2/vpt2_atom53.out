@@ -3,31 +3,31 @@
                                  * O   R   C   A *
                                  *****************
 
-                                            #,                                       
-                                            ###                                      
-                                            ####                                     
-                                            #####                                    
-                                            ######                                   
-                                           ########,                                 
-                                     ,,################,,,,,                         
-                               ,,#################################,,                 
-                          ,,##########################################,,             
-                       ,#########################################, ''#####,          
-                    ,#############################################,,   '####,        
-                  ,##################################################,,,,####,       
-                ,###########''''           ''''###############################       
-              ,#####''   ,,,,##########,,,,          '''####'''          '####       
-            ,##' ,,,,###########################,,,                        '##       
-           ' ,,###''''                  '''############,,,                           
+                                            #,
+                                            ###
+                                            ####
+                                            #####
+                                            ######
+                                           ########,
+                                     ,,################,,,,,
+                               ,,#################################,,
+                          ,,##########################################,,
+                       ,#########################################, ''#####,
+                    ,#############################################,,   '####,
+                  ,##################################################,,,,####,
+                ,###########''''           ''''###############################
+              ,#####''   ,,,,##########,,,,          '''####'''          '####
+            ,##' ,,,,###########################,,,                        '##
+           ' ,,###''''                  '''############,,,
          ,,##''                                '''############,,,,        ,,,,,,###''
-      ,#''                                            '''#######################'''  
-     '                                                          ''''####''''         
-             ,#######,   #######,   ,#######,      ##                                
-            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
-            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
-            ##       ##  #######   ##           ,######,      #####,      #          
-            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
-             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+      ,#''                                            '''#######################'''
+     '                                                          ''''####''''
+             ,#######,   #######,   ,#######,      ##
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #
+            ##       ##  #######   ##           ,######,      #####,      #
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #
 
 
 
@@ -57,101 +57,101 @@
 
 
  With contributions from (in alphabetic order):
-[Max-Planck-Institut fuer Kohlenforschung]                               
-  Daniel Aravena         : Magnetic Suceptibility                        
+[Max-Planck-Institut fuer Kohlenforschung]
+  Daniel Aravena         : Magnetic Suceptibility
   Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
-  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
-  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
-  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
-  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
-  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
-  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
-  Pauline Colinet        : FMM embedding                                 
-  Dipayan Datta          : RHF DLPNO-CCSD density                        
-  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
-  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
-  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
-  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
-  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
-  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
-  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
-  Ingolf Harden          : AUTO-CI MPn and infrastructure                
-  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
-  Lee Huntington         : MR-EOM, pCC                                   
-  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
-  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE
+  Pauline Colinet        : FMM embedding
+  Dipayan Datta          : RHF DLPNO-CCSD density
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods
+  Ingolf Harden          : AUTO-CI MPn and infrastructure
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT
+  Lee Huntington         : MR-EOM, pCC
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT
   Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
-  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
-  Axel Koslowski         : Symmetry handling                             
-  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2
+  Axel Koslowski         : Symmetry handling
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0)
   Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
-  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
-  Spencer Leger          : CASSCF response                               
-  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC
+  Spencer Leger          : CASSCF response
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON
   Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
-  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
-  Dimitrios Pantazis     : SARC Basis sets                               
-  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
-  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
-  Petra Pikulova         : Analytic Raman intensities                    
-  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
-  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
-  Christoph Reimann      : Effective Core Potentials                     
-  Marius Retegan         : Local ZFS, SOC                                
-  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding
+  Dimitrios Pantazis     : SARC Basis sets
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS
+  Petra Pikulova         : Analytic Raman intensities
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient
+  Shashank Vittal Rao    : ES-AILFT, MagRelax
+  Christoph Reimann      : Effective Core Potentials
+  Marius Retegan         : Local ZFS, SOC
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples
   Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
-  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
-  Barbara Sandhoefer     : DKH picture change effects                    
-  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density
+  Barbara Sandhoefer     : DKH picture change effects
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path
   Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
-  Bernardo de Souza      : ESD, SOC TD-DFT                               
-  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
-  Van Anh Tran           : RI-MP2 g-tensors                              
-  Willem Van den Heuvel  : Paramagnetic NMR                              
-  Zikuan Wang            : NOTCH, Electric field optimization            
-  Frank Wennmohs         : Technical directorship and infrastructure     
-  Hang Xu                : AUTO-CI-Response properties                   
-                                                                         
-[FACCTs GmbH]                                                            
-  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
-  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
-                                                                 
-  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
-  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
-  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
-  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
-                                                                         
-[Other institutions]                                                     
-  V. Asgeirsson          : NEB                                           
-  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
-  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
-  Martin Brehm           : Molecular dynamics                            
-  Ronald Cardenas        : ETS/NOCV                                      
-  Martina Colucci        : COVALED                                       
-  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
-  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
-  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
-  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
-  Waldemar Hujo          : DFT-NL                                        
-  H. Jonsson             : NEB                                           
-  Holger Kruse           : gCP                                           
-  Marcel Mueller         : wB97X-3c, vDZP basis set                      
-  Hagen Neugebauer       : wr2SCAN, Native XTB                           
-  Gianluca Regni         : ADLD/ADEX                                     
+  Bernardo de Souza      : ESD, SOC TD-DFT
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C
+  Van Anh Tran           : RI-MP2 g-tensors
+  Willem Van den Heuvel  : Paramagnetic NMR
+  Zikuan Wang            : NOTCH, Electric field optimization
+  Frank Wennmohs         : Technical directorship and infrastructure
+  Hang Xu                : AUTO-CI-Response properties
+
+[FACCTs GmbH]
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos,
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev
+
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids,
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR
+
+[Other institutions]
+  V. Asgeirsson          : NEB
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED
+  Martin Brehm           : Molecular dynamics
+  Ronald Cardenas        : ETS/NOCV
+  Martina Colucci        : COVALED
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF
+  Waldemar Hujo          : DFT-NL
+  H. Jonsson             : NEB
+  Holger Kruse           : gCP
+  Marcel Mueller         : wB97X-3c, vDZP basis set
+  Hagen Neugebauer       : wr2SCAN, Native XTB
+  Gianluca Regni         : ADLD/ADEX
   Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
-  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
-                                                                         
-We gratefully acknowledge several colleagues who have allowed us to      
-interface, adapt or use parts of their codes:                            
-  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
-  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
-  Ulf Ekstrom                                   : XCFun DFT Library      
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN
+
+We gratefully acknowledge several colleagues who have allowed us to
+interface, adapt or use parts of their codes:
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG
+  Ulf Ekstrom                                   : XCFun DFT Library
   Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
-  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
-  Simon Mueller                                 : openCOSMO-RS                            
-  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
-  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
-  Liviu Ungur et al                             : ANISO software                          
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)
+  Simon Mueller                                 : openCOSMO-RS
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library
+  Liviu Ungur et al                             : ANISO software
 
 
  Your calculation uses the libint2 library for the computation of 2-el integrals
@@ -168,10 +168,10 @@ interface, adapt or use parts of their codes:
 
 
   ***********************************
-  * Starting time: Fri Dec 11 19:03:20 2026
-  * Host name:     Mac
-  * Process ID:    20259
-  * Working dir.:  /Users/shuosun/Work/hydrate_salt/workflow/runs/embedding/followup/exploration/b3lyp_d3bj_three_pairs/I/vpt2
+  * Starting time: Mon Dec 21 19:51:36 2026
+  * Host name:     [local host]
+  * Process ID:    72073
+  * Working dir.:  workflow/runs/NaI_H7/b3lyp_d3bj_three_pairs/vpt2
   ***********************************
 
 ================================================================================
@@ -214,15 +214,15 @@ WARNING: TRAH-SCF with ROHF wave function is not implemented yet
                                        INPUT FILE
 ================================================================================
 NAME = vpt2_atom53.inp
-|  1> # input to generate an atomic fitting density for I 
+|  1> # input to generate an atomic fitting density for I
 |  2> # this file is used internally by ORCA
 |  3> #
-|  4> # atomic ground state (Mult=2): 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p5 
+|  4> # atomic ground state (Mult=2): 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p5
 |  5> #
-|  6> ! ROHF def2-SVP def2/J Conv LeanSCF AODIIS SOSCF NoMulliken NoLoewdin NoMayer NoPrintMOs 
-|  7> 
+|  6> ! ROHF def2-SVP def2/J Conv LeanSCF AODIIS SOSCF NoMulliken NoLoewdin NoMayer NoPrintMOs
+|  7>
 |  8> %output print[p_atomdensfit] 2 end
-|  9> 
+|  9>
 | 10> %scf
 | 11>   guess     HCore
 | 12>   maxiter    1000
@@ -231,15 +231,15 @@ NAME = vpt2_atom53.inp
 | 15>   soscfstart 1e-4
 | 16>   lshift  1.000000
 | 17>   ignoreconv true
-| 18> 
+| 18>
 | 19>   hftyp        rohf
 | 20>   rohf_case    sahf
 | 21>   rohf_numop   2
 | 22>   rohf_norb[1] 3
 | 23>   rohf_nel[1]  5
-| 24> 
+| 24>
 | 25> end
-| 26> 
+| 26>
 | 27> %basis
 | 28>   NewECP 53
 | 29>     N_core 28
@@ -279,54 +279,54 @@ NAME = vpt2_atom53.inp
 | 63>       4       4.8843150000     -0.3208040000  2
 | 64>   end
 | 65>   NewGTO 53
-| 66>     s 5 
+| 66>     s 5
 | 67>      1    5899.5791533000      0.0002610056
 | 68>      2     898.5423876500      0.0016697400
 | 69>      3     200.3723791200      0.0046223298
 | 70>      4      31.4180538400     -0.0425342684
 | 71>      5      15.6459878380      1.0368318419
-| 72>     s 2 
+| 72>     s 2
 | 73>      1      11.8157418570      0.6510798928
 | 74>      2       6.4614458287      0.3642365936
-| 75>     s 1 
+| 75>     s 1
 | 76>      1       2.3838067579      1.0000000000
-| 77>     s 1 
+| 77>     s 1
 | 78>      1       1.1712089662      1.0000000000
-| 79>     s 1 
+| 79>     s 1
 | 80>      1       0.3211587576      1.0000000000
-| 81>     s 1 
+| 81>     s 1
 | 82>      1       0.1238791936      1.0000000000
-| 83>     p 3 
+| 83>     p 3
 | 84>      1     197.3003054700      0.0031927743
 | 85>      2      20.0614113490      0.2856760152
 | 86>      3       9.7631460485     -1.2328204991
-| 87>     p 4 
+| 87>     p 4
 | 88>      1      12.9843169040     -0.0386816591
 | 89>      2       3.6199503008      0.3065970959
 | 90>      3       2.0232273090      0.5169312450
 | 91>      4       1.0367490559      0.2505722415
-| 92>     p 1 
+| 92>     p 1
 | 93>      1       0.4593781600      1.0000000000
-| 94>     p 1 
+| 94>     p 1
 | 95>      1       0.1911653293      1.0000000000
-| 96>     p 1 
+| 96>     p 1
 | 97>      1       0.0748788130      1.0000000000
-| 98>     d 6 
+| 98>     d 6
 | 99>      1     119.1267174500      0.0008836387
 |100>      2      33.4042401340      0.0073152612
 |101>      3      17.8059182030     -0.0110279962
 |102>      4       4.8990510353      0.2425357632
 |103>      5       2.4516753106      0.4726529042
 |104>      6       1.1820693432      0.3934356930
-|105>     d 1 
+|105>     d 1
 |106>      1       0.5292311007      1.0000000000
-|107>     d 1 
+|107>     d 1
 |108>      1       0.1700000000      1.0000000000
-|109>     s 1 
+|109>     s 1
 |110>      1       0.0434915506      1.0000000000
-|111>     p 1 
+|111>     p 1
 |112>      1       0.0216534918      1.0000000000
-|113>     d 1 
+|113>     d 1
 |114>      1       0.0613417088      1.0000000000
 |115>   end
 |116>   NewAuxGTO 53
@@ -368,12 +368,12 @@ NAME = vpt2_atom53.inp
 |152>      1    0.01 1.0
 |153>   end
 |154> end
-|155> 
+|155>
 |156> * xyz 0 2
 |157> 53  0.0 0.0 0.0
 |158> *
-|159> 
-|160> 
+|159>
+|160>
 |161>                          ****END OF INPUT****
 ================================================================================
 
@@ -431,23 +431,23 @@ Atom   0I    ECP group =>   1
                              ORCA STARTUP CALCULATIONS
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
-                   ___                                                        
-                  /   \      - P O W E R E D   B Y -                         
-                 /     \                                                     
-                 |  |  |   _    _      __       _____    __    __             
-                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
-                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
-                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
-                |  |  |   |  __  | /  /__\  \  |    /   |      \           
-                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
-                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
-                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
-                                                                              
-                      - O R C A' S   B I G   F R I E N D -                    
-                                      &                                       
-                       - I N T E G R A L  F E E D E R -                       
-                                                                              
- v1 FN, 2020, v2 2021, v3 2022-2024                                           
+                   ___
+                  /   \      - P O W E R E D   B Y -
+                 /     \
+                 |  |  |   _    _      __       _____    __    __
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /
+                |  |  |   |  __  | /  /__\  \  |    /   |      \
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/
+
+                      - O R C A' S   B I G   F R I E N D -
+                                      &
+                       - I N T E G R A L  F E E D E R -
+
+ v1 FN, 2020, v2 2021, v3 2022-2024
 ------------------------------------------------------------------------------
 
 
@@ -466,7 +466,7 @@ Contraction scheme used                     ... SEGMENTED contraction
 Prescreening option                         ... SCHWARTZ
    Thresh                                   ... 1.000e-10
    Tcut                                     ... 1.000e-11
-   Tpresel                                  ... 1.000e-11 
+   Tpresel                                  ... 1.000e-11
 Coulomb Range Separation                    ... NOT USED
 Exchange Range Separation                   ... NOT USED
 Multipole approximations                    ... NOT USED
@@ -618,8 +618,8 @@ Number of operators             ... 2
   operator   0:  10 orbitals  20 electrons n(mue)= 2.000
   operator   1:   3 orbitals   5 electrons n(mue)= 1.667
 Vector coupling coefficients a and b (Zerner convention):
-   1.000    1.000           1.000    1.000 
-   1.000    0.960           1.000    0.960 
+   1.000    1.000           1.000    1.000
+   1.000    0.960           1.000    0.960
 
 
    => ROHF data were saved in the ROHF file
@@ -627,7 +627,7 @@ Vector coupling coefficients a and b (Zerner convention):
 Making the density                         ... done
 
                       -----------------
-                      INTIAL GUESS DONE 
+                      INTIAL GUESS DONE
                       -----------------
 
              **** ENERGY FILE WAS UPDATED (vpt2_atom53.en.tmp) ****
@@ -709,31 +709,31 @@ SCF CONVERGENCE
 ORBITAL ENERGIES
 ----------------
 
-  NO   OCC          E(Eh)            E(eV) 
-   0   2.0000      -7.760054      -211.1618 
-   1   2.0000      -5.607741      -152.5944 
-   2   2.0000      -5.607741      -152.5944 
-   3   2.0000      -5.607741      -152.5944 
-   4   2.0000      -2.301760       -62.6341 
-   5   2.0000      -2.301760       -62.6341 
-   6   2.0000      -2.301760       -62.6341 
-   7   2.0000      -2.301760       -62.6341 
-   8   2.0000      -2.301760       -62.6341 
-   9   2.0000      -0.876746       -23.8575 
-  10   1.6667      -0.402302       -10.9472 
-  11   1.6667      -0.402302       -10.9472 
-  12   1.6667      -0.402302       -10.9472 
-  13   0.0000       0.032284         0.8785 
-  14   0.0000       0.032284         0.8785 
-  15   0.0000       0.032284         0.8785 
-  16   0.0000       0.053664         1.4603 
-  17   0.0000       0.126323         3.4374 
-  18   0.0000       0.126323         3.4374 
-  19   0.0000       0.126323         3.4374 
-  20   0.0000       0.126323         3.4374 
-  21   0.0000       0.126323         3.4374 
-  22   0.0000       0.292649         7.9634 
-  23   0.0000       0.292649         7.9634 
+  NO   OCC          E(Eh)            E(eV)
+   0   2.0000      -7.760054      -211.1618
+   1   2.0000      -5.607741      -152.5944
+   2   2.0000      -5.607741      -152.5944
+   3   2.0000      -5.607741      -152.5944
+   4   2.0000      -2.301760       -62.6341
+   5   2.0000      -2.301760       -62.6341
+   6   2.0000      -2.301760       -62.6341
+   7   2.0000      -2.301760       -62.6341
+   8   2.0000      -2.301760       -62.6341
+   9   2.0000      -0.876746       -23.8575
+  10   1.6667      -0.402302       -10.9472
+  11   1.6667      -0.402302       -10.9472
+  12   1.6667      -0.402302       -10.9472
+  13   0.0000       0.032284         0.8785
+  14   0.0000       0.032284         0.8785
+  15   0.0000       0.032284         0.8785
+  16   0.0000       0.053664         1.4603
+  17   0.0000       0.126323         3.4374
+  18   0.0000       0.126323         3.4374
+  19   0.0000       0.126323         3.4374
+  20   0.0000       0.126323         3.4374
+  21   0.0000       0.126323         3.4374
+  22   0.0000       0.292649         7.9634
+  23   0.0000       0.292649         7.9634
 *Only the first 10 virtual orbitals were printed.
 
 Warning: MO coefficients are modified such that the real solid harmonic m components
@@ -741,9 +741,9 @@ have the correct order within each shell (0, +1, -1, +2, -2, ...) and all s orbi
 come before all p orbitals etc. (with increasing orbital energy within each block of given angular momentum).
 
 --------------------------
-ATOM BASIS FOR ELEMENT I 
+ATOM BASIS FOR ELEMENT I
 --------------------------
- NewGTO I 
+ NewGTO I
  S 12
     1       5899.579153300000        -0.000149608846
     2        898.542387650000        -0.000957097757
@@ -1006,24 +1006,24 @@ atomic density will be written to file vpt2_atom53.adf
 TIMINGS
 -------
 
-Total SCF time: 0 days 0 hours 0 min 1 sec 
+Total SCF time: 0 days 0 hours 0 min 1 sec
 
-Total time                  ....       1.482 sec
-Sum of individual times     ....       1.393 sec  ( 94.0%)
+Total time                  ....       1.437 sec
+Sum of individual times     ....       1.362 sec  ( 94.8%)
 
-SCF preparation             ....       0.017 sec  (  1.1%)
-Fock matrix formation       ....       1.265 sec  ( 85.4%)
-  Startup                   ....       0.009 sec  (  0.7% of F)
-  Coulomb+Exchange Fock     ....       1.296 sec  (102.4% of F)
+SCF preparation             ....       0.015 sec  (  1.0%)
+Fock matrix formation       ....       1.244 sec  ( 86.6%)
+  Startup                   ....       0.004 sec  (  0.3% of F)
+  Coulomb+Exchange Fock     ....       1.275 sec  (102.5% of F)
 Diagonalization             ....       0.000 sec  (  0.0%)
-Density matrix formation    ....       0.022 sec  (  1.5%)
-Total Energy calculation    ....       0.005 sec  (  0.4%)
+Density matrix formation    ....       0.021 sec  (  1.4%)
+Total Energy calculation    ....       0.004 sec  (  0.3%)
 Population analysis         ....       0.000 sec  (  0.0%)
 Orbital Transformation      ....       0.003 sec  (  0.2%)
 Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
-DIIS solution               ....       0.079 sec  (  5.3%)
+DIIS solution               ....       0.074 sec  (  5.1%)
 SOSCF solution              ....       0.001 sec  (  0.1%)
-Finished LeanSCF after   1.5 sec
+Finished LeanSCF after   1.4 sec
 
 Maximum memory used throughout the entire LEANSCF-calculation: 7.8 MB
 
@@ -1109,19 +1109,19 @@ Magnitude (Debye)      :      0.000000000
 
 
 --------------------
-Rotational spectrum 
+Rotational spectrum
 --------------------
- 
-Rotational constants in cm-1:             0.000000             0.000000             0.000000 
-Rotational constants in MHz :             0.000000             0.000000             0.000000 
 
-Dipole components along the rotational axes: 
-x,y,z [a.u.] :     0.000000     0.000000    -0.000000 
-x,y,z [Debye]:     0.000000     0.000000    -0.000000 
+Rotational constants in cm-1:             0.000000             0.000000             0.000000
+Rotational constants in MHz :             0.000000             0.000000             0.000000
 
- 
+Dipole components along the rotational axes:
+x,y,z [a.u.] :     0.000000     0.000000    -0.000000
+x,y,z [Debye]:     0.000000     0.000000    -0.000000
 
-Dipole moment calculation done in   0.0 sec 
+
+
+Dipole moment calculation done in   0.0 sec
 
 Maximum memory used throughout the entire PROP-calculation: 2.2 MB
 
@@ -1170,7 +1170,7 @@ Hence, in our opinion, the algorithm design and method developments papers are e
      J. Comp. Chem. 2022 44(3), 381
      doi.org/10.1002/jcc.26942
 
-List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+List of suggested additional citations. These are papers that are important in the 'surrounding' of
 of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
 
   1. Neese, F.
@@ -1199,9 +1199,9 @@ List of optional additional citations
 
 Timings for individual modules:
 
-Sum of individual times          ...        2.079 sec (=   0.035 min)
-Startup calculation              ...        0.269 sec (=   0.004 min)  12.9 %
-SCF iterations                   ...        1.708 sec (=   0.028 min)  82.2 %
-Property calculations            ...        0.102 sec (=   0.002 min)   4.9 %
+Sum of individual times          ...        2.001 sec (=   0.033 min)
+Startup calculation              ...        0.266 sec (=   0.004 min)  13.3 %
+SCF iterations                   ...        1.635 sec (=   0.027 min)  81.7 %
+Property calculations            ...        0.100 sec (=   0.002 min)   5.0 %
                              ****ORCA TERMINATED NORMALLY****
-TOTAL RUN TIME: 0 days 0 hours 0 minutes 2 seconds 216 msec
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 2 seconds 122 msec

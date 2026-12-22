@@ -19,6 +19,7 @@ from .config import (
     MANUSCRIPT_REFERENCE_WIDTH, MANUSCRIPT_TARGETS, MANUSCRIPT_WIDTHS, MATERIALS,
     ROOT, dense_pdos_path, native_cluster_directory,
 )
+from .plotting.cascade_flow import plot_flow
 from .plotting.figures import plot_cascade, render_figures
 from .spectroscopy.isotopic_transformation import (
     cluster_spectroscopy, vacuum_spectroscopy,
@@ -148,11 +149,12 @@ def reproduce(destination, figure_dir):
             if width == REFERENCE_WIDTH and candidate == HAMILTONIANS[0]:
                 cascade_dir = folder / "cascade_width_20"
                 cascade_dir.mkdir(exist_ok=True)
-                plot = plot_cascade(traces, cascade_dir, "Two-phonon cascade")
-                plot.savefig(figure_dir / "figS01_two_phonon_cascade.pdf")
+                plot = plot_cascade(traces, cascade_dir)
+                plot.savefig(figure_dir / "figS02_two_phonon_cascade.pdf")
         save_json(folder / "results.json", result)
         save_json(folder / "four_phonon_ablation/results.json", ablations)
         save_json(folder / "cascade.json", cascade)
+    plot_flow(destination, figure_dir / "figS01_cascade_flow.pdf")
 
 
 def build_pdf(paper):

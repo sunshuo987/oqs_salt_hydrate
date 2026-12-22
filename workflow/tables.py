@@ -123,7 +123,7 @@ def export_tables(results, paper=None, *, check_only=False):
                     raise ValueError(f"Stale table export {path}")
         else:
             with path.open("w", newline="") as stream:
-                csv.writer(stream).writerows([header, *rows])
+                csv.writer(stream, lineterminator="\n").writerows([header, *rows])
 
 
 if __name__ == "__main__":

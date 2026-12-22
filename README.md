@@ -24,7 +24,7 @@ export MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_TH
 
 The calculation takes several minutes and replaces generated files under
 `results/`. It writes numerical records by method, seven CSV tables under
-`results/tables/`, and seven figures under `results/figures/`. Dense population
+`results/tables/`, and nine figures under `results/figures/`. Dense population
 and spectral traces and the rendered figures are generated locally.
 The tests check the rate equations, detailed balance, numerical benchmarks,
 input paths and agreement of the CSV tables with the numerical records.
@@ -80,7 +80,9 @@ Figure names have a two-digit number and a short description. S marks the supple
 | fig04_infrared_absorption.pdf | Supplied FTIR figure copied from data/artwork |
 | fig05_excited_state_absorption.pdf | experimental_comparison.py plots the [measurement and fit exports](data/experiments/README.md) |
 | fig06_phonon_spectra.pdf | figures.py uses the PBE0 reference spectra and transition gaps in width_20/spectral_gaps |
-| figS01_two_phonon_cascade.pdf | figures.py plots the PBE0 cascade populations at the reference width |
+| figS01_cascade_flow.pdf | cascade_flow.py draws the dominant downward transitions from the PBE0 NaCl levels and cascade rates |
+| figS02_two_phonon_cascade.pdf | figures.py plots the PBE0 cascade populations at the reference width |
+| figS03_hydrogen_sites.pdf | all_sites.py compares the four inequivalent O–H contacts in each relaxed crystal |
 
 Figures 1 and 4 are preserved as supplied. The workflow does not reconstruct
 the schematic or extract experimental spectra from the FTIR artwork.
@@ -105,6 +107,10 @@ Earlier exploratory calculations considered an expected NaI lifetime range
 during model selection. The reference fits use only the NaCl and NaBr
 lifetimes and impose no ordering constraint on NaI. The NaI estimate
 assumes that the fitted multiplier transfers across salts.
+
+For NaI we selected H7 after comparing candidate sites with the measured
+O–H band. The lifetime prediction is conditional on this site assignment.
+The absorption frequency alone does not uniquely identify the oscillator.
 
 The numerical fit uses secular population dynamics. The workflow compares
 the populations with the QuTiP Bloch–Redfield solver. Trace files contain
@@ -218,9 +224,11 @@ a matching Phonopy YAML and force file.
 ### 3. Select the QM region and build the embedding
 
 1. Read the relaxed cell with periodic images and identify the two water
-   molecules. The tagged oxygen is atom 29 for Cl, 31 for Br, and 13 for I
+   molecules. The tagged oxygen is atom 29 for Cl, 31 for Br, and 15 for I
    in the respective `unitcell.in` coordinate blocks (one-based indexing).
-   Use the nearest water for Cl and Br and the water with oxygen 14 for I.
+   For NaI, use H7 as the proton on O15 and deuterate H9. The neighboring
+   water is O16 translated by the lattice vectors **a** + **b**. For NaCl
+   and NaBr use the nearest water.
    Unwrap each water across the cell boundaries. Label the tagged water
    HDO and the other D₂O.
 2. Select the three halides closest to the tagged H and the three Na ions
@@ -250,7 +258,7 @@ separately. Use the reference ORCA input files to reproduce the actual job setti
 .venv/bin/python -m workflow.upstream.embedding --output "$(mktemp -d)/embedding"
 ~~~
 
-The tagged sites in Fig. 2 are O29–H9···Cl21, O31–H6···Br22 and O13–H3···I12.
+The tagged sites in Fig. 2 are O29–H9···Cl21, O31–H6···Br22 and O15–H7···I12.
 The numbers are one-based atom indices in the relaxed input files.
 
 ### 4. Optimize the cluster and obtain the force field

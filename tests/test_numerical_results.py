@@ -16,8 +16,8 @@ from workflow.config import (
 RESULTS = Path(os.environ.get("HYDRATE_MANUSCRIPT_RESULTS", ROOT / "results"))
 SALTS = ("Cl", "Br", "I")
 EXPECTED = {
-    "pbe0_three_pairs": ((5.20, 5.61, 7.16), (4.82, 5.93, 8.04), (4.93, 5.84, 8.84)),
-    "b3lyp_d3bj_three_pairs": ((5.23, 5.58, 7.07), (4.74, 5.98, 9.31), (5.14, 5.67, 9.48)),
+    "pbe0_three_pairs": ((5.20, 5.61, 6.68), (4.82, 5.93, 9.21), (4.93, 5.84, 7.00)),
+    "b3lyp_d3bj_three_pairs": ((5.23, 5.58, 6.60), (4.74, 5.98, 10.74), (5.14, 5.67, 9.52)),
 }
 
 
@@ -32,6 +32,25 @@ def reference_fit(rows, case=None):
 
 
 class NumericalResults(unittest.TestCase):
+    def test_nai_h7_assignment(self):
+        from workflow.upstream.embedding import SITES, reconstruct
+        from workflow.spectroscopy.force_field import hessian
+        from workflow.config import native_cluster_directory
+
+        self.assertEqual(SITES["I"], (7, 15, 16, (1, 1, 0)))
+        cluster, _ = reconstruct("I")
+        for method in EXPECTED:
+            folder = native_cluster_directory(method, "I")
+            xyz = np.loadtxt(folder / "opt.xyz", skiprows=2, usecols=(1, 2, 3))
+            np.testing.assert_allclose(xyz[4:], cluster[4:], atol=1e-5)
+            np.testing.assert_allclose(xyz[:4], cluster[:4], atol=0.12)
+            masses = hessian(folder / "vpt2/vpt2.hess")[3]
+            self.assertLess(masses[0], 1.1)
+            self.assertTrue(np.all(masses[1:4] > 1.9))
+            result = read_result(f"{method}/results.json")
+            self.assertAlmostEqual(result["spectroscopy"]["I"]["oh_bond_angstrom"],
+                                   np.linalg.norm(xyz[0] - xyz[4]))
+
     def test_each_coordinate_sees_each_spectrum(self):
         # In a harmonic system each fundamental probes just its own coordinate,
         # with |<0|q|1>|^2 = 1/2. Choose gaps with weight in all three spectra.
@@ -50,7 +69,7 @@ class NumericalResults(unittest.TestCase):
                                    expected * [[1, 1, 0], [0, 0, 1], [0, 0, 1]])
 
     def test_coupling_sensitivity(self):
-        for method, previous in zip(EXPECTED, ((5.20, 5.61, 7.23), (5.22, 5.58, 7.14)), strict=True):
+        for method, previous in zip(EXPECTED, ((5.20, 5.61, 6.67), (5.22, 5.58, 6.62)), strict=True):
             with self.subTest(method=method):
                 full = reference_fit(read_result(f"{method}/results.json")["fits"])
                 restricted = read_result(f"{method}/sensitivity.json")["restricted_couplings"]
@@ -89,10 +108,11 @@ class NumericalResults(unittest.TestCase):
                                                    entry.get("transition_rates_ps_1_target_by_source")))
                         flux = rates * equilibrium[np.newaxis, :]
                         np.testing.assert_allclose(flux, flux.T, atol=1e-12, rtol=1e-7)
-                self.assertLess(full["I"]["ground_half_recovery_ps"], 6)
-                self.assertLess(ablation["I"]["ground_half_recovery_ps"], 7)
-                self.assertGreater(cascade["I"]["ground_half_recovery_ps"], 24)
-                self.assertLess(cascade["I"]["ground_half_recovery_ps"], 26)
+                half_times = [fit["I"]["ground_half_recovery_ps"]
+                              for fit in (full, ablation, cascade)]
+                expected_half = {"pbe0_three_pairs": (4.71, 6.44, 19.11),
+                                 "b3lyp_d3bj_three_pairs": (4.67, 7.53, 24.06)}
+                np.testing.assert_allclose(half_times, expected_half[method], atol=0.005)
 
     def test_sensitivity_includes_each_projected_dos(self):
         for method in EXPECTED:
@@ -117,7 +137,7 @@ class NumericalResults(unittest.TestCase):
     def test_experimental_absorption_comparison(self):
         benchmarks = {"Cl": 3426, "Br": 3430, "I": 3452}
         self.assertEqual(EXPERIMENTAL_OH_CM_1, benchmarks)
-        for method, expected_rmse in zip(EXPECTED, (27.17, 25.46), strict=True):
+        for method, expected_rmse in zip(EXPECTED, (8.68, 25.02), strict=True):
             with self.subTest(method=method):
                 result = read_result(f"{method}/results.json")
                 self.assertEqual(result["experimental_oh_cm_1"], benchmarks)
