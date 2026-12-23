@@ -129,40 +129,33 @@ def metrics(case, channels):
     }
 
 
-def fit_alternative(cases, fixed, active, *, targets=MANUSCRIPT_TARGETS):
-    fixed_rates = {salt: total_rates(channels) for salt, channels in fixed.items()}
-    active_rates = {salt: total_rates(channels) for salt, channels in active.items()}
+def fit_cascade(cases, *, targets=MANUSCRIPT_TARGETS):
+    """Fit one two-phonon spectral multiplier across all five terms and salts."""
+    channels = {}
+    for salt, case in cases.items():
+        channel = case_channels(case)
+        baseline = [channel((i,), order) for i, order in case.channels]
+        np.testing.assert_allclose(total_rates(baseline), case.rates.sum(axis=0), atol=1e-12)
+        channels[salt] = [channel(modes, 2, lower_only=True) for modes in LINEAR[:2]]
+        channels[salt].extend(channel(modes, 2) for modes in MIXED)
+    rates = {salt: total_rates(group) for salt, group in channels.items()}
 
     def residual(log_weight):
         weight = np.exp(log_weight[0])
         return [
             oh_lifetime(population_trace(
-                fixed_rates[salt] + weight * active_rates[salt], cases[salt].equilibrium
+                weight * rates[salt], cases[salt].equilibrium
             )) - target
             for salt, target in targets.items()
         ]
 
-    guess = 1 / (targets["Cl"] * active_rates["Cl"][:, OH].sum())
+    guess = 1 / (targets["Cl"] * rates["Cl"][:, OH].sum())
     fit = least_squares(residual, np.log([guess]),
                         bounds=(np.log(guess) - 3, np.log(guess) + 3))
     if not fit.success:
         raise RuntimeError(fit.message)
-    return float(np.exp(fit.x[0]))
-
-
-def fit_cascade(cases, multiplier, *, targets=MANUSCRIPT_TARGETS):
-    setup = {salt: case_channels(case) for salt, case in cases.items()}
-    for salt, channel in setup.items():
-        baseline = [channel((i,), order).scaled(multiplier)
-                    for i, order in cases[salt].channels]
-        np.testing.assert_allclose(total_rates(baseline),
-                                   multiplier * cases[salt].rates.sum(axis=0), atol=1e-12)
-
-    fixed = {salt: [channel(modes, 2, lower_only=True).scaled(multiplier)
-                    for modes in LINEAR[:2]] for salt, channel in setup.items()}
-    active = {salt: [channel(modes, 2) for modes in MIXED] for salt, channel in setup.items()}
-    weight = fit_alternative(cases, fixed, active, targets=targets)
+    weight = float(np.exp(fit.x[0]))
     return weight, {
-        salt: fixed[salt] + [channel.scaled(weight) for channel in active[salt]]
-        for salt in cases
+        salt: [term.scaled(weight) for term in group]
+        for salt, group in channels.items()
     }

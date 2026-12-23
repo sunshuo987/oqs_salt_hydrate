@@ -16,7 +16,7 @@ from workflow.config import (
 RESULTS = Path(os.environ.get("HYDRATE_MANUSCRIPT_RESULTS", ROOT / "results"))
 SALTS = ("Cl", "Br", "I")
 EXPECTED = {
-    "pbe0_three_pairs": ((5.20, 5.61, 6.68), (4.82, 5.93, 9.21), (4.93, 5.84, 7.00)),
+    "pbe0_three_pairs": ((5.20, 5.61, 6.68), (4.82, 5.93, 9.21), (4.93, 5.84, 7.01)),
     "b3lyp_d3bj_three_pairs": ((5.23, 5.58, 6.60), (4.74, 5.98, 10.74), (5.14, 5.67, 9.52)),
 }
 
@@ -68,6 +68,20 @@ class NumericalResults(unittest.TestCase):
         np.testing.assert_allclose(restricted.rates[:, 0, fundamentals],
                                    expected * [[1, 1, 0], [0, 0, 1], [0, 0, 1]])
 
+    def test_cascade_uses_one_multiplier(self):
+        from workflow.cascade import case_channels, fit_cascade
+
+        field = (np.array([320., 530., 880.]), np.zeros((3, 3, 3)), {})
+        case = dynamics.build_case(dense_pdos_path("Cl", MANUSCRIPT_MESH), None, field,
+                                   width=MANUSCRIPT_REFERENCE_WIDTH, projection=MANUSCRIPT_PROJECTION)
+        factor, fitted = fit_cascade({"Cl": case}, targets={"Cl": MANUSCRIPT_TARGETS["Cl"]})
+        channel = case_channels(case)
+        modes = [(0,), (1,), (2, 0), (2, 1), (2, 0, 0)]
+        for i, (indices, term) in enumerate(zip(modes, fitted["Cl"], strict=True)):
+            raw = channel(indices, 2, lower_only=i < 2)
+            self.assertGreater(raw.rates.sum(), 0)
+            np.testing.assert_allclose(term.rates, factor * raw.rates)
+
     def test_coupling_sensitivity(self):
         for method, previous in zip(EXPECTED, ((5.20, 5.61, 6.67), (5.22, 5.58, 6.62)), strict=True):
             with self.subTest(method=method):
@@ -110,8 +124,8 @@ class NumericalResults(unittest.TestCase):
                         np.testing.assert_allclose(flux, flux.T, atol=1e-12, rtol=1e-7)
                 half_times = [fit["I"]["ground_half_recovery_ps"]
                               for fit in (full, ablation, cascade)]
-                expected_half = {"pbe0_three_pairs": (4.71, 6.44, 19.11),
-                                 "b3lyp_d3bj_three_pairs": (4.67, 7.53, 24.06)}
+                expected_half = {"pbe0_three_pairs": (4.71, 6.44, 15.83),
+                                 "b3lyp_d3bj_three_pairs": (4.67, 7.53, 19.98)}
                 np.testing.assert_allclose(half_times, expected_half[method], atol=0.005)
 
     def test_sensitivity_includes_each_projected_dos(self):

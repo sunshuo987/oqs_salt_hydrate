@@ -129,8 +129,7 @@
       },
       "iodide_t1_ps": {
         "reference": 5.379223000558937,
-        "refit_without_four": 8.765056949191047,
-        "two_phonon_cascade": 7.7593654313464775
+        "refit_without_four": 8.765056949191047
       }
     },
     {
@@ -140,8 +139,7 @@
       },
       "iodide_t1_ps": {
         "reference": 6.009156195529631,
-        "refit_without_four": 9.867891728319622,
-        "two_phonon_cascade": 8.681514997470993
+        "refit_without_four": 9.867891728319622
       }
     },
     {
@@ -151,8 +149,7 @@
       },
       "iodide_t1_ps": {
         "reference": 6.639089389094879,
-        "refit_without_four": 10.970726513930144,
-        "two_phonon_cascade": 9.603796249200053
+        "refit_without_four": 10.970726513930144
       }
     },
     {
@@ -162,8 +159,7 @@
       },
       "iodide_t1_ps": {
         "reference": 5.969110070969759,
-        "refit_without_four": 9.638650463228764,
-        "two_phonon_cascade": 8.595250296181995
+        "refit_without_four": 9.638650463228764
       }
     },
     {
@@ -173,8 +169,7 @@
       },
       "iodide_t1_ps": {
         "reference": 6.599043265581952,
-        "refit_without_four": 10.741485255630609,
-        "two_phonon_cascade": 9.51746268963278
+        "refit_without_four": 10.741485255630609
       }
     },
     {
@@ -184,8 +179,7 @@
       },
       "iodide_t1_ps": {
         "reference": 7.228976490299791,
-        "refit_without_four": 11.844320055896487,
-        "two_phonon_cascade": 10.439799871091035
+        "refit_without_four": 11.844320055896487
       }
     },
     {
@@ -195,8 +189,7 @@
       },
       "iodide_t1_ps": {
         "reference": 6.558997126120704,
-        "refit_without_four": 10.512243991504898,
-        "two_phonon_cascade": 9.43116973058195
+        "refit_without_four": 10.512243991504898
       }
     },
     {
@@ -206,8 +199,7 @@
       },
       "iodide_t1_ps": {
         "reference": 7.188930331700896,
-        "refit_without_four": 11.615078816508309,
-        "two_phonon_cascade": 10.353434993049602
+        "refit_without_four": 11.615078816508309
       }
     },
     {
@@ -217,8 +209,7 @@
       },
       "iodide_t1_ps": {
         "reference": 7.818863532442089,
-        "refit_without_four": 12.717913563287158,
-        "two_phonon_cascade": 11.275864998084957
+        "refit_without_four": 12.717913563287158
       }
     }
   ],

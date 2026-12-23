@@ -1,4 +1,4 @@
-"""Compare four symmetry-inequivalent O–H contacts per hydrate in Figure S3."""
+"""Compare four symmetry-inequivalent O–H contacts per hydrate in Figure S1."""
 from itertools import product
 
 import numpy as np

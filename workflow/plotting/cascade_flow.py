@@ -56,4 +56,4 @@ def plot_flow(results, destination):
 
 
 if __name__ == "__main__":
-    plot_flow(ROOT / "results", ROOT / "results/figures/figS01_cascade_flow.pdf")
+    plot_flow(ROOT / "results", ROOT / "results/figures/figS02_cascade_flow.pdf")

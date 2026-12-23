@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from . import dynamics as model
-from .cascade import fit_cascade, oh_lifetime, population_trace, total_rates
+from .cascade import oh_lifetime
 from .config import (
     MANUSCRIPT_LIFETIME_HALF_WIDTH_PS, MANUSCRIPT_PROJECTION, MANUSCRIPT_TARGETS,
     LOW_FREQUENCY_NORMALIZATION_WINDOW,
@@ -85,12 +85,7 @@ def evaluate_sensitivity(cases, width):
         iodide = cases["I"]
         lifetimes = {}
         for name, include_four in (("reference", True), ("refit_without_four", False)):
-            scale, weights, _ = fit_shared_multiplier(cases, include_four=include_four, targets=targets)
-            if include_four:
-                reference_multiplier = scale
+            _, weights, _ = fit_shared_multiplier(cases, include_four=include_four, targets=targets)
             lifetimes[name] = oh_lifetime(model.population_trace(iodide, weights, FIT_TIME_PS))
-        _, channels = fit_cascade(cases, reference_multiplier, targets=targets)
-        cascade = population_trace(total_rates(channels["I"]), iodide.equilibrium)
-        lifetimes["two_phonon_cascade"] = oh_lifetime(cascade)
         calibration_results.append(dict(targets_ps=targets, iodide_t1_ps=lifetimes))
     return dict(projections=projection_results, calibration=calibration_results)

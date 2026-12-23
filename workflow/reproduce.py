@@ -97,7 +97,7 @@ def reproduce(destination, figure_dir):
         for width in MANUSCRIPT_WIDTHS:
             cases = build_cases(candidate, fields, MANUSCRIPT_MESH, width)
             held_cases = build_cases(candidate, fields, CHECK_MESH, width)
-            multiplier, parameters, _ = fit_shared_multiplier(cases)
+            _, parameters, _ = fit_shared_multiplier(cases)
             _, refitted, _ = fit_shared_multiplier(cases, include_four=False)
             width_dir = folder / f"width_{width}"
             ablation_dir = folder / "four_phonon_ablation" / f"width_{width}"
@@ -115,7 +115,15 @@ def reproduce(destination, figure_dir):
                 )
                 ablations.append(record)
             if reference_width:
-                reference_cases, reference_multiplier = cases, multiplier
+                weight, channels = fit_cascade(cases)
+                traces = {salt: cascade_metrics(case, channels[salt]) for salt, case in cases.items()}
+                cascade[width] = dict(fitted_scale=weight,
+                                      salts={salt: trace[2] for salt, trace in traces.items()})
+                if candidate == HAMILTONIANS[0]:
+                    cascade_dir = folder / "cascade_width_20"
+                    cascade_dir.mkdir(exist_ok=True)
+                    plot = plot_cascade(traces, cascade_dir)
+                    plot.savefig(figure_dir / "figS03_two_phonon_cascade.pdf")
                 result["phonon_band_breakdown"] = {
                     salt: phonon_band_breakdown(
                         case.data, case.spectra, case.energies[-1], width=width,
@@ -136,25 +144,10 @@ def reproduce(destination, figure_dir):
                     render_figures(figure_dir, cases, parameters, width_dir)
             print(f"{candidate}: width {width:g} complete", flush=True)
 
-        cases_12 = build_cases(candidate, fields, MANUSCRIPT_MESH, 12)
-        multiplier_12, _, _ = fit_shared_multiplier(cases_12)
-        for width, cases, multiplier in (
-            (12, cases_12, multiplier_12),
-            (REFERENCE_WIDTH, reference_cases, reference_multiplier),
-        ):
-            weight, channels = fit_cascade(cases, multiplier)
-            traces = {salt: cascade_metrics(case, channels[salt]) for salt, case in cases.items()}
-            cascade[width] = dict(fitted_scale=weight,
-                                  salts={salt: trace[2] for salt, trace in traces.items()})
-            if width == REFERENCE_WIDTH and candidate == HAMILTONIANS[0]:
-                cascade_dir = folder / "cascade_width_20"
-                cascade_dir.mkdir(exist_ok=True)
-                plot = plot_cascade(traces, cascade_dir)
-                plot.savefig(figure_dir / "figS02_two_phonon_cascade.pdf")
         save_json(folder / "results.json", result)
         save_json(folder / "four_phonon_ablation/results.json", ablations)
         save_json(folder / "cascade.json", cascade)
-    plot_flow(destination, figure_dir / "figS01_cascade_flow.pdf")
+    plot_flow(destination, figure_dir / "figS02_cascade_flow.pdf")
 
 
 def build_pdf(paper):

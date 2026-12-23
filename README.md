@@ -5,6 +5,8 @@ for HDO in sodium chloride, bromide and iodide dihydrates. The analysis
 combines embedded-cluster vibrational Hamiltonians with crystal phonon spectra
 at 200 K. It compares two models that allow processes involving up to three
 or four phonons and tests a two-phonon cascade.
+For each functional and basis set, the cascade fit uses one multiplier for all
+five terms, fitted independently to the NaCl and NaBr lifetimes at 20 cm⁻¹ broadening.
 
 [Input inventory](data/README.md) · [Experimental data](data/experiments/README.md) · [Numerical tables](results/tables/) · [Workflow](workflow/) · [Tests](tests/)
 
@@ -80,9 +82,9 @@ Figure names have a two-digit number and a short description. S marks the supple
 | fig04_infrared_absorption.pdf | Supplied FTIR figure copied from data/artwork |
 | fig05_excited_state_absorption.pdf | experimental_comparison.py plots the [measurement and fit exports](data/experiments/README.md) |
 | fig06_phonon_spectra.pdf | figures.py uses the PBE0 reference spectra and transition gaps in width_20/spectral_gaps |
-| figS01_cascade_flow.pdf | cascade_flow.py draws the dominant downward transitions from the PBE0 NaCl levels and cascade rates |
-| figS02_two_phonon_cascade.pdf | figures.py plots the PBE0 cascade populations at the reference width |
-| figS03_hydrogen_sites.pdf | all_sites.py compares the four inequivalent O–H contacts in each relaxed crystal |
+| figS01_hydrogen_sites.pdf | all_sites.py compares the four inequivalent O–H contacts in each relaxed crystal |
+| figS02_cascade_flow.pdf | cascade_flow.py draws the dominant downward transitions from the PBE0 NaCl levels and cascade rates |
+| figS03_two_phonon_cascade.pdf | figures.py plots the PBE0 cascade populations at the reference width |
 
 Figures 1 and 4 are preserved as supplied. The workflow does not reconstruct
 the schematic or extract experimental spectra from the FTIR artwork.

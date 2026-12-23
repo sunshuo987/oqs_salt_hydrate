@@ -19,7 +19,7 @@ TABLES = {
     "01_spectroscopy": ("tab:vpt2-result", 4, ["method", "quantity", *SALTS, "vacuum"]),
     "02_lifetimes": ("tab:multiphonon-lifetimes", 3, ["method", "orders", "quantity", *SALTS]),
     "S01_populations": ("tab:models", 3, ["method", "model", "salt", "OH_ps", "half_ps", "peak_pct"]),
-    "S02_calibration": ("tab:calibration", 3, ["method", "reference_ps", "no_four_ps", "cascade_ps"]),
+    "S02_calibration": ("tab:calibration", 2, ["method", "reference_ps", "no_four_ps"]),
     "S03_couplings": ("tab:couplings", 4, ["method", "channels", "C", *SALTS]),
     "S04_projections": ("tab:projections", 6, ["method", "projection", "normalization",
         "Cl_residual_ps", "Br_residual_ps", "I_ps", "three_pct", "four_pct", "peak_pct"]),
@@ -75,7 +75,7 @@ def rows_for_tables(results):
                 populations.append([method, label, "Na" + salt, f"{v['oh_t1_ps']:.1f}",
                                     f"{v['ground_half_recovery_ps']:.1f}", f"{100 * peak:.2f}"])
         bounds = [method]
-        for name in ("reference", "refit_without_four", "two_phonon_cascade"):
+        for name in ("reference", "refit_without_four"):
             values = [v["iodide_t1_ps"][name] for v in sensitivity["calibration"]]
             bounds.append(f"{min(values):.1f}--{max(values):.1f}")
         calibration.append(bounds)

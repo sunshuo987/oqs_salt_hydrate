@@ -2,6 +2,7 @@
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib import patheffects as pe
+from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 from ..config import DATA, ROOT, MATERIALS, HAMILTONIANS, native_cluster_directory
@@ -41,7 +42,7 @@ def site(salt):
     ids, local = sites[0]
     np.testing.assert_array_equal(ids, sites[1][0])
     # Shift the displayed cell boundary in NaI to keep the contact intact.
-    shift = np.array([.5, 0., .5]) if salt == "I" else np.zeros(3)
+    shift = np.array([.42, -.20, .5]) if salt == "I" else np.zeros(3)
     coords = ((xyz @ inverse + shift) % 1) @ cell
     np.testing.assert_allclose(coords[ids] - coords[ids[0]], local - local[0], atol=.12)
     return cell, elements, coords, ids, local
@@ -53,6 +54,26 @@ def ball(ax, sprites, symbol, point, radius, z, alpha=1):
               zorder=z, interpolation="bilinear", alpha=alpha)
 
 
+def cell_view(cell):
+    """Align the projected lattice axes without deforming the crystal."""
+    def rotation(angles):
+        return Rotation.from_euler("xyz", angles, degrees=True).as_matrix().T
+
+    def residual(angles):
+        a, b, c = cell @ rotation(angles)
+        # a points right, b leans slightly right and c rises to the left.
+        return a[1], b[0] - .18 * b[1], c[1] + .19 * c[0]
+
+    fit = least_squares(residual, [-12, -60, 0])
+    rot = rotation(fit.x)
+    a, b, c = cell @ rot
+    if not (fit.success and np.max(np.abs(fit.fun)) < 1e-7 and a[0] > 0 and b[1] > 0 and c[0] < 0):
+        raise ValueError("Cannot align the projected unit-cell axes")
+    # Rotate the entire projection so b points vertically upward.
+    angle = np.arctan2(b[0], b[1])
+    return rot @ Rotation.from_euler("z", angle).as_matrix().T
+
+
 def draw(path):
     fig = Figure(figsize=(9, 5.35))
     axes = fig.subplots(2, 3, height_ratios=[3, 1.65])
@@ -61,33 +82,48 @@ def draw(path):
     for j, salt in enumerate(MATERIALS):
         cell, elements, coords, ids, local = site(salt)
         ax, detail = axes[:, j]
-        rot = Rotation.from_euler("xy", [-12, -60] if salt != "I" else [-16, -56],
-                                  degrees=True).as_matrix().T
+        # Separate the projected O–H and O–D bonds while keeping b vertical.
+        turn = -18 + 180 if salt == "I" else 26
+        spin = Rotation.from_rotvec(unit(cell[1]) * np.deg2rad(turn))
+        rot = spin.as_matrix().T @ cell_view(cell)
+        # Match the apparent depth of the top faces across the different cells.
+        elevation = -6.1 if salt == "I" else 53
+        b = cell[1] @ rot
+        tilt = np.deg2rad(elevation) - np.arctan2(b[2], b[1])
+        rot = rot @ Rotation.from_euler("x", tilt).as_matrix().T
+        # Move the drawn cell boundary clear of the highlighted molecule.
+        offset = [.27, .16, 0] if salt == "I" else [-.14, .36, .14]
+        shifted = ((coords @ np.linalg.inv(cell) + offset) % 1) @ cell
+        np.testing.assert_allclose(shifted[ids] - shifted[ids[0]], coords[ids] - coords[ids[0]])
         corners = CORNERS @ cell @ rot
-        points = coords @ rot
+        points = shifted @ rot
         for i, start in enumerate(corners):
             for bit in (1, 2, 4):
                 if not i & bit:
                     ax.plot(*np.array([start, corners[i | bit]])[:, :2].T, color="#89939e", lw=.85)
         for label, p in zip("abc", cell @ rot):
             ax.annotate("", p[:2], (0, 0), arrowprops=dict(arrowstyle="-|>", color="#445364", lw=1))
-            ax.text(*(p[:2]*1.12), label, ha="center", va="center", fontstyle="italic",
+            pos = p[:2] * 1.12
+            if label == "b":
+                pos[1] = corners[:, 1].max() + .6
+            ax.text(*pos, label, ha="center", va="center", fontstyle="italic",
                     zorder=7, path_effects=HALO)
         for i in points[:, 2].argsort():
-            if i not in ids[:3]:
+            if i not in ids:
                 ball(ax, sprites, elements[i], points[i], .3 if elements[i]=="H" else .45, 3, .38)
         for panel, p in [(ax, points[ids]), (detail, None)]:
             if p is None:
                 right = unit(local[2]-local[0])
                 up = unit(np.cross(np.cross(right, local[3]-local[0]), right))
                 p = (local-local[0]) @ np.stack([right, up], axis=1)
-                panel.plot(*p[[0,3]].T, color="#55616b", lw=2)
-                ball(panel, sprites, "D", p[3], .24, 5)
+            panel.plot(*p[[0,3],:2].T, color="#55616b", lw=2, zorder=4)
+            ball(panel, sprites, "D", p[3], .28 if panel is ax else .24, 6)
+            if panel is detail:
                 panel.text(*p[3], "D", ha="center", va="center", fontsize=9, zorder=6)
             panel.plot(*p[[0,1],:2].T, color="black", lw=2.2, zorder=4, path_effects=HALO)
             panel.plot(*p[[1,2],:2].T, color="black", lw=1.3, ls=(0,(3,2)), zorder=4, path_effects=HALO)
             for k, s in enumerate(["O","H",salt]):
-                r = ([.5,.32,.45] if panel is ax else [.34,.24,.31])[k]
+                r = ([.38,.28,.45] if panel is ax else [.34,.24,.31])[k]
                 ball(panel, sprites, s, p[k], r, 5+k)
                 if panel is detail:
                     panel.text(p[k,0], -.63, f"{s}{ids[k]+1}", ha="center", va="center", fontsize=11)

@@ -126,7 +126,7 @@ def render_figures(figdir, cases, parameters, full_dir):
     figdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATA / "artwork/water_overview.jpeg", figdir / "fig01_water_overview.jpeg")
     plot_sites(figdir / "fig02_oscillator_sites.pdf")
-    plot_all_sites(figdir / "figS03_hydrogen_sites.pdf")
+    plot_all_sites(figdir / "figS01_hydrogen_sites.pdf")
     plot_clusters(figdir / "fig03_embedded_clusters.pdf")
     shutil.copyfile(DATA / "artwork/infrared_absorption.pdf", figdir / "fig04_infrared_absorption.pdf")
     fig = plot_esa()
